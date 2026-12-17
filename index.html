@@ -77,8 +77,8 @@ nav a:hover{background:var(--beige)}
 }
 
 /* categories */
-.cats{display:flex;justify-content:center;gap:clamp(8px,1.2vw,18px);flex-wrap:wrap;margin-top:-70px;position:relative;z-index:2;padding:0 16px}
-.cat{width:clamp(88px,8.4vw,112px);aspect-ratio:1;border-radius:50%;background:var(--paper);box-shadow:0 8px 24px #6b553a1a;display:grid;place-items:center;align-content:center;gap:6px;border:0;cursor:pointer;color:var(--ink);font-size:15px;transition:transform .3s cubic-bezier(.3,1.5,.5,1),background .2s}
+.cats{display:flex;justify-content:center;gap:clamp(6px,.9vw,14px);flex-wrap:wrap;margin-top:-70px;position:relative;z-index:2;padding:0 16px}
+.cat{width:clamp(80px,7.2vw,104px);aspect-ratio:1;border-radius:50%;background:var(--paper);box-shadow:0 8px 24px #6b553a1a;display:grid;place-items:center;align-content:center;gap:6px;border:0;cursor:pointer;color:var(--ink);font-size:15px;transition:transform .3s cubic-bezier(.3,1.5,.5,1),background .2s}
 .cat svg{width:34px;height:34px;fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .cat:hover{transform:translateY(-6px) rotate(-3deg)}
 .cat[aria-pressed=true]{background:var(--sun)}
@@ -155,7 +155,7 @@ nav a:hover{background:var(--beige)}
 .arr svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2}
 .arr.prev{right:-10px}.arr.next{left:-10px}
 @media(max-width:700px){.arr{display:none}}
-.empty{color:var(--soft);padding:30px;text-align:center;width:100%}
+.empty{color:var(--sage);padding:44px 24px;text-align:center;width:100%;font-size:19px;background:var(--paper);border-radius:24px;border:2px dashed #3f5d4833}
 
 /* about */
 .about .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,72px);align-items:center}
@@ -588,33 +588,37 @@ const icons={
  candle:`<svg viewBox="0 0 100 100"><rect x="10" y="76" width="80" height="12" rx="4" fill="${C.wood}"/>${[20,35,50,65,80].map((x,i)=>`<rect x="${x-4}" y="${i==2?34:46}" width="8" height="${i==2?42:30}" rx="2" fill="${C.navy}"/><path d="M${x} ${i==2?20:32}c5 6 4 10 0 10s-5-4 0-10z" fill="${C.sun}"/>`).join('')}</svg>`
 };
 const kits=[
- {t:'ט״ו בשבט',img:'tubishvat',tags:['חגים','יצירה'],ic:'tree',bg:'#e5f1d6',c:C.leaf,p:39,old:49,pages:32,age:'3–6',hot:'חדש',d:'ערכת פעילויות לחג: דפי צביעה, משחק זיכרון של פירות ומערך מפגש לשתילה.'},
- {t:'עונות השנה',img:'seasons',tags:['עונות','משחקים'],ic:'leaf',bg:'#e2f0f7',c:C.sky,p:45,pages:40,age:'3–6',d:'ערכת למידה ופעילויות: מיון לפי עונות, לוח מזג אוויר ויצירות לכל עונה.'},
- {t:'אותיות בעברית',img:'letters',tags:['אוריינות','משחקים'],ic:'abc',bg:'#fdebd5',c:C.coral,p:59,pages:64,age:'4–6',hot:'הכי נמכרת',d:'משחקים, פעילויות ודפי עבודה: כרטיסיות אותיות, משחקי צלילים והכנה רכה לכיתה א׳.'},
- {t:'רגשות',img:'feelings',tags:['רגשי','משחקים'],ic:'heart',bg:'#efe6f7',c:C.lilac,p:49,pages:44,age:'3–6',d:'הכרת רגשות, שיח וכלים חברתיים: קלפי רגשות, משחקי שיתוף ופינת הרגעה.'},
- {t:'חוקרים את הטבע',img:'nature',tags:['עונות','יצירה'],ic:'sun',bg:'#e5f1d6',c:C.leaf,p:45,pages:36,age:'3–6',d:'תצפית, גילוי ולמידה: דפי תצפית, ציד חרקים וחקר בחצר הגן.'},
- {t:'צבעים וצורות',img:'shapes',tags:['יצירה','משחקים'],ic:'mask',bg:'#fdf1c8',c:C.sun,p:39,pages:30,age:'3–5',d:'מיון, התאמה ויצירה: משחקי צורות, התאמת צבעים ובנייה מנייר.'}
- ,{t:'דפי ספרות להדפסה',sub:'ספרות 0–10 לצביעה, ספירה ועקיבה',ga:'digits',tags:['מספרים','יצירה'],bg:'#e2f0f7',c:C.sky,p:29,pages:24,age:'3–6',d:'דף לכל ספרה: עקיבה, צביעה, ספירת חפצים ומשחק התאמה.'}
- ,{t:'שלטים לגן',sub:'הגעתי לגן, שירותי בנים, שירותי בנות ועוד',ga:'wc',tags:['שלטים'],bg:'#fdebd5',c:C.orange,p:35,pages:20,age:'לצוות',d:'שלטים מאוירים וברורים לכל דלת ופינה: כניסה, שירותי בנים, שירותי בנות, כיור ועוד.'}
- ,{t:'שלטי אלרגיות',sub:'שלטים ברורים לבטיחות הילדים',ga:'allergy',tags:['שלטים','התארגנות'],bg:'#fbe3dc',c:C.coral,p:25,pages:14,age:'לצוות',d:'אגוזים, בוטנים, חלב, ביצים, גלוטן ועוד – עם מקום לשם הילד ולהנחיות.'}
- ,{t:'פתק למגירה',sub:'ברכה אישית לפתיחת השנה',ga:'note',tags:['התארגנות','חגים'],bg:'#fdf1c8',c:C.sun,p:19,pages:6,age:'3–6',d:'פתק חם שמחכה לכל ילד במגירה ביום הראשון בגן, בכמה עיצובים.'}
- ,{t:'שמות למגירות',sub:'תוויות עם מקום לשם ולתמונה',ga:'drawer',tags:['התארגנות','שלטים'],bg:'#e5f1d6',c:C.leaf,p:25,pages:12,age:'לצוות',d:'תוויות צבעוניות למגירות, לקולבים ולתאים – ניתנות לעריכה.'}
- ,{t:'כרטיסיית צבעים',sub:'כרטיסיות להדפסה, למשחק ולמיון',ga:'colors',tags:['יצירה','משחקים'],bg:'#efe6f7',c:C.lilac,p:22,pages:12,age:'2–5',d:'כרטיסיות צבעים עם שמות וחפצים, למשחקי מיון, התאמה וזיכרון.'}
- ,{t:'לוח ימי הולדת',sub:'כל החודשים וכל הילדים',ga:'cake',tags:['שלטים','התארגנות'],bg:'#fbe3dc',c:C.coral,p:35,pages:16,age:'לצוות',d:'לוח קיר צבעוני עם 12 חודשים, בלונים ומקום לשמות הילדים.'}
+ {o:0.25,t:'ט״ו בשבט',img:'tubishvat',tags:['חגים'],ic:'tree',bg:'#e5f1d6',c:C.leaf,p:39,old:49,pages:32,age:'3–6',hot:'חדש',d:'ערכת פעילויות לחג: דפי צביעה, משחק זיכרון של פירות ומערך מפגש לשתילה.'},
+ {t:'עונות השנה',img:'seasons',tags:['עונות'],ic:'leaf',bg:'#e2f0f7',c:C.sky,p:45,pages:14,age:'3–6',d:'ערכת למידה ופעילויות: מיון לפי עונות, לוח מזג אוויר ויצירות לכל עונה.'},
+ {t:'אותיות בעברית',img:'letters',tags:['אוריינות'],ic:'abc',bg:'#fdebd5',c:C.coral,p:59,pages:64,age:'4–6',hot:'הכי נמכרת',d:'משחקים, פעילויות ודפי עבודה: כרטיסיות אותיות, משחקי צלילים והכנה רכה לכיתה א׳.'},
+ {t:'רגשות',img:'feelings',tags:['רגשי'],ic:'heart',bg:'#efe6f7',c:C.lilac,p:49,pages:44,age:'3–6',d:'הכרת רגשות, שיח וכלים חברתיים: קלפי רגשות, משחקי שיתוף ופינת הרגעה.'},
+ {t:'חוקרים את הטבע',img:'nature',tags:['טבע ומדע'],ic:'sun',bg:'#e5f1d6',c:C.leaf,p:45,pages:36,age:'3–6',d:'תצפית, גילוי ולמידה: דפי תצפית, ציד חרקים וחקר בחצר הגן.'},
+ {t:'צבעים וצורות',img:'shapes',tags:['צבעים'],ic:'mask',bg:'#fdf1c8',c:C.sun,p:39,pages:30,age:'3–5',d:'מיון, התאמה ויצירה: משחקי צורות, התאמת צבעים ובנייה מנייר.'}
+ ,{t:'דפי ספרות להדפסה',sub:'ספרות 0–10 לצביעה, ספירה ועקיבה',ga:'digits',tags:['מספרים'],bg:'#e2f0f7',c:C.sky,p:29,pages:24,age:'3–6',d:'דף לכל ספרה: עקיבה, צביעה, ספירת חפצים ומשחק התאמה.'}
+ ,{t:'שלטי שירותים ודלתות',sub:'שירותי בנים, שירותי בנות, כיור, כניסה ועוד',ga:'wc',tags:['שלטים'],bg:'#fdebd5',c:C.orange,p:35,pages:20,age:'לצוות',d:'שלטים מאוירים וברורים לכל דלת ופינה: כניסה, שירותי בנים, שירותי בנות, כיור ועוד.'}
+ ,{t:'שלטי אלרגיות ובטיחות',sub:'אגוזים, בוטנים, חלב, גלוטן ועוד',ga:'allergy',tags:['שלטים'],bg:'#fbe3dc',c:C.coral,p:25,pages:14,age:'לצוות',d:'אגוזים, בוטנים, חלב, ביצים, גלוטן ועוד – עם מקום לשם הילד ולהנחיות.'}
+ ,{t:'פתק למגירה',sub:'ברכה אישית לפתיחת השנה',ga:'note',tags:['התארגנות'],bg:'#fdf1c8',c:C.sun,p:19,pages:6,age:'3–6',d:'פתק חם שמחכה לכל ילד במגירה ביום הראשון בגן, בכמה עיצובים.'}
+ ,{t:'תוויות שם למגירות',sub:'לכל ילד מגירה עם שם ותמונה',ga:'drawer',tags:['שלטים'],bg:'#e5f1d6',c:C.leaf,p:25,pages:12,age:'לצוות',d:'תוויות צבעוניות למגירות, לקולבים ולתאים – ניתנות לעריכה.'}
+ ,{t:'כרטיסיית צבעים',sub:'כרטיסיות להדפסה, למשחק ולמיון',ga:'colors',tags:['צבעים'],bg:'#efe6f7',c:C.lilac,p:22,pages:12,age:'2–5',d:'כרטיסיות צבעים עם שמות וחפצים, למשחקי מיון, התאמה וזיכרון.'}
+ ,{t:'לוח ימי הולדת',sub:'12 חודשים, בלונים ושמות הילדים',ga:'cake',tags:['שלטים'],bg:'#fbe3dc',c:C.coral,p:35,pages:16,age:'לצוות',d:'לוח קיר צבעוני עם 12 חודשים, בלונים ומקום לשמות הילדים.'}
  ,{t:'סט אותיות מנוקד',sub:'א׳–ת׳ עם ניקוד, לקיר ולמשחק',ga:'nikud',tags:['אוריינות'],bg:'#e2f0f7',c:C.sky,p:39,pages:30,age:'4–6',d:'אותיות גדולות עם ניקוד ואיור לכל אות – לקיר הגן ולמשחקי צלילים.'}
  ,{t:'סט אותיות',sub:'א׳–ת׳ גדולות להדפסה',ga:'abc2',tags:['אוריינות'],bg:'#fdebd5',c:C.orange,p:35,pages:28,age:'4–6',d:'סט אותיות מעוצב לקיר, לפינת הספרייה ולמשחקי התאמה.'}
- ,{t:'לוח אמא ואבא של שבת',sub:'לוח שבועי עם מקום לתמונות',ga:'shabbat',tags:['שלטים','חגים'],bg:'#fdf1c8',c:C.sun,p:29,pages:10,age:'לצוות',d:'לוח מעוצב עם נרות וחלה, ומקום לתמונות של אמא ואבא של השבת.'}
- ,{t:'תיקיית מספרים',sub:'1–20 עם כמויות ומשחקי ספירה',ga:'folder',tags:['מספרים','משחקים'],bg:'#e5f1d6',c:C.leaf,p:35,pages:40,age:'4–6',d:'תיקייה מלאה: כרטיסי מספר, כמויות, משחקי ספירה ודפי עבודה.'}
+ ,{t:'לוח אמא ואבא של שבת',sub:'מקום לתמונות, נרות שבת וחלה',ga:'shabbat',tags:['שלטים'],bg:'#fdf1c8',c:C.sun,p:29,pages:10,age:'לצוות',d:'לוח מעוצב עם נרות וחלה, ומקום לתמונות של אמא ואבא של השבת.'}
+ ,{t:'תיקיית מספרים',sub:'1–20 עם כמויות ומשחקי ספירה',ga:'folder',tags:['מספרים'],bg:'#e5f1d6',c:C.leaf,p:35,pages:40,age:'4–6',d:'תיקייה מלאה: כרטיסי מספר, כמויות, משחקי ספירה ודפי עבודה.'}
  ,{t:'טפסים לאסיפת הורים',sub:'כל הגיליונות במקום אחד',ga:'clip',tags:['התארגנות'],bg:'#efe6f7',c:C.lilac,p:39,pages:22,age:'לצוות',d:'דף היכרות, פרטי קשר, אישורים, סדר יום, רשימת ציוד ודף משוב.'}
  ,{t:'הכנה לכיתה א׳',sub:'אותיות, ספרות, מוטוריקה וקשב',ga:'bag',tags:['אוריינות','מספרים'],bg:'#fdebd5',c:C.orange,p:59,pages:70,age:'5–6',hot:'מומלץ',d:'תוכנית מדורגת לבוגרי הגן: אותיות, ספרות, מוטוריקה עדינה ומשחקי קשב.'}
- ,{t:'לוח הגעתי לגן',sub:'לוח נוכחות עם תמונות הילדים',ga:'arrive',tags:['שלטים','התארגנות'],bg:'#e2f0f7',c:C.sky,p:29,pages:12,age:'3–6',d:'כל ילד מעביר את התמונה שלו ל"הגעתי לגן" – פתיחת בוקר שמחה.'}
- ,{t:'שלטי פינות לגן',sub:'פינת משחקים, ספרייה, מטבח ועוד',ga:'corner',tags:['שלטים'],bg:'#e5f1d6',c:C.leaf,p:35,pages:18,age:'לצוות',d:'שלטים מאוירים לכל פינה: משחקים, ספרייה, מטבח, יצירה, בובות, קוביות ומדע.'}
- ,{t:'ראש השנה',sub:'תפוח בדבש, שופר וברכות לשנה טובה',ga:'rosh',o:.1,tags:['חגים','יצירה'],bg:'#fbe3dc',c:C.coral,p:39,pages:32,age:'3–6',d:'כרטיסי ברכה, משחק רימונים, דפי צביעה ומערך מפגש על שנה חדשה.'}
- ,{t:'חנוכה',sub:'חנוכיות, סביבונים ושירי החג',ga:'menorah',o:.2,tags:['חגים','יצירה'],bg:'#e2f0f7',c:C.sky,p:39,pages:30,age:'3–6',d:'חנוכיות מנייר, סביבונים להרכבה, משחק ספירת נרות ושירים מאוירים.'}
- ,{t:'פורים',sub:'מסכות, תחפושות ומשלוחי מנות',ga:'purim',o:.3,tags:['חגים','יצירה','משחקים'],bg:'#efe6f7',c:C.lilac,p:45,pages:40,age:'3–6',d:'מסכות להדפסה, רעשנים, תוויות למשלוח מנות ומשחק "מי אני?".'}
- ,{t:'פסח',sub:'מסע ממצרים, מצות וסדר לילדים',ga:'pesach',o:.4,tags:['חגים','משחקים'],bg:'#fdf1c8',c:C.sun,p:45,pages:36,age:'4–6',d:'משחק לוח של יציאת מצרים, הגדה מאוירת לילדים ודפי יצירה לחג.'}
- ,{t:'שבועות',sub:'ביכורים, חיטה וחג הלבן',ga:'shavuot',o:.5,tags:['חגים','יצירה'],bg:'#e5f1d6',c:C.leaf,p:39,pages:28,age:'3–6',d:'סלסלת ביכורים מנייר, שבעת המינים, משחק מוצרי חלב ומערך לחג.'}
- ,{t:'מארז חגי השנה',sub:'כל החגים בקובץ אחד, במחיר מיוחד',ga:'bundle',o:.05,tags:['חגים'],bg:'#fdebd5',c:C.orange,p:149,old:245,pages:190,age:'3–6',hot:'משתלם',d:'ראש השנה, חנוכה, ט״ו בשבט, פורים, פסח ושבועות – כל הערכות במארז אחד.'}
+ ,{t:'בוקר טוב – הגעתי לגן!',sub:'כל ילד מעביר את התמונה שלו בבוקר',ga:'arrive',tags:['שלטים'],bg:'#e2f0f7',c:C.sky,p:29,pages:12,age:'3–6',d:'כל ילד מעביר את התמונה שלו ל"הגעתי לגן" – פתיחת בוקר שמחה.'}
+ ,{t:'שלטים לפינות הגן',sub:'בובות, ספרייה, מטבח, קוביות ועוד',ga:'corner',tags:['שלטים'],bg:'#e5f1d6',c:C.leaf,p:35,pages:18,age:'לצוות',d:'שלטים מאוירים לכל פינה: משחקים, ספרייה, מטבח, יצירה, בובות, קוביות ומדע.'}
+ ,{t:'ראש השנה',sub:'תפוח בדבש, שופר וברכות לשנה טובה',ga:'rosh',o:.1,tags:['חגים'],bg:'#fbe3dc',c:C.coral,p:39,pages:32,age:'3–6',d:'כרטיסי ברכה, משחק רימונים, דפי צביעה ומערך מפגש על שנה חדשה.'}
+ ,{t:'חנוכה',sub:'חנוכיות, סביבונים ושירי החג',ga:'menorah',o:.2,tags:['חגים'],bg:'#e2f0f7',c:C.sky,p:39,pages:30,age:'3–6',d:'חנוכיות מנייר, סביבונים להרכבה, משחק ספירת נרות ושירים מאוירים.'}
+ ,{t:'פורים',sub:'מסכות, תחפושות ומשלוחי מנות',ga:'purim',o:.3,tags:['חגים'],bg:'#efe6f7',c:C.lilac,p:45,pages:40,age:'3–6',d:'מסכות להדפסה, רעשנים, תוויות למשלוח מנות ומשחק "מי אני?".'}
+ ,{t:'פסח',sub:'מסע ממצרים, מצות וסדר לילדים',ga:'pesach',o:.4,tags:['חגים'],bg:'#fdf1c8',c:C.sun,p:45,pages:36,age:'4–6',d:'משחק לוח של יציאת מצרים, הגדה מאוירת לילדים ודפי יצירה לחג.'}
+ ,{t:'שבועות',sub:'ביכורים, חיטה וחג הלבן',ga:'shavuot',o:.5,tags:['חגים'],bg:'#e5f1d6',c:C.leaf,p:39,pages:28,age:'3–6',d:'סלסלת ביכורים מנייר, שבעת המינים, משחק מוצרי חלב ומערך לחג.'}
+ ,{t:'מארז חגי השנה',sub:'כל החגים בקובץ אחד, במחיר מיוחד',ga:'bundle',o:.05,tags:['חגים'],bg:'#fdebd5',c:C.orange,p:149,old:245,pages:190,age:'3–6',hot:'משתלם',d:'כל ערכות החגים במארז אחד: מראש השנה ועד שבועות.'}
+ ,{t:'יום כיפור',sub:'סליחה, חברות ויום של שקט',ga:'kippur',o:.12,tags:['חגים'],bg:'#e2f0f7',c:C.sky,p:35,pages:24,age:'3–6',d:'שיח על סליחה וחברות, כרטיסי "סליחה" לחבר, יונה מנייר ודפי צביעה.'}
+ ,{t:'סוכות',sub:'בונים סוכה, ארבעת המינים וקישוטים',ga:'sukkah',o:.14,tags:['חגים'],bg:'#e5f1d6',c:C.leaf,p:39,pages:32,age:'3–6',d:'קישוטים לסוכה, משחק ארבעת המינים, דפי עבודה ומערך מפגש לחג.'}
+ ,{t:'יום העצמאות',sub:'דגלים, ירושלים וחגיגה כחול-לבן',ga:'flag',o:.45,tags:['חגים'],bg:'#e2f0f7',c:C.navy,p:39,pages:28,age:'3–6',d:'שרשראות דגלים, מפת ישראל לצביעה, משחק סמלים ושירי יום העצמאות.'}
+ ,{t:'ל״ג בעומר',sub:'מדורה, חצים וקשתות בענן',ga:'fire',o:.47,tags:['חגים'],bg:'#fdebd5',c:C.orange,p:29,pages:20,age:'3–6',d:'מדורה מנייר, משחק קשת וחץ, דפי צביעה ובטיחות ליד המדורה.'}
 ];
 
 const GA={
@@ -638,12 +642,16 @@ purim:`<path d="M10 34c0-10 14-14 40-14s40 4 40 14c0 18-12 30-24 30-8 0-10-8-16-
 pesach:`<rect x="8" y="34" width="56" height="48" rx="6" fill="#e9c99a" transform="rotate(-6 36 58)"/><g fill="#c9975e" transform="rotate(-6 36 58)">${[44,56,68].map(y=>[18,30,42,54].map(x=>`<circle cx="${x}" cy="${y}" r="2.2"/>`).join('')).join('')}</g><path d="M70 30h24c0 18-4 26-12 26s-12-8-12-26z" fill="#e8673c"/><path d="M82 56v20M74 78h16" stroke="#c9975e" stroke-width="4" stroke-linecap="round"/>`,
 shavuot:`<path d="M14 50h72l-8 32H22z" fill="#c9975e"/><path d="M14 50h72" stroke="#8a5a2b" stroke-width="4"/><g stroke="#e9b23a" stroke-width="4" stroke-linecap="round"><path d="M36 50V18M50 50V12M64 50V18"/></g><g fill="#f9c846">${[[36,18],[50,12],[64,18]].map(([x,y])=>`<ellipse cx="${x-4}" cy="${y+8}" rx="3" ry="6"/><ellipse cx="${x+4}" cy="${y+8}" rx="3" ry="6"/><ellipse cx="${x}" cy="${y}" rx="3" ry="6"/>`).join('')}</g><circle cx="28" cy="46" r="7" fill="#e8673c"/><circle cx="72" cy="46" r="7" fill="#8a6a99"/>`,
 bundle:`<rect x="10" y="38" width="80" height="46" rx="6" fill="#e8673c"/><rect x="6" y="28" width="88" height="14" rx="5" fill="#f39a4a"/><rect x="44" y="28" width="12" height="56" fill="#f9c846"/><path d="M50 28c-6-14-22-18-24-8s14 8 24 8zM50 28c6-14 22-18 24-8s-14 8-24 8z" fill="#f9c846"/>`,
+kippur:`<path d="M20 52c10-20 30-26 52-20-6 4-8 8-8 12 12-2 22 2 28 10-18 4-36 6-52 2-8 6-16 6-20-4z" fill="#fff" stroke="#5aa0d8" stroke-width="3"/><circle cx="66" cy="38" r="2.5" fill="#24408f"/><path d="M84 40l10-4-8 8" fill="#f9c846"/><path d="M30 70c8 6 16 6 24 0" stroke="#8dbb5a" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+sukkah:`<rect x="14" y="34" width="72" height="48" rx="3" fill="#e9c99a"/><path d="M8 34h84" stroke="#5a8a3a" stroke-width="10" stroke-linecap="round"/><path d="M14 30l8-10M34 30l6-12M56 30l4-12M76 30l6-10" stroke="#8dbb5a" stroke-width="5" stroke-linecap="round"/><rect x="38" y="50" width="24" height="32" rx="3" fill="#c9975e"/><circle cx="24" cy="48" r="5" fill="#e8673c"/><circle cx="76" cy="48" r="5" fill="#f9c846"/>`,
+flag:`<rect x="16" y="8" width="5" height="80" rx="2.5" fill="#c9975e"/><rect x="21" y="12" width="66" height="46" rx="3" fill="#fff" stroke="#d9e3f2" stroke-width="2"/><rect x="21" y="18" width="66" height="6" fill="#24408f"/><rect x="21" y="46" width="66" height="6" fill="#24408f"/><path d="M54 26l7 12H47zM54 42l-7-12h14z" fill="none" stroke="#24408f" stroke-width="2.5"/>`,
+fire:`<path d="M20 80l60-16M20 64l60 16" stroke="#c9975e" stroke-width="8" stroke-linecap="round"/><path d="M50 10c18 18 22 30 16 44-4 10-28 10-32 0-6-14 0-22 8-30 0 10 4 12 8 12-4-10-4-18 0-26z" fill="#e8673c"/><path d="M50 34c8 8 10 14 6 20-2 4-10 4-12 0-2-6 2-12 6-20z" fill="#f9c846"/>`,
 corner:`<rect x="46" y="10" width="8" height="76" rx="4" fill="#c9975e"/><path d="M12 18h56l10 9-10 9H12z" fill="#5aa0d8"/><path d="M88 42H32l-10 9 10 9h56z" fill="#f9c846"/><path d="M14 66h50l8 7-8 7H14z" fill="#8dbb5a"/>`
 };
 const blob=(k)=>`<svg class="gb" viewBox="0 0 100 100" preserveAspectRatio="none"><circle cx="-4" cy="10" r="22" fill="${k.c}" opacity=".55"/><circle cx="104" cy="96" r="26" fill="${k.c}" opacity=".4"/><circle cx="98" cy="4" r="12" fill="#f9c846" opacity=".6"/></svg>`;
 const gcov=k=>`<div class="gcov" style="background:${k.bg}">${blob(k)}<span class="gl"><svg viewBox="0 0 40 24"><path d="M4 22a16 16 0 0132 0" stroke="#e8673c" stroke-width="4" fill="none"/><path d="M9 22a11 11 0 0122 0" stroke="#f9c846" stroke-width="4" fill="none"/><path d="M14 22a6 6 0 0112 0" stroke="#5aa0d8" stroke-width="4" fill="none"/></svg>קשת בגן</span><b class="gt${k.t.length>13?' s':''}">${k.t}</b><span class="gs" style="background:${k.c}">${k.sub}</span><svg class="ga" viewBox="0 0 100 90">${GA[k.ga]}</svg></div>`;
 const pic=k=>k.img?`<img class="cov" src="img/kits/${k.img}.jpg?v=1" alt="כריכת ${k.t}" loading="lazy">`:gcov(k);
-const catIc={'הכול':'<path d="M3 18a9 9 0 0118 0M7 18a5 5 0 0110 0"/>','חגים':'<rect x="3" y="9" width="18" height="12" rx="1"/><path d="M2 9h20M12 9v12M12 9c-2-5-8-5-6 0M12 9c2-5 8-5 6 0"/>','עונות':'<path d="M5 19C5 9 11 4 20 4c0 10-5 15-15 15zM5 19l9-9"/>','אוריינות':'<path d="M3 5h7a2 2 0 012 2v13a2 2 0 00-2-2H3zM21 5h-7a2 2 0 00-2 2v13a2 2 0 012-2h7z"/>','רגשי':'<path d="M12 20s-8-5-8-11a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 6-8 11-8 11z"/>','יצירה':'<circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8 16 19 4M16 16 5 4"/>','משחקים':'<path d="M4 8h4a2 2 0 114 0h4v4a2 2 0 110 4v4h-4a2 2 0 10-4 0H4v-4a2 2 0 100-4z"/>','מספרים':'<path d="M5 8l2-2v12M10 8a2 2 0 014 0c0 2-4 5-4 10h4M17 6h3l-2 5a3 3 0 11-2 5"/>','שלטים':'<rect x="3" y="4" width="18" height="10" rx="2"/><path d="M12 14v7M8 21h8"/>','התארגנות':'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>'};
+const catIc={'הכול':'<path d="M3 18a9 9 0 0118 0M7 18a5 5 0 0110 0"/>','חגים':'<rect x="3" y="9" width="18" height="12" rx="1"/><path d="M2 9h20M12 9v12M12 9c-2-5-8-5-6 0M12 9c2-5 8-5 6 0"/>','עונות':'<path d="M5 19C5 9 11 4 20 4c0 10-5 15-15 15zM5 19l9-9"/>','טבע ומדע':'<circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 20 20M10 7v6M7 10h6"/>','אוריינות':'<path d="M3 5h7a2 2 0 012 2v13a2 2 0 00-2-2H3zM21 5h-7a2 2 0 00-2 2v13a2 2 0 012-2h7z"/>','מספרים':'<path d="M5 8l2-2v12M10 8a2 2 0 014 0c0 2-4 5-4 10h4M17 6h3l-2 5a3 3 0 11-2 5"/>','צבעים':'<path d="M12 3a9 9 0 100 18c1.5 0 2-1 2-2s-1-2 0-3 2-1 3-1a4 4 0 004-4c0-4.5-4-8-9-8z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>','רגשי':'<path d="M12 20s-8-5-8-11a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 6-8 11-8 11z"/>','שלטים':'<rect x="3" y="4" width="18" height="10" rx="2"/><path d="M12 14v7M8 21h8"/>','התארגנות':'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>','יצירה':'<circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8 16 19 4M16 16 5 4"/>','משחקים':'<path d="M4 8h4a2 2 0 114 0h4v4a2 2 0 110 4v4h-4a2 2 0 10-4 0H4v-4a2 2 0 100-4z"/>'};
 const cats=Object.keys(catIc);
 let cur='הכול';const cart=new Set();
 try{(JSON.parse(localStorage.getItem('ganbakis-cart'))||[]).forEach(i=>{if(i>=0&&i<kits.length)cart.add(i)})}catch(e){}
@@ -653,11 +661,12 @@ const plus='<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',check='
 const say=t=>{toast.textContent=t;toast.classList.add('show');clearTimeout(say.t);say.t=setTimeout(()=>toast.classList.remove('show'),2200)};
 const drawF=()=>{F.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join('');
  CT.innerHTML=cats.map((c,i)=>`<button type="button" class="cat" style="animation-delay:${.4+i*.07}s" aria-pressed="${c===cur}" data-c="${c}"><svg viewBox="0 0 24 24">${catIc[c]}</svg>${c}</button>`).join('')};
-const drawG=()=>{const list=kits.map((k,i)=>({k,i})).sort((a,b)=>(a.k.o??a.i)-(b.k.o??b.i)).filter(({k})=>cur==='הכול'||k.tags.includes(cur));
+const soon={'יצירה':'בקרוב! ערכות יצירה עם כל החומרים בפנים – למשל ערכה להכנת חנוכייה וסביבון.','משחקים':'בקרוב! משחקים מעוצבים לגן יעלו לכאן.'};
+const drawG=()=>{const list=kits.map((k,i)=>({k,i})).sort((a,b)=>(a.k.o??a.i)-(b.k.o??b.i)).filter(({k})=>cur==='הכול'||k.tags.includes(cur));document.querySelectorAll('.arr').forEach(a=>a.style.visibility=list.length?'':'hidden');
  G.innerHTML=list.length?list.map(({k,i})=>`<article class="kit"><div class="pic" style="background:${k.bg}"><span class="tag" style="${k.hot?'':'background:'+C.sage}">${k.hot||k.tags[0]}</span>${pic(k)}</div>
  <div class="body"><h3>${k.t}</h3><div class="meta">${k.pages} עמודים · <span style="white-space:nowrap">${k.age=='לצוות'?'לצוות הגן':'גילאי '+k.age}</span></div>
  <div class="row"><span class="price">₪${k.p}${k.old?`<s>₪${k.old}</s>`:''}</span>
- <button type="button" class="addb${cart.has(i)?' in':''}" data-i="${i}" aria-label="${cart.has(i)?'הסרה מהסל':'הוספה לסל'}: ${k.t}">${cart.has(i)?check:plus}</button></div></div></article>`).join(''):'<p class="empty">אין עדיין ערכות בקטגוריה הזו.</p>';
+ <button type="button" class="addb${cart.has(i)?' in':''}" data-i="${i}" aria-label="${cart.has(i)?'הסרה מהסל':'הוספה לסל'}: ${k.t}">${cart.has(i)?check:plus}</button></div></div></article>`).join(''):`<p class="empty">${soon[cur]||'אין עדיין ערכות בקטגוריה הזו.'}</p>`;
  G.scrollTo({left:0})};
 const save=()=>{try{localStorage.setItem('ganbakis-cart',JSON.stringify([...cart]))}catch(e){}};
 const toggle=i=>{cart.has(i)?cart.delete(i):cart.add(i);save();const c=$('cnt');c.textContent=cart.size;c.classList.remove('b');void c.offsetWidth;c.classList.add('b');drawG();drawCards();drawCart();say(cart.has(i)?`"${kits[i].t}" נוספה לסל · לצפייה בסל`:'הערכה הוסרה מהסל')};
