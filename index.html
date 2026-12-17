@@ -87,8 +87,7 @@ nav a:hover{background:var(--beige)}
 /* story */
 .story{height:900vh;position:relative;margin-top:50px}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#cdeaf6}
-.meadow{position:absolute;inset:0 -12% 0 0;background:url(img/meadow.jpg?v=3) center bottom/cover no-repeat;will-change:transform}
-@media (min-aspect-ratio:1579/1000){.meadow{background-image:url(img/meadow-wide.jpg?v=1)}}
+.meadow{position:absolute;inset:0 -6% 0 0;background:url(img/meadow-wide.jpg?v=2) center bottom/cover no-repeat;will-change:transform}
 .wash{position:absolute;inset:0;transition:background-color .6s;mix-blend-mode:multiply;pointer-events:none}
 .world{position:absolute;top:0;bottom:0;left:0;right:auto;will-change:transform}
 .it{position:absolute;bottom:7%;height:min(30vh,40vw);transform:translateX(-50%)}
@@ -795,7 +794,7 @@ const drawStory=()=>{
  const r=story.getBoundingClientRect(),run=story.offsetHeight-innerHeight;
  const p=still?0:Math.min(1,Math.max(0,-r.top/run));
  world.style.transform=`translateX(${-p*(K-1)*vw}px)`;
- meadow.style.transform=`translateX(${-p*.1*vw}px)`;
+ meadow.style.transform=`translateX(${-p*.05*vw}px)`;
  // nearest stop
  let near=0;P.forEach((q,i)=>{if(Math.abs(p-q)<Math.abs(p-P[near]))near=i});
  const dist=Math.abs(p-P[near])*(N-1);
