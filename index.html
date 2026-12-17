@@ -121,9 +121,10 @@ nav a:hover{background:var(--beige)}
 .filters button{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--paper);color:var(--ink);font-size:16px;cursor:pointer}
 .filters button[aria-pressed=true]{background:var(--sage);color:#fff}
 .carw{position:relative}
-.car{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 24px;scrollbar-width:none}
+.car{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px;padding:8px 4px 24px}
+@media(max-width:600px){.car{grid-template-columns:1fr 1fr;gap:12px}.kit .body{padding:12px}.kit h3{font-size:16px}.kit .tag.ct{display:none}.kit .tag{font-size:11px;padding:2px 9px;top:auto!important;bottom:8px;left:8px!important;right:auto!important;inset:auto auto 8px 8px!important;width:auto}.kit .price{font-size:19px;display:flex;flex-direction:column;line-height:1.1}.kit .price s{font-size:13px;margin:0}.addb{width:38px;height:38px;flex:none}.filters{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;padding-bottom:4px}.filters button{flex:none}}
 .car::-webkit-scrollbar{display:none}
-.kit{flex:none;width:min(270px,76vw);scroll-snap-align:start;background:var(--paper);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 22px #3a4a2a14;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.kit{min-width:0;background:var(--paper);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 22px #3a4a2a14;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
 .kit:hover{transform:translateY(-8px)}
 .kit .pic{aspect-ratio:1;display:grid;place-items:center;position:relative;overflow:hidden}
 .kit .pic svg{width:56%;position:relative;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
@@ -152,11 +153,11 @@ nav a:hover{background:var(--beige)}
 .addb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .addb.in{background:var(--sage);color:#fff}
 .addb:active{transform:scale(.9)}
-.arr{position:absolute;top:40%;width:48px;height:48px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 14px #0002;cursor:pointer;display:grid;place-items:center;z-index:2}
+.arr{display:none!important;position:absolute;top:40%;width:48px;height:48px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 14px #0002;cursor:pointer;display:grid;place-items:center;z-index:2}
 .arr svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2}
 .arr.prev{right:-10px}.arr.next{left:-10px}
 @media(max-width:700px){.arr{display:none}}
-.empty{color:var(--sage);padding:44px 24px;text-align:center;width:100%;font-size:19px;background:var(--paper);border-radius:24px;border:2px dashed #3f5d4833}
+.empty{grid-column:1/-1;color:var(--sage);padding:44px 24px;text-align:center;width:100%;font-size:19px;background:var(--paper);border-radius:24px;border:2px dashed #3f5d4833}
 
 /* about */
 .about .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,72px);align-items:center}
@@ -663,8 +664,8 @@ const say=t=>{toast.textContent=t;toast.classList.add('show');clearTimeout(say.t
 const drawF=()=>{F.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join('');
  CT.innerHTML=cats.map((c,i)=>`<button type="button" class="cat" style="animation-delay:${.4+i*.07}s" aria-pressed="${c===cur}" data-c="${c}"><svg viewBox="0 0 24 24">${catIc[c]}</svg>${c}</button>`).join('')};
 const soon={'יצירה':'בקרוב! ערכות יצירה עם כל החומרים בפנים – למשל ערכה להכנת חנוכייה וסביבון.','משחקים':'בקרוב! משחקים מעוצבים לגן יעלו לכאן.'};
-const drawG=()=>{const list=kits.map((k,i)=>({k,i})).sort((a,b)=>(a.k.o??a.i)-(b.k.o??b.i)).filter(({k})=>cur==='הכול'||k.tags.includes(cur));document.querySelectorAll('.arr').forEach(a=>a.style.visibility=list.length?'':'hidden');
- G.innerHTML=list.length?list.map(({k,i})=>`<article class="kit"><div class="pic" style="background:${k.bg}"><span class="tag" style="${k.hot?'':'background:'+C.sage}">${k.hot||k.tags[0]}</span>${pic(k)}</div>
+const drawG=()=>{const list=kits.map((k,i)=>({k,i})).sort((a,b)=>(a.k.o??a.i)-(b.k.o??b.i)).filter(({k})=>cur==='הכול'||k.tags.includes(cur));
+ G.innerHTML=list.length?list.map(({k,i})=>`<article class="kit"><div class="pic" style="background:${k.bg}"><span class="tag${k.hot?'':' ct'}" style="${k.hot?'':'background:'+C.sage}">${k.hot||k.tags[0]}</span>${pic(k)}</div>
  <div class="body"><h3>${k.t}</h3><div class="meta">${k.pages} עמודים · <span style="white-space:nowrap">${k.age=='לצוות'?'לצוות הגן':'גילאי '+k.age}</span></div>
  <div class="row"><span class="price">₪${k.p}${k.old?`<s>₪${k.old}</s>`:''}</span>
  <button type="button" class="addb${cart.has(i)?' in':''}" data-i="${i}" aria-label="${cart.has(i)?'הסרה מהסל':'הוספה לסל'}: ${k.t}">${cart.has(i)?check:plus}</button></div></div></article>`).join(''):`<p class="empty">${soon[cur]||'אין עדיין ערכות בקטגוריה הזו.'}</p>`;
