@@ -168,6 +168,32 @@ footer .small{grid-column:1/-1;border-top:1px solid #ffffff26;padding-top:18px;f
 
 #cart{position:fixed;inset-block-end:18px;inset-inline-start:18px;z-index:20;background:var(--blue);color:#fff;border-radius:999px;padding:12px 20px;font:600 16px Fredoka,Rubik,sans-serif;box-shadow:0 8px 24px #0003;display:none}
 
+/* story */
+.story{height:620vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:linear-gradient(#f7ecdd,#f3e2cb)}
+.sky,.hills,.world,.ground{position:absolute;inset-block:0;right:0;will-change:transform}
+.sky{width:180%}.hills{width:300%}.world{width:500%}
+.sun{position:absolute;top:36%;right:16%;width:min(16vh,22vw);aspect-ratio:1;border-radius:50%;background:var(--sun)}
+.cloud{position:absolute;height:min(7vh,10vw);aspect-ratio:3;background:#fbf4ea;border-radius:999px;box-shadow:0 2px 0 #e6d3b8}
+.cloud::before{content:"";position:absolute;width:45%;aspect-ratio:1;border-radius:50%;background:inherit;top:-45%;right:20%}
+.hill{position:absolute;bottom:10%;border-radius:50% 50% 0 0;aspect-ratio:2/1}
+.ground{left:0;width:auto;inset-block:auto 0;height:13%;background:#e2c49a;border-top:6px solid #d1ad7c;background-image:repeating-linear-gradient(90deg,transparent 0 40px,#d1ad7c55 40px 44px)}
+.it{position:absolute;bottom:12%;height:min(40vh,62vw);transform:translateX(50%)}
+.it.last{height:min(36vh,46vw)}
+.it svg{height:100%;width:auto;display:block}
+.kidw{position:absolute;bottom:10.5%;left:50%;height:min(36vh,52vw);transform:translateX(-50%);z-index:3}
+.kidw svg{height:100%;width:auto;display:block;overflow:visible}
+.cap{position:absolute;inset-inline:0;top:12%;text-align:center;padding:0 16px;z-index:4;opacity:0;pointer-events:none}
+.cap h2{font-size:clamp(30px,5.4vw,66px);margin:0 auto;max-width:13em}
+.cap p{font-size:clamp(17px,1.6vw,21px);color:var(--soft);margin:12px auto 0;max-width:30em}
+.cap.on{pointer-events:auto}
+.cap .btn{margin-top:18px}
+.hint{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);z-index:4;font-size:14px;color:#6b5d52;display:flex;flex-direction:column;align-items:center;gap:4px}
+.hint i{width:22px;height:34px;border:2.5px solid currentColor;border-radius:12px;position:relative}
+.hint i::after{content:"";position:absolute;width:4px;height:8px;border-radius:2px;background:currentColor;left:50%;top:6px;margin-left:-2px;animation:wheel 1.6s infinite}
+@keyframes wheel{to{transform:translateY(10px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.story{height:auto}.stage{position:relative}.hint{display:none}}
+
 /* motion */
 #bar{position:fixed;top:0;inset-inline-start:0;height:4px;width:100%;z-index:30;transform-origin:right;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),var(--lilac),var(--coral),var(--sun),var(--green))}
 header{transition:box-shadow .3s}
@@ -236,6 +262,32 @@ header.sc{box-shadow:0 6px 20px #8a6a4a22}
       <a class="btn" href="#kits">לכל הערכות</a>
       <a class="btn alt" href="#club">הצטרפות למועדון</a>
     </div>
+  </div>
+</section>
+
+<section class="story" id="story" aria-label="טיול בגן">
+  <div class="stage">
+    <div class="sky"><div class="sun"></div><div class="cloud" style="right:30%;top:14%"></div><div class="cloud" style="right:52%;top:24%"></div><div class="cloud" style="right:70%;top:10%"></div><div class="cloud" style="right:88%;top:20%"></div></div>
+    <div class="hills"><div class="hill" style="right:-2%;width:14%;background:#c8b3e3"></div><div class="hill" style="right:10%;width:12%;background:#1f5b3e"></div><div class="hill" style="right:24%;width:16%;background:#f2b52a"></div><div class="hill" style="right:40%;width:12%;background:#e9694b"></div><div class="hill" style="right:52%;width:15%;background:#c8b3e3"></div><div class="hill" style="right:68%;width:12%;background:#2448b5"></div><div class="hill" style="right:80%;width:18%;background:#1f5b3e"></div></div>
+    <div class="ground"></div>
+    <div class="world"><div class="it" style="right:25.4%"><svg viewBox="0 0 300 260"><path d="M20 260V170a70 70 0 01140 0v90h-40v-90a30 30 0 00-60 0v90z" fill="#e2c49a"/><path d="M20 260V170a70 70 0 0136-61v151z" fill="#fff" opacity=".18"/><rect x="170" y="170" width="90" height="90" rx="6" fill="#e9694b"/><rect x="180" y="80" width="80" height="90" rx="6" fill="#c8b3e3"/><path d="M170 80l50-62 50 62z" fill="#2448b5"/><rect x="40" y="40" width="60" height="60" rx="6" fill="#f2b52a" transform="rotate(-8 70 70)"/></svg></div><div class="it" style="right:41.4%"><svg viewBox="0 0 280 300"><path d="M40 300c0-120 40-190 110-190s110 70 110 190z" fill="#c8b3e3"/><g transform="rotate(-12 110 120)"><rect x="96" y="40" width="26" height="150" rx="4" fill="#2448b5"/><path d="M96 42l13-36 13 36z" fill="#2448b5"/></g><g transform="rotate(-3 140 120)"><rect x="128" y="20" width="26" height="170" rx="4" fill="#f2b52a"/><path d="M128 22l13-36 13 36z" fill="#f2b52a"/></g><g transform="rotate(8 170 120)"><rect x="158" y="34" width="26" height="160" rx="4" fill="#e9694b"/><path d="M158 36l13-36 13 36z" fill="#e9694b"/></g><g transform="rotate(16 200 130)"><rect x="186" y="50" width="26" height="150" rx="4" fill="#1f5b3e"/><path d="M186 52l13-36 13 36z" fill="#1f5b3e"/></g><rect x="80" y="160" width="150" height="140" rx="14" fill="#f1e2cc"/><g fill="#a2836a"><circle cx="100" cy="190" r="3"/><circle cx="130" cy="214" r="3"/><circle cx="170" cy="186" r="3"/><circle cx="204" cy="230" r="3"/><circle cx="118" cy="262" r="3"/><circle cx="190" cy="270" r="3"/><circle cx="150" cy="246" r="3"/></g></svg></div><div class="it" style="right:57.4%"><svg viewBox="0 0 300 280" font-family="Fredoka,Rubik,sans-serif" font-weight="700" font-size="72" text-anchor="middle"><rect x="20" y="180" width="100" height="100" rx="10" fill="#2448b5"/><text x="70" y="255" fill="#fff">א</text><rect x="130" y="180" width="100" height="100" rx="10" fill="#e9694b"/><text x="180" y="255" fill="#fff">ב</text><g transform="rotate(-6 130 120)"><rect x="76" y="72" width="100" height="100" rx="10" fill="#f2b52a"/><text x="126" y="148" fill="#2b2420">ג</text></g><g transform="rotate(10 250 140)"><rect x="236" y="116" width="60" height="60" rx="8" fill="#1f5b3e"/><text x="266" y="164" font-size="44" fill="#fff">3</text></g></svg></div><div class="it" style="right:73.4%"><svg viewBox="0 0 280 340"><rect x="126" y="180" width="28" height="160" rx="8" fill="#b8895a"/><path d="M140 20c70 0 110 50 100 110-8 46-50 74-100 74S48 176 40 130C30 70 70 20 140 20z" fill="#1f5b3e"/><path d="M90 60c20-20 50-26 70-20" stroke="#2a7350" stroke-width="14" fill="none" stroke-linecap="round"/><circle cx="96" cy="110" r="15" fill="#e9694b"/><circle cx="170" cy="80" r="15" fill="#f2b52a"/><circle cx="190" cy="150" r="15" fill="#e9694b"/><circle cx="120" cy="164" r="15" fill="#f2b52a"/><circle cx="150" cy="124" r="15" fill="#c8b3e3"/></svg></div><div class="it last" style="right:93.2%"><svg viewBox="0 0 360 340"><g transform="rotate(-10 120 90)"><rect x="100" y="20" width="30" height="150" rx="5" fill="#e9694b"/><path d="M100 22l15-40 15 40z" fill="#e9694b"/></g><g transform="rotate(5 180 90)"><rect x="166" y="0" width="30" height="170" rx="5" fill="#f2b52a"/><path d="M166 2l15-40 15 40z" fill="#f2b52a"/></g><g transform="rotate(18 240 100)"><rect x="226" y="30" width="30" height="150" rx="5" fill="#1f5b3e"/><path d="M226 32l15-40 15 40z" fill="#1f5b3e"/></g><path d="M20 130h320v90c0 70-70 120-160 120S20 290 20 220z" fill="#2448b5"/><path d="M38 148h284v72c0 58-60 100-142 100S38 278 38 220z" fill="none" stroke="#f2b52a" stroke-width="5" stroke-dasharray="12 9"/><rect x="10" y="112" width="340" height="40" rx="10" fill="#1a3690"/><text x="180" y="250" text-anchor="middle" font-family="Fredoka,Rubik,sans-serif" font-weight="700" font-size="54" fill="#fbf4ea">גן בכיס</text></svg></div></div>
+    <div class="kidw"><svg viewBox="0 0 200 300" aria-hidden="true">
+<ellipse class="sh" cx="100" cy="292" rx="46" ry="7" fill="#5a3d22" opacity=".15"/>
+<g class="lb"><rect x="91" y="180" width="20" height="88" rx="10" fill="#1a3690"/><path d="M78 262h34v16H86a8 8 0 01-8-8z" fill="#2b2420"/></g>
+<g class="ab"><rect x="92" y="122" width="17" height="66" rx="8.5" fill="#c9553a"/><circle cx="100" cy="192" r="10" fill="#e3ad86"/></g>
+<rect x="116" y="116" width="40" height="70" rx="13" fill="#1f5b3e"/><rect x="121" y="140" width="30" height="22" rx="7" fill="#2a7350"/><rect x="126" y="126" width="20" height="5" rx="2.5" fill="#f2b52a"/>
+<rect x="72" y="110" width="56" height="88" rx="22" fill="#e9694b"/><path d="M82 120h20" stroke="#fbf4ea" stroke-width="6" stroke-linecap="round" opacity=".5"/>
+<rect x="72" y="168" width="56" height="30" rx="11" fill="#2448b5"/>
+<g class="lf"><rect x="91" y="180" width="20" height="88" rx="10" fill="#2448b5"/><path d="M78 262h34v16H86a8 8 0 01-8-8z" fill="#3a2f29"/><rect x="80" y="262" width="30" height="4" fill="#fbf4ea" opacity=".7"/></g>
+<g class="hd"><circle cx="96" cy="72" r="40" fill="#f3d2b3"/>
+<path d="M60 74c-4-28 14-44 38-44s40 14 38 40c-8-6-16-10-28-10-16 0-22 6-32 6-6 0-10 3-16 8z" fill="#2b2420"/>
+<path d="M57 58c3-24 21-36 44-35s37 15 37 35z" fill="#f2b52a"/><path d="M62 56H32a7 7 0 007 9h24z" fill="#e0a21e"/><circle cx="99" cy="25" r="5" fill="#e9694b"/>
+<circle cx="113" cy="78" r="8" fill="#e3ad86"/><circle cx="74" cy="76" r="4.5" fill="#2b2420"/><circle cx="72.5" cy="74.5" r="1.4" fill="#fff"/>
+<circle cx="80" cy="90" r="6.5" fill="#e9694b" opacity=".35"/><path d="M60 92q7 7 14 2" stroke="#2b2420" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+<g class="af"><rect x="92" y="122" width="17" height="66" rx="8.5" fill="#e9694b"/><rect x="92" y="122" width="17" height="30" rx="8.5" fill="#f07c60"/><circle cx="100" cy="192" r="10" fill="#f3d2b3"/></g>
+</svg></div>
+    <div class="cap" data-i="0"><h2>כל בוקר בגן הוא הרפתקה חדשה</h2><p>גללו למטה ובואו נצא לטיול קטן.</p></div><div class="cap" data-i="1"><h2>בונים, מגלים ומדמיינים</h2><p>ערכות שמזמינות לשחק, לבנות ולהתנסות.</p></div><div class="cap" data-i="2"><h2>צבעים, גזירה והדבקה</h2><p>בלי ערבים של הכנות: הכול מוכן להדפסה.</p></div><div class="cap" data-i="3"><h2>אותיות ומספרים דרך משחק</h2><p>למידה שמרגישה כמו כיף, לגילאי 3–6.</p></div><div class="cap" data-i="4"><h2>חגים ועונות, כל חודש מחדש</h2><p>ט״ו בשבט, פורים, פסח, הקיץ והסתיו.</p></div><div class="cap" data-i="5"><h2>והכול מחכה לך בכיס</h2><a class="btn" href="#kits">לכל הערכות</a></div>
+    <div class="hint" aria-hidden="true"><i></i>גללו</div>
   </div>
 </section>
 
@@ -411,15 +463,37 @@ const qa=[
 document.getElementById('qa').innerHTML=qa.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
 
+
+// story
+const story=document.getElementById('story'),sky=story.querySelector('.sky'),hl=story.querySelector('.hills'),wd=story.querySelector('.world'),gr=story.querySelector('.ground'),kid=story.querySelector('.kidw svg'),caps=[...story.querySelectorAll('.cap')],hint=story.querySelector('.hint');
+const P=[0,.18,.38,.58,.78,1],part=c=>kid.querySelector(c);
+const lf=part('.lf'),lb=part('.lb'),af=part('.af'),ab=part('.ab'),hd=part('.hd');
+const heroTxt=document.querySelector('.hero .txt');
+const drawStory=()=>{
+ const r=story.getBoundingClientRect(),vw=story.clientWidth,run=story.offsetHeight-innerHeight;
+ let p=still?1:Math.min(1,Math.max(0,-r.top/run));
+ sky.style.transform=`translateX(${p*.8*vw}px)`;hl.style.transform=`translateX(${p*2*vw}px)`;wd.style.transform=`translateX(${p*4*vw}px)`;
+ gr.style.backgroundPosition=`${p*4*vw}px 0`;
+ const walking=p>0&&p<1,_w=0,ph=p*44*Math.PI,a=walking?Math.sin(ph)*28:0,b=walking?Math.abs(Math.cos(ph))*-6:0;
+ lf.setAttribute('transform',`rotate(${a} 101 186)`);lb.setAttribute('transform',`rotate(${-a} 101 186)`);
+ af.setAttribute('transform',`rotate(${-a*.9} 100 128)`);ab.setAttribute('transform',`rotate(${a*.9} 100 128)`);
+ kid.parentNode.style.transform=`translateX(calc(-50% + ${Math.max(0,(p-.9)/.1)*.28*vw}px))`;kid.style.transform=`translateY(${b}px)`;hd.setAttribute('transform',p>=1?'rotate(-6 96 100)':`rotate(${walking?Math.sin(ph*2)*2:0} 96 100)`);
+ caps.forEach((c,i)=>{const d=p-P[i];let o=Math.min(1,Math.max(0,(.1-Math.abs(d))/.045));if(i===P.length-1&&d>=0)o=1;if(i===0&&d<=0)o=1;
+  c.style.opacity=o;c.style.transform=`translateY(${-d*260}px) scale(${.94+.06*o})`;c.classList.toggle('on',o>.5)});
+ hint.style.opacity=Math.max(0,1-p*12);
+};
 // motion
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hdr=document.querySelector('header'),bar=document.getElementById('bar'),bg=document.querySelector('.hero .bg'),strips=[...document.querySelectorAll('.strip')];
 let tick=false;
 const onScroll=()=>{tick=false;const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
  hdr.classList.toggle('sc',y>10);bar.style.transform=`scaleX(${h>0?y/h:0})`;
+ drawStory();
  if(still)return;
+ if(heroTxt&&y<1000&&innerWidth>900){heroTxt.style.transform=`translateY(${y*.35}px) scale(${1-y/2500})`;heroTxt.style.opacity=Math.max(0,1-y/600)}
  if(bg&&y<900)bg.style.transform=`translateY(${y*.25}px)`;
  if(innerWidth>640)for(const s of strips){const r=s.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)s.style.backgroundPosition=`center ${50+(r.top+r.height/2-innerHeight/2)/innerHeight*-30}%`}};
+addEventListener('resize',()=>requestAnimationFrame(onScroll));
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
 let io=null;
 if(!still&&'IntersectionObserver' in window){
