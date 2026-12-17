@@ -86,9 +86,19 @@ nav a:hover{background:var(--beige)}
 
 /* story */
 .story{height:900vh;position:relative;margin-top:50px}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#cdeaf6}
-.meadow{position:absolute;inset:0 -6% 0 0;background:url(img/meadow-wide.jpg?v=2) center bottom/cover no-repeat;will-change:transform}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#cdeaf6;max-width:166vh;margin:0 auto}
+@media(min-aspect-ratio:166/100){.stage{border-radius:0 0 32px 32px;box-shadow:0 10px 40px #3a4a2a1f}}
+.meadow{position:absolute;inset:0 -6% 0 0;background:url(img/meadow.jpg?v=3) center bottom/cover no-repeat;will-change:transform}
 .wash{position:absolute;inset:0;transition:background-color .6s;mix-blend-mode:multiply;pointer-events:none}
+.esl{height:100%;aspect-ratio:160/210;display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 10px 8px #3a4a2a30)}
+.esl .bd{position:relative;width:100%;aspect-ratio:1;background:#fff;border-radius:12px;padding:5%;box-sizing:border-box;border-bottom:8px solid var(--wood)}
+.esl .bd>*{position:relative!important;inset:auto!important;width:100%;height:100%;border-radius:8px;display:flex}
+.esl .bd .gcov{position:relative}
+.esl .lg{width:100%;height:auto;flex:none}
+.card .mini{display:flex;gap:6px;align-items:center;margin:0 0 10px}
+.card .mini span{position:relative;width:38px;height:38px;border-radius:8px;overflow:hidden;flex:none;box-shadow:0 2px 6px #0002}
+.card .mini span .gcov .gs,.card .mini span .gcov .gl,.card .mini span .gcov .gt{display:none}.card .mini span .gcov .ga{width:80cqw;margin:auto}
+.card .mini b{font-weight:400;color:var(--soft);font-size:14px}
 .world{position:absolute;top:0;bottom:0;left:0;right:auto;will-change:transform}
 .it{position:absolute;bottom:7%;height:min(30vh,40vw);transform:translateX(-50%)}
 .it svg{height:100%;width:auto;display:block;filter:drop-shadow(0 10px 8px #3a4a2a30)}
@@ -768,20 +778,23 @@ $('qa').innerHTML=qa.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></
  const av=src.cloneNode(true);av.setAttribute('viewBox','84 28 76 76');av.querySelectorAll('.bob2,ellipse').forEach(e=>e.remove());$('av').append(av);}
 // story: each stop is a different kit
 const story=$('story'),stage=story.querySelector('.stage'),meadow=story.querySelector('.meadow'),wash=story.querySelector('.wash'),world=story.querySelector('.world'),duo=story.querySelector('.duo'),cardsEl=$('cards'),stopEl=$('stop'),hint=story.querySelector('.hint');
-const route=[0,1,2,3,4,5];
+const CATS=[['חגים','ט״ו בשבט','כל חגי השנה – מראש השנה ועד שבועות'],['עונות','עונות השנה','סתיו, חורף, אביב וקיץ בגן'],['טבע ומדע','חוקרים את הטבע','תצפית, גילוי ולמידה בחצר'],['אוריינות','אותיות בעברית','אותיות, צלילים והכנה לכיתה א׳'],['מספרים','דפי ספרות להדפסה','ספרות, כמויות ומשחקי ספירה'],['צבעים','צבעים וצורות','מיון, התאמה ויצירה'],['רגשי','רגשות','הכרת רגשות, שיח וחברות'],['שלטים','שלטי שירותים ודלתות','שלטים ולוחות מעוצבים לכל פינה בגן'],['התארגנות','טפסים לאסיפת הורים','פתיחת שנה ואסיפות הורים בקלות']]
+ .map(([c,main,line])=>({c,line,k:kits.find(k=>k.t===main),list:kits.map((k,i)=>({k,i})).filter(x=>x.k.tags.includes(c))})).filter(x=>x.k&&x.list.length);
+const route=CATS;
 const N=route.length+2,K=N;
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)story.style.height=(N*110)+'vh';
 const P=Array.from({length:N},(_,i)=>i/(N-1));
 const pocket=`<svg viewBox="0 0 360 300"><g fill="none" stroke-width="26"><path d="M40 250a140 140 0 0 1 280 0" stroke="${C.coral}"/><path d="M66 250a114 114 0 0 1 228 0" stroke="${C.orange}"/><path d="M92 250a88 88 0 0 1 176 0" stroke="${C.sun}"/><path d="M118 250a62 62 0 0 1 124 0" stroke="${C.leaf}"/><path d="M144 250a36 36 0 0 1 72 0" stroke="${C.sky}"/></g><g fill="#fff"><circle cx="30" cy="244" r="22"/><circle cx="58" cy="236" r="26"/><circle cx="84" cy="248" r="18"/><circle cx="330" cy="244" r="22"/><circle cx="302" cy="236" r="26"/><circle cx="276" cy="248" r="18"/></g><rect x="96" y="232" width="168" height="56" rx="14" fill="#fffaf3" stroke="${C.wood}" stroke-width="5"/><text x="180" y="272" text-anchor="middle" font-family="Varela Round,Rubik,sans-serif" font-size="34" fill="${C.sage}">קשת בגן</text></svg>`;
 const stand=s=>`<svg viewBox="0 0 160 200"><ellipse cx="80" cy="192" rx="66" ry="8" fill="#2e4a1c" opacity=".18"/><rect x="18" y="150" width="124" height="40" rx="10" fill="${C.wood}"/><rect x="18" y="150" width="124" height="10" rx="5" fill="#f2dbb6"/><g transform="translate(20 20) scale(1.2)">${s.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g></svg>`;
-const easel=k=>`<svg viewBox="0 0 160 200"><ellipse cx="80" cy="194" rx="62" ry="7" fill="#2e4a1c" opacity=".18"/><path d="M40 120 22 192M120 120l18 72M80 120v70" stroke="${C.wood}" stroke-width="7" stroke-linecap="round"/><rect x="8" y="6" width="144" height="144" rx="12" fill="#fff"/><image href="img/kits/${k.img}.jpg?v=1" x="14" y="12" width="132" height="132" preserveAspectRatio="xMidYMid slice" clip-path="inset(0 round 8px)"/><rect x="0" y="146" width="160" height="10" rx="5" fill="${C.wood}"/></svg>`;
-world.innerHTML=route.map(i=>`<div class="it">${easel(kits[i])}</div>`).join('')+`<div class="it last" style="height:min(32vh,44vw)">${pocket}</div>`;
+const easel=k=>`<div class="esl"><div class="bd">${pic(k)}</div><svg viewBox="0 0 160 70" class="lg"><path d="M40 0 22 64M120 0l18 64M80 0v62" stroke="${C.wood}" stroke-width="7" stroke-linecap="round"/><ellipse cx="80" cy="66" rx="62" ry="4" fill="#2e4a1c" opacity=".18"/></svg></div>`;
+world.innerHTML=route.map(r=>`<div class="it">${easel(r.k)}</div>`).join('')+`<div class="it last" style="height:min(32vh,44vw)">${pocket}</div>`;
 const items=[...world.children];
 const drawCards=()=>{cardsEl.innerHTML=`<div class="card intro"><div><h3>כל בוקר בגן הוא הרפתקה חדשה</h3><p>גללו למטה ובואו נצא לטיול קטן.</p></div></div>`+
- route.map((i,n)=>{const k=kits[i];return `<div class="card"><div class="th" style="background:${k.bg}">${pic(k)}</div><div><span class="tag">ערכה ${n+1} מתוך ${route.length}${k.hot?' · '+k.hot:''}</span><h3>${k.t}</h3><p>${k.d}</p><div class="row"><span class="price">₪${k.p}</span><button type="button" class="btn${cart.has(i)?'':' warm'}" data-i="${i}">${cart.has(i)?'בסל ✓':'הוספה לסל'}</button></div></div></div>`}).join('')+
- `<div class="card end"><div><h3>והכול מחכה לך בקשת בגן</h3><p>עוד ערכות, חגים ונושאים בחנות.</p><div class="row"><a class="btn" href="#kits">לכל הערכות</a></div></div></div>`;
+ route.map((r,n)=>`<div class="card kc"><div class="th" style="background:${r.k.bg}">${pic(r.k)}</div><div><span class="tag">עצירה ${n+1} מתוך ${route.length} · ${r.list.length} ${r.list.length>1?'מוצרים':'מוצר'}</span><h3>${r.c}</h3><p>${r.line}</p><div class="mini">${r.list.slice(0,4).map(({k})=>`<span title="${k.t}">${pic(k)}</span>`).join('')}${r.list.length>4?`<b>+${r.list.length-4}</b>`:''}</div><div class="row"><button type="button" class="btn warm" data-cat="${r.c}">לכל ${r.c==='רגשי'?'הערכות הרגשיות':r.c==='שלטים'?'השלטים':r.c==='התארגנות'?'ערכות ההתארגנות':'ערכות ה'+r.c}</button></div></div></div>`).join('')+
+ `<div class="card end"><div><h3>והכול מחכה לך בקשת בגן</h3><p>כל הערכות, השלטים והלוחות – בחנות אחת.</p><div class="row"><a class="btn" href="#kits">לכל הערכות</a></div></div></div>`;
  cards=[...cardsEl.children];onScroll()};
 let cards=[];
-cardsEl.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)toggle(+b.dataset.i)});
+cardsEl.addEventListener('click',e=>{const c=e.target.closest('button[data-cat]');if(c){pick(c.dataset.cat);$('kits').scrollIntoView({behavior:'smooth'});return}const b=e.target.closest('button[data-i]');if(b)toggle(+b.dataset.i)});
 const part=c=>duo.querySelector(c);
 const T={lf:part('.tlf'),lb:part('.tlb'),ab:part('.tab'),kf:part('.klf'),kb:part('.klb'),b1:part('.bob1'),b2:part('.bob2'),sp:part('.spark')};
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -807,10 +820,10 @@ const drawStory=()=>{
  T.sp.style.opacity=walking?0:1;
  cards.forEach((c,i)=>{const d=(p-P[i])*(N-1);let o=Math.min(1,Math.max(0,(.42-Math.abs(d))/.18));if(i===N-1&&d>=0)o=1;if(i===0&&d<=0)o=1;
   c.style.opacity=o;c.style.transform=`translateX(-50%) translateY(${-d*70}px) scale(${.92+.08*o})`;c.classList.toggle('on',o>.5)});
- const kitStop=near>0&&near<N-1?kits[route[near-1]]:null;
+ const stopR=near>0&&near<N-1?route[near-1]:null,kitStop=stopR&&stopR.k;
  wash.style.backgroundColor=kitStop&&dist<.45?kitStop.c+'40':'transparent';
  items.forEach((el,n)=>{const d=Math.abs(p-P[n+1])*(N-1);el.style.transform=`translateX(-50%) scale(${.86+.14*Math.max(0,1-d/.5)})`});
- stopEl.textContent=kitStop?`עצירה ${near} · ${kitStop.t}`:near===N-1?'הגענו!':'יוצאים לדרך';
+ stopEl.textContent=stopR?`עצירה ${near} · ${stopR.c}`:near===N-1?'הגענו!':'יוצאים לדרך';
  hint.style.opacity=Math.max(0,1-p*20);
 };
 
