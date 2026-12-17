@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>גן בכיס</title>
+<meta name="description" content="גן בכיס – ערכות פעילות מעוצבות להדפסה לגננות, סייעות והורים: חגים, עונות, אותיות ומספרים לגילאי 3–6. מועדון חודשי, סדנאות לצוותי גן וערכה במתנה.">
+<meta property="og:title" content="גן בכיס – ערכות פעילות לגן, מוכנות להדפסה">
+<meta property="og:description" content="ערכות פעילות מעוצבות לגננות ולהורים: חגים, עונות, אותיות ומספרים. מורידים, מדפיסים, מפעילים.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta name="theme-color" content="#ffcf3d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M6 8h28v14c0 9-6 14-14 14S6 31 6 22z' fill='%232257c9'/%3E%3Cpath d='M12 8V3h4v5zM18 8V1h4v7zM24 8V4h4v4z' fill='%23ff4f8b'/%3E%3Cpath d='M10 18h20' stroke='%23ffcf3d' stroke-width='2' stroke-dasharray='3 3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121a2b);--ink:light-dark(#1b2236,#f3f1ea);--soft:light-dark(#5a6178,#b9bccb);
+--sun:light-dark(#ffcf3d,#e8b520);--sky:light-dark(#2257c9,#4d7fe8);--deep:light-dark(#163a8a,#0b1630);
+--pink:#ff4f8b;--card:light-dark(#fff8e1,#1c2740);--line:light-dark(#efe4bf,#2c3a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Rubik,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(38px,6vw,64px);font-weight:700}
+h2{font-size:clamp(30px,4vw,46px);font-weight:700}
+h3{font-size:22px;font-weight:600}
+p{margin:0 0 1em}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(44px,6vw,90px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;font:600 18px Fredoka,Rubik,sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--pink);color:#fff;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2.5px currentColor}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+
+/* nav */
+header{position:sticky;top:0;z-index:10;background:var(--sun);color:#1b2236}
+header .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font:700 26px Fredoka,sans-serif;text-decoration:none;flex:none}
+.logo svg{width:40px;height:40px}
+nav{display:flex;gap:4px;margin-inline-start:auto;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;font-weight:500;padding:10px 12px;border-radius:12px}
+nav a:hover{background:#ffffff66}
+header .btn{min-height:44px;padding:0 18px;font-size:16px;flex:none}
+@media(max-width:820px){nav{display:none}header .btn{margin-inline-start:auto}}
+
+/* hero */
+.hero{background:var(--sun);color:#1b2236;padding-top:clamp(24px,4vw,56px);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,60px);align-items:center}
+.hero p.lead{font-size:clamp(18px,1.6vw,21px);max-width:34em}
+.hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
+.hero .tags li{background:#fff;border-radius:999px;padding:6px 14px;font-size:15px;font-weight:500}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn.alt{color:#1b2236}
+.hero svg.art{width:100%;height:auto;display:block}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero svg.art{max-width:520px;margin-inline:auto}}
+.wave{display:block;width:100%;height:48px;color:var(--bg)}
+
+/* sections */
+.kicker{color:var(--pink);font-weight:700;font-size:16px;margin-bottom:6px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px}
+.head p{color:var(--soft);max-width:36em;margin:0}
+
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font:500 16px Rubik,sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:#fff}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.kit{background:var(--card);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.kit .pic{aspect-ratio:4/3;display:grid;place-items:center}
+.kit .pic svg{width:58%;height:auto}
+.kit .body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.kit .meta{font-size:15px;color:var(--soft);margin-bottom:10px}
+.kit .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;gap:10px}
+.kit .price{font:700 24px Fredoka,sans-serif}
+.kit .price s{font-size:16px;color:var(--soft);font-weight:500;margin-inline-start:6px}
+.kit button{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font:600 16px Fredoka,Rubik,sans-serif;cursor:pointer}
+.kit button.in{background:var(--pink);color:#fff}
+.badge{position:absolute;inset-block-start:12px;inset-inline-start:12px;background:var(--pink);color:#fff;font-size:14px;font-weight:700;padding:3px 12px;border-radius:999px}
+.kit .pic{position:relative}
+.note{font-size:14px;color:var(--soft);margin-top:18px}
+
+/* about */
+.about{background:var(--sky);color:#fff}
+.about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:center}
+.about .kicker{color:var(--sun)}
+.portrait{aspect-ratio:1;border-radius:50% 50% 46% 54%/55% 48% 52% 45%;background:var(--sun);display:grid;place-items:center;overflow:hidden}
+.portrait svg{width:82%}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.facts div{background:#ffffff1f;border-radius:18px;padding:14px 16px}
+.facts b{display:block;font:700 30px Fredoka,sans-serif;color:var(--sun)}
+.facts span{font-size:15px}
+@media(max-width:820px){.about .wrap{grid-template-columns:1fr}.portrait{max-width:300px;margin-inline:auto}}
+
+/* club */
+.club .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.plan{border:2.5px solid var(--line);border-radius:26px;padding:26px;display:flex;flex-direction:column}
+.plan.top{border-color:var(--pink);background:var(--card)}
+.plan .p{font:700 44px Fredoka,sans-serif;margin:4px 0 2px}
+.plan .p small{font-size:17px;font-weight:500;color:var(--soft)}
+.plan ul{padding:0;margin:16px 0 24px;list-style:none;display:grid;gap:9px}
+.plan li{padding-inline-start:28px;position:relative}
+.plan li::before{content:"";position:absolute;inset-inline-start:0;top:6px;width:16px;height:16px;border-radius:50%;background:var(--sun);box-shadow:inset 0 0 0 4px var(--bg)}
+.plan .btn{margin-top:auto}
+@media(max-width:900px){.club .wrap{grid-template-columns:1fr}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s}
+.step{position:relative;padding-top:58px}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:0;inset-inline-start:0;width:46px;height:46px;border-radius:50%;background:var(--sun);color:#1b2236;display:grid;place-items:center;font:700 22px Fredoka,sans-serif}
+.step p{color:var(--soft);margin:0}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* workshops */
+.work{background:var(--card)}
+.ws{display:grid;gap:14px}
+.w{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:20px;align-items:center;background:var(--bg);border-radius:22px;padding:18px 22px}
+.w .d{text-align:center;font-family:Fredoka,sans-serif;background:var(--sky);color:#fff;border-radius:16px;padding:8px}
+.w .d b{display:block;font-size:30px;line-height:1}
+.w p{margin:0;color:var(--soft)}
+@media(max-width:640px){.w{grid-template-columns:80px minmax(0,1fr)}.w .btn{grid-column:1/-1}}
+
+/* free kit */
+.free{background:var(--pink);color:#fff}
+.free .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+form{display:grid;gap:12px}
+label{font-weight:500;font-size:15px}
+input,select{width:100%;min-height:52px;border-radius:16px;border:0;padding:0 16px;font:16px Rubik,sans-serif;background:#fff;color:#1b2236}
+.free .btn{background:#1b2236}
+#ok{font-weight:600;min-height:1.5em;margin:0}
+@media(max-width:820px){.free .wrap{grid-template-columns:1fr}}
+
+/* faq */
+details{border-bottom:2px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font:600 20px Fredoka,Rubik,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:32px;align-items:center}
+summary::after{content:"+";font-size:28px;color:var(--pink)}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:var(--soft);max-width:60em}
+
+footer{background:var(--deep);color:#e9ecf5}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:30px}
+footer a{text-decoration:none;display:block;padding:4px 0}
+footer a:hover{color:var(--sun)}
+footer .small{grid-column:1/-1;border-top:1px solid #ffffff26;padding-top:18px;font-size:14px;opacity:.75}
+.soc{display:flex;gap:10px;margin-top:12px}
+.soc a{width:44px;height:44px;border-radius:50%;background:#ffffff1a;display:grid;place-items:center;padding:0}
+.soc svg{width:22px;height:22px;fill:currentColor}
+@media(max-width:700px){footer .wrap{grid-template-columns:1fr 1fr}footer .wrap>div:first-child{grid-column:1/-1}}
+
+#cart{position:fixed;inset-block-end:18px;inset-inline-start:18px;z-index:20;background:var(--ink);color:var(--bg);border-radius:999px;padding:12px 20px;font:600 16px Fredoka,Rubik,sans-serif;box-shadow:0 8px 24px #0004;display:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="גן בכיס – דף הבית">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 8h28v14c0 9-6 14-14 14S6 31 6 22z" fill="#2257c9"/><path d="M6 8h28v6H6z" fill="#163a8a"/><path d="M12 8V3h4v5zM18 8V1h4v7zM24 8V4h4v4z" fill="#ff4f8b"/><path d="M20 6V1h2v5z" fill="#fff" opacity=".5"/><path d="M10 18h20" stroke="#ffcf3d" stroke-width="2" stroke-dasharray="3 3"/></svg>
+      גן בכיס
+    </a>
+    <nav aria-label="ראשי">
+      <a href="#kits">ערכות</a><a href="#club">המועדון</a><a href="#workshops">סדנאות</a><a href="#about">עליי</a><a href="#faq">שאלות</a>
+    </nav>
+    <a class="btn" href="#free">ערכה במתנה</a>
+  </div>
+</header>
+
+<section class="hero band" id="top" style="padding-bottom:0">
+  <div class="wrap">
+    <div>
+      <h1>כל מה שהגן צריך, מוכן להדפסה</h1>
+      <p class="lead">ערכות פעילות מעוצבות לגננות, לסייעות ולהורים: לחגים, לעונות, לאותיות ולמספרים. מורידים, מדפיסים, והבוקר בגן כבר מתוכנן.</p>
+      <ul class="tags"><li>גילאי 3–6</li><li>קבצי PDF להדפסה</li><li>הורדה מיידית</li></ul>
+      <div class="ctas">
+        <a class="btn" href="#kits">לכל הערכות</a>
+        <a class="btn alt" href="#club">הצטרפות למועדון</a>
+      </div>
+    </div>
+    <svg class="art" viewBox="0 0 560 500" role="img" aria-label="איור: כיס ג׳ינס מלא בעפרונות צבעוניים, מספריים, כוכב נייר ואותיות">
+      <ellipse cx="290" cy="478" rx="210" ry="18" fill="#000" opacity=".1"/>
+      <!-- paper sheet behind -->
+      <g transform="rotate(-8 330 170)">
+        <rect x="250" y="60" width="200" height="250" rx="10" fill="#fff"/>
+        <rect x="270" y="86" width="120" height="12" rx="6" fill="#ffcf3d"/>
+        <rect x="270" y="110" width="160" height="8" rx="4" fill="#e6e8ef"/>
+        <rect x="270" y="126" width="140" height="8" rx="4" fill="#e6e8ef"/>
+        <circle cx="300" cy="190" r="26" fill="none" stroke="#2257c9" stroke-width="4" stroke-dasharray="7 6"/>
+        <path d="M368 168l10 20 22 3-16 15 4 22-20-11-20 11 4-22-16-15 22-3z" fill="none" stroke="#ff4f8b" stroke-width="4" stroke-dasharray="7 6" stroke-linejoin="round"/>
+      </g>
+      <!-- crayons -->
+      <g transform="rotate(-14 150 150)"><rect x="130" y="60" width="34" height="210" rx="6" fill="#ff4f8b"/><path d="M130 66l17-44 17 44z" fill="#ff4f8b"/><path d="M141 37l6-15 6 15z" fill="#c12a5f"/><rect x="130" y="90" width="34" height="10" fill="#c12a5f"/><rect x="130" y="60" width="10" height="210" fill="#fff" opacity=".25"/></g>
+      <g transform="rotate(6 210 140)"><rect x="190" y="40" width="34" height="230" rx="6" fill="#2257c9"/><path d="M190 46l17-44 17 44z" fill="#2257c9"/><path d="M201 17l6-15 6 15z" fill="#163a8a"/><rect x="190" y="70" width="34" height="10" fill="#163a8a"/><rect x="190" y="40" width="10" height="230" fill="#fff" opacity=".25"/></g>
+      <g transform="rotate(20 250 160)"><rect x="235" y="80" width="34" height="200" rx="6" fill="#2fb36d"/><path d="M235 86l17-44 17 44z" fill="#2fb36d"/><path d="M246 57l6-15 6 15z" fill="#16804a"/><rect x="235" y="110" width="34" height="10" fill="#16804a"/><rect x="235" y="80" width="10" height="200" fill="#fff" opacity=".25"/></g>
+      <!-- scissors -->
+      <g transform="rotate(-30 410 150)">
+        <path d="M400 40l14 120 10-2-8-120z" fill="#cfd5e2"/><path d="M430 40l-6 120-10-2 10-120z" fill="#e8ecf3"/>
+        <circle cx="404" cy="190" r="22" fill="none" stroke="#ff7a2f" stroke-width="12"/><circle cx="440" cy="186" r="22" fill="none" stroke="#ff7a2f" stroke-width="12"/>
+        <circle cx="419" cy="160" r="4" fill="#8a93a8"/>
+      </g>
+      <!-- paper star -->
+      <path d="M470 40l14 28 31 4-22 21 5 31-28-15-28 15 5-31-22-21 31-4z" fill="#ffffff" stroke="#1b2236" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M470 40l14 28 31 4-22 21-23-12z" fill="#ff4f8b" opacity=".85"/>
+      <!-- pocket -->
+      <path d="M70 230h440v110c0 80-90 130-220 130S70 420 70 340z" fill="#2257c9"/>
+      <path d="M70 230h440v110c0 80-90 130-220 130S70 420 70 340z" fill="url(#den)" opacity=".35"/>
+      <path d="M290 470c-130 0-220-50-220-130V230h40v104c0 64 72 104 180 104s180-40 180-104V230h40v110c0 80-90 130-220 130z" fill="#163a8a" opacity=".45"/>
+      <path d="M86 246h408v94c0 70-84 114-204 114S86 410 86 340z" fill="none" stroke="#ffcf3d" stroke-width="4" stroke-dasharray="10 8"/>
+      <rect x="60" y="214" width="460" height="34" rx="10" fill="#163a8a"/>
+      <path d="M72 222h436" stroke="#ffcf3d" stroke-width="3" stroke-dasharray="10 8"/>
+      <circle cx="290" cy="231" r="11" fill="#c7cdd9"/><circle cx="287" cy="228" r="4" fill="#fff"/>
+      <!-- letter tiles -->
+      <g font-family="Fredoka,Rubik,sans-serif" font-weight="700" font-size="44" text-anchor="middle">
+        <g transform="rotate(-10 150 345)"><rect x="118" y="312" width="66" height="66" rx="14" fill="#ffcf3d"/><rect x="118" y="364" width="66" height="14" rx="7" fill="#e8a915"/><text x="151" y="362" fill="#1b2236">א</text></g>
+        <g transform="rotate(6 290 370)"><rect x="257" y="336" width="66" height="66" rx="14" fill="#ff4f8b"/><rect x="257" y="388" width="66" height="14" rx="7" fill="#c12a5f"/><text x="290" y="386" fill="#fff">ב</text></g>
+        <g transform="rotate(-4 425 345)"><rect x="392" y="312" width="66" height="66" rx="14" fill="#fff"/><rect x="392" y="364" width="66" height="14" rx="7" fill="#d9dde7"/><text x="425" y="362" fill="#2257c9">3</text></g>
+      </g>
+      <defs><pattern id="den" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="8" fill="#fff" opacity=".18"/></pattern></defs>
+    </svg>
+  </div>
+  <svg class="wave" viewBox="0 0 1200 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C200 0 400 48 600 24S1000 0 1200 26V48H0z" fill="currentColor"/></svg>
+</section>
+
+<section class="band" id="kits">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="kicker">החנות</div><h2>ערכות פעילות לפי נושא</h2></div>
+      <div class="filters" role="group" aria-label="סינון ערכות" id="filters"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="note">שמות הערכות והמחירים כאן הם דוגמה לתצוגה, להחלפה בתכנים שלך.</p>
+  </div>
+</section>
+
+<section class="band about" id="about">
+  <div class="wrap">
+    <div class="portrait">
+      <svg viewBox="0 0 200 200" role="img" aria-label="מקום לתמונה שלך">
+        <circle cx="100" cy="78" r="38" fill="#2257c9"/><path d="M34 196c4-46 32-72 66-72s62 26 66 72z" fill="#ff4f8b"/>
+        <circle cx="100" cy="82" r="30" fill="#ffe1c7"/><path d="M68 76c0-24 16-36 32-36s34 12 32 38c-8-14-22-18-32-18s-24 4-32 16z" fill="#163a8a"/>
+        <circle cx="90" cy="84" r="3" fill="#1b2236"/><circle cx="110" cy="84" r="3" fill="#1b2236"/><path d="M92 96q8 7 16 0" stroke="#1b2236" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <div class="kicker">נעים להכיר</div>
+      <h2>גננת, יוצרת, ואמא לשלושה</h2>
+      <p>אחרי שנים בגן גיליתי שהחלק הכי שוחק בעבודה הוא לא הילדים, אלא הערבים שבהם מכינים, גוזרים ומחפשים רעיון חדש לשבוע הבא. "גן בכיס" נולד כדי לחסוך את הערבים האלה.</p>
+      <p>כל ערכה נבנית ונבדקת בגן אמיתי, עם ילדים אמיתיים, ומגיעה עם מערך מסודר: מה עושים במפגש, אילו חומרים צריך, ואיך מתאימים לגילאים שונים.</p>
+      <div class="facts" aria-label="מספרים (להשלמה)">
+        <div><b>__</b><span>שנות ניסיון בגן</span></div>
+        <div><b>__</b><span>ערכות בחנות</span></div>
+        <div><b>__</b><span>גננות במועדון</span></div>
+      </div>
+      <p class="note" style="color:#ffffffcc">כאן נכנסים השם, התמונה והמספרים האמיתיים שלך.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><div><div class="kicker">איך זה עובד</div><h2>מהמחשב לשולחן היצירה</h2></div></div>
+    <div class="steps">
+      <div class="step"><h3>בוחרים ערכה</h3><p>לפי חג, עונה או נושא לימודי.</p></div>
+      <div class="step"><h3>מקבלים למייל</h3><p>קובץ PDF מיד אחרי התשלום.</p></div>
+      <div class="step"><h3>מדפיסים</h3><p>בבית או בגן, בשחור-לבן או בצבע.</p></div>
+      <div class="step"><h3>מפעילים</h3><p>לפי המערך המצורף, בלי הכנות מיותרות.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band club" id="club" style="padding-top:0">
+  <div class="wrap" style="display:block">
+    <div class="head"><div><div class="kicker">מועדון גן בכיס</div><h2>ערכה חדשה בכל חודש</h2></div><p>המנויות מקבלות כל ערכה חדשה ביום שהיא יוצאת, וגישה לכל הארכיון.</p></div>
+    <div class="wrap" id="plans"></div>
+    <p class="note">המחירים לדוגמה בלבד.</p>
+  </div>
+</section>
+
+<section class="band work" id="workshops">
+  <div class="wrap">
+    <div class="head"><div><div class="kicker">סדנאות</div><h2>נפגשות, יוצרות, לומדות</h2></div><p>סדנאות זום וסדנאות פרונטליות לצוותי גן ולהורים.</p></div>
+    <div class="ws" id="ws"></div>
+    <p class="note">התאריכים לדוגמה.</p>
+  </div>
+</section>
+
+<section class="band free" id="free">
+  <div class="wrap">
+    <div>
+      <h2>ערכת ט״ו בשבט במתנה</h2>
+      <p style="font-size:19px">השאירו מייל ונשלח לכם ערכה מלאה: דפי צביעה, משחק זיכרון של פירות ומערך מפגש. בנוסף, פעם בחודש רעיון חדש לגן, בלי ספאם.</p>
+    </div>
+    <form id="form" novalidate>
+      <div><label for="fname">שם פרטי</label><input id="fname" name="fname" autocomplete="given-name" required></div>
+      <div><label for="email">אימייל</label><input id="email" name="email" type="email" autocomplete="email" required dir="ltr"></div>
+      <div><label for="role">אני…</label><select id="role" name="role"><option>גננת</option><option>סייעת</option><option>הורה</option><option>אחר</option></select></div>
+      <button class="btn" type="submit">שלחו לי את הערכה</button>
+      <p id="ok" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap" style="max-width:860px">
+    <div class="kicker">שאלות נפוצות</div>
+    <h2>לפני שמתחילים</h2>
+    <div id="qa"></div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#top" style="color:#fff;padding:0">גן בכיס</a>
+      <p style="margin-top:10px;opacity:.85">ערכות פעילות, סדנאות ורעיונות לגיל הרך.</p>
+      <div class="soc">
+        <a href="#" aria-label="אינסטגרם"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zM17.3 5.5a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4zM12 2c-2.7 0-3 0-4.1.1C4.3 2.2 2.2 4.3 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.1 3.6 2.2 5.7 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.6-.1 5.7-2.2 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.1-3.6-2.2-5.7-5.8-5.8C15 2 14.7 2 12 2zm0 1.8c2.7 0 3 0 4 .1 2.6.1 3.9 1.4 4 4 .1 1 .1 1.3.1 4.1s0 3-.1 4c-.1 2.6-1.4 3.9-4 4-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.6-.1-3.9-1.4-4-4-.1-1-.1-1.3-.1-4s0-3 .1-4c.1-2.6 1.4-3.9 4-4 1-.1 1.3-.1 4-.1z"/></svg></a>
+        <a href="#" aria-label="פייסבוק"><svg viewBox="0 0 24 24"><path d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.3 2 10 3.5 10 6v2H8v3h2v11h4V11h2.7L17 8z"/></svg></a>
+        <a href="#" aria-label="וואטסאפ"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15l-1.4 5 5.1-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 001.8-1.3 2.2 2.2 0 00.1-1.3c0-.1-.2-.2-.4-.3z"/></svg></a>
+      </div>
+    </div>
+    <div><b>האתר</b><a href="#kits">ערכות</a><a href="#club">המועדון</a><a href="#workshops">סדנאות</a><a href="#about">עליי</a></div>
+    <div><b>עזרה</b><a href="#faq">שאלות נפוצות</a><a href="#free">ערכה במתנה</a><a href="#faq">תקנון ומדיניות החזרות</a></div>
+    <div class="small">© 2026 גן בכיס · כל הזכויות שמורות</div>
+  </div>
+</footer>
+
+<div id="cart" role="status" aria-live="polite"></div>
+
+<script>
+{
+const C={pink:'#ff4f8b',sky:'#2257c9',sun:'#ffcf3d',green:'#2fb36d',orange:'#ff7a2f',deep:'#163a8a'};
+const icons={
+ tree:`<svg viewBox="0 0 100 100"><rect x="44" y="58" width="12" height="34" rx="4" fill="#8a5a2b"/><circle cx="50" cy="40" r="28" fill="${C.green}"/><circle cx="36" cy="34" r="6" fill="${C.pink}"/><circle cx="60" cy="28" r="6" fill="${C.pink}"/><circle cx="58" cy="50" r="6" fill="${C.sun}"/></svg>`,
+ mask:`<svg viewBox="0 0 100 100"><path d="M10 40c0-10 18-16 40-16s40 6 40 16c0 20-14 32-26 32-8 0-10-8-14-8s-6 8-14 8C24 72 10 60 10 40z" fill="${C.pink}"/><ellipse cx="34" cy="44" rx="9" ry="7" fill="#fff"/><ellipse cx="66" cy="44" rx="9" ry="7" fill="#fff"/><path d="M50 24l6-14 6 14z" fill="${C.sun}"/></svg>`,
+ matza:`<svg viewBox="0 0 100 100"><rect x="14" y="20" width="72" height="62" rx="8" fill="${C.sun}"/><g fill="#b98512">${[30,44,58,72].map(y=>[28,42,56,70].map(x=>`<circle cx="${x}" cy="${y}" r="2.6"/>`).join('')).join('')}</g></svg>`,
+ leaf:`<svg viewBox="0 0 100 100"><path d="M20 80C20 40 40 18 84 16c0 46-22 66-64 64z" fill="${C.orange}"/><path d="M20 80L70 30" stroke="#b44c12" stroke-width="4" stroke-linecap="round"/></svg>`,
+ abc:`<svg viewBox="0 0 100 100" font-family="Fredoka,sans-serif" font-weight="700" font-size="30" text-anchor="middle"><rect x="8" y="30" width="38" height="38" rx="8" fill="${C.sky}"/><text x="27" y="60" fill="#fff">ג</text><rect x="54" y="18" width="38" height="38" rx="8" fill="${C.pink}"/><text x="73" y="48" fill="#fff">ד</text><rect x="38" y="56" width="38" height="38" rx="8" fill="${C.sun}"/><text x="57" y="86" fill="#1b2236">5</text></svg>`,
+ heart:`<svg viewBox="0 0 100 100"><path d="M50 86C20 66 8 50 8 34a20 20 0 0142-8 20 20 0 0142 8c0 16-12 32-42 52z" fill="${C.pink}"/><path d="M24 30a10 10 0 0110-8" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/></svg>`,
+ sun:`<svg viewBox="0 0 100 100"><g stroke="${C.orange}" stroke-width="6" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>`<line x1="50" y1="8" x2="50" y2="18" transform="rotate(${a} 50 50)"/>`).join('')}</g><circle cx="50" cy="50" r="24" fill="${C.sun}"/></svg>`,
+ candle:`<svg viewBox="0 0 100 100"><rect x="14" y="74" width="72" height="10" rx="4" fill="${C.deep}"/>${[22,36,50,64,78].map((x,i)=>`<rect x="${x-4}" y="${i==2?34:46}" width="8" height="${i==2?40:28}" rx="2" fill="${C.sky}"/><path d="M${x} ${i==2?20:32}c5 6 4 10 0 10s-5-4 0-10z" fill="${C.orange}"/>`).join('')}</svg>`
+};
+const kits=[
+ {t:'ט״ו בשבט בגן',cat:'חגים',ic:'tree',bg:'#e3f6ea',p:39,old:49,pages:32,age:'3–6',hot:'חדש'},
+ {t:'פורים: מסכות ותחפושות',cat:'חגים',ic:'mask',bg:'#ffe4ee',p:45,pages:40,age:'3–6'},
+ {t:'פסח: יציאה למסע',cat:'חגים',ic:'matza',bg:'#fff3c9',p:45,pages:36,age:'4–6'},
+ {t:'חנוכה: אור בכל פינה',cat:'חגים',ic:'candle',bg:'#e3ebff',p:39,pages:30,age:'3–6'},
+ {t:'הסתיו מגיע',cat:'עונות',ic:'leaf',bg:'#ffe8d8',p:35,pages:28,age:'3–5'},
+ {t:'קיץ, שמש ומים',cat:'עונות',ic:'sun',bg:'#fff3c9',p:35,pages:26,age:'3–6'},
+ {t:'הכנה לכיתה א׳: אותיות',cat:'אוריינות',ic:'abc',bg:'#e3ebff',p:59,pages:64,age:'5–6',hot:'הכי נמכרת'},
+ {t:'רגשות וחברות',cat:'רגשי',ic:'heart',bg:'#ffe4ee',p:49,pages:44,age:'3–6'}
+];
+const cats=['הכול',...new Set(kits.map(k=>k.cat))];
+let cur='הכול';const cart=new Set();
+const F=document.getElementById('filters'),G=document.getElementById('grid'),cartEl=document.getElementById('cart');
+const drawF=()=>F.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join('');
+const drawG=()=>G.innerHTML=kits.map((k,i)=>({k,i})).filter(({k})=>cur==='הכול'||k.cat===cur).map(({k,i})=>`
+ <article class="kit"><div class="pic" style="background:${k.bg}">${k.hot?`<span class="badge">${k.hot}</span>`:''}${icons[k.ic]}</div>
+ <div class="body"><h3>${k.t}</h3><div class="meta">${k.pages} עמודים · גילאי ${k.age}</div>
+ <div class="row"><span class="price">₪${k.p}${k.old?`<s>₪${k.old}</s>`:''}</span>
+ <button type="button" data-i="${i}" class="${cart.has(i)?'in':''}">${cart.has(i)?'בסל ✓':'לסל'}</button></div></div></article>`).join('');
+const drawCart=()=>{const n=cart.size,sum=[...cart].reduce((s,i)=>s+kits[i].p,0);cartEl.style.display=n?'block':'none';cartEl.textContent=`בסל: ${n} ${n===1?'ערכה':'ערכות'} · ₪${sum}`};
+F.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;drawF();drawG()});
+G.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const i=+b.dataset.i;cart.has(i)?cart.delete(i):cart.add(i);drawG();drawCart()});
+drawF();drawG();
+
+const plans=[
+ {n:'חודשי',p:29,u:'לחודש',f:['ערכה חדשה כל חודש','גישה לארכיון הערכות','ביטול בכל רגע']},
+ {n:'שנתי',p:249,u:'לשנה',top:1,f:['כל מה שבחודשי','חודשיים מתנה','מפגש זום חודשי עם שאלות ותשובות','הנחה של 20% על סדנאות']},
+ {n:'צוות גן',p:449,u:'לשנה',f:['עד 4 אנשי צוות','כל מה שבשנתי','סדנה פרטית לצוות פעם בשנה']}
+];
+document.getElementById('plans').innerHTML=plans.map(p=>`<div class="plan${p.top?' top':''}">${p.top?'<div class="kicker">הכי משתלם</div>':''}<h3>${p.n}</h3><div class="p">₪${p.p} <small>${p.u}</small></div><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn${p.top?'':' alt'}" href="#free">להצטרפות</a></div>`).join('');
+
+const ws=[
+ {d:'12',m:'ינואר',t:'פינות משחק שמזמינות לשחק',x:'זום · 90 דקות · לגננות וסייעות',p:'₪89'},
+ {d:'26',m:'ינואר',t:'מעגל בוקר שילדים מחכים לו',x:'זום · 75 דקות · לגננות',p:'₪79'},
+ {d:'09',m:'פברואר',t:'יצירה עם ילדים בבית, בלי בלגן',x:'פרונטלי · שעתיים · להורים',p:'₪120'}
+];
+document.getElementById('ws').innerHTML=ws.map(w=>`<div class="w"><div class="d"><b>${w.d}</b>${w.m}</div><div><h3 style="margin-bottom:4px">${w.t}</h3><p>${w.x} · ${w.p}</p></div><a class="btn alt" href="#free">הרשמה</a></div>`).join('');
+
+const qa=[
+ ['איך מקבלים את הערכה?','מיד אחרי התשלום נשלח למייל קישור להורדת קובץ PDF. אפשר להוריד שוב בכל זמן מהאזור האישי.'],
+ ['אפשר להדפיס בשחור-לבן?','כן. כל ערכה מגיעה בשתי גרסאות: צבעונית וחסכונית בדיו.'],
+ ['מתאים גם להורים בבית?','בהחלט. כל ערכה כוללת הסבר קצר שמתאים גם לפעילות בבית עם ילד אחד או שניים.'],
+ ['מותר לשתף את הקובץ עם גננת אחרת?','הרישיון אישי לגן אחד. לצוות שלם יש את מסלול "צוות גן" במועדון.'],
+ ['מה אם הערכה לא מתאימה לי?','כתבו לי תוך 14 יום ונמצא יחד ערכה אחרת או החזר כספי.']
+];
+document.getElementById('qa').innerHTML=qa.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+const form=document.getElementById('form'),ok=document.getElementById('ok');
+form.addEventListener('submit',e=>{e.preventDefault();const n=form.fname.value.trim(),m=form.email.value.trim();
+ if(!n||!/^\S+@\S+\.\S+$/.test(m)){ok.textContent='נא למלא שם ומייל תקין.';return}
+ ok.textContent=`תודה ${n}! (בגרסה הזו הטופס עוד לא מחובר לשירות דיוור, אז לא נשלח מייל.)`;form.reset()});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
