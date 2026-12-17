@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>קשת בגן</title>
-<meta name="claude:search" content="אתר לגננת בסגנון רך וצבעוני: קשת, עננים, אחו ירוק וגננת עם ילד שמטיילים בגלילה ונכנסים בכל עצירה לערכת פעילות אחרת. חנות ערכות להדפסה, עיגולי קטגוריות, קרוסלת מומלצים, מועדון, סדנאות וטופס לערכה במתנה. Kindergarten teacher website, scroll story, printable kits shop.">
-<meta name="description" content="קשת בגן – ערכות פעילות מעוצבות להדפסה לגננות, סייעות והורים: חגים, עונות, אותיות ומספרים לגילאי 3–6. מועדון חודשי, סדנאות לצוותי גן וערכה במתנה.">
+<meta name="claude:search" content="אתר לגננת בסגנון רך וצבעוני: קשת, עננים, אחו ירוק וגננת עם ילד שמטיילים בגלילה ונכנסים בכל עצירה לערכת פעילות אחרת. חנות ערכות להדפסה, עיגולי קטגוריות, קרוסלת מומלצים, מועדון, לוח שנה וטופס לערכה במתנה. Kindergarten teacher website, scroll story, printable kits shop.">
+<meta name="description" content="קשת בגן – ערכות פעילות מעוצבות להדפסה לגננות, סייעות והורים: חגים, עונות, אותיות ומספרים לגילאי 3–6. מועדון חודשי, שלטים ולוחות לגן וערכה במתנה.">
 <meta property="og:title" content="קשת בגן – ערכות פעילות לגן, מוכנות להדפסה">
 <meta property="og:description" content="ערכות פעילות מעוצבות לגננות ולהורים: חגים, עונות, אותיות ומספרים. מורידים, מדפיסים, מפעילים.">
 <meta property="og:type" content="website">
@@ -196,6 +196,16 @@ nav a:hover{background:var(--beige)}
 @media(max-width:900px){.plans{grid-template-columns:1fr}}
 
 /* workshops */
+.yr{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.mo{background:var(--paper);border-radius:24px;padding:18px;box-shadow:0 4px 14px #6b553a10;display:flex;flex-direction:column;gap:8px;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.mo:hover{transform:translateY(-4px) rotate(-.6deg)}
+.mo .mm{align-self:flex-start;color:#fff;border-radius:99px;padding:3px 14px;font-size:15px}
+.mo h3{margin:2px 0 0;font-size:19px}
+.mo .ks{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.mo .ks button{border:1.5px solid #3f5d4833;background:#fff;color:var(--sage);border-radius:99px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer}
+.mo .ks button:hover{background:var(--sun);border-color:var(--sun)}
+.kit.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,100%{box-shadow:0 8px 22px #3a4a2a14}30%,70%{box-shadow:0 0 0 5px var(--sun),0 8px 22px #3a4a2a14}}
 .ws{display:grid;gap:14px}
 .w{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:20px;align-items:center;background:var(--paper);border-radius:24px;padding:16px 20px;box-shadow:0 4px 14px #6b553a10;transition:transform .3s}
 .w:hover{transform:translateX(-6px)}
@@ -364,7 +374,7 @@ body.cart-open{overflow:hidden}
       קשת בגן
     </a>
     <nav aria-label="ראשי">
-      <a href="#top">דף הבית</a><a href="#story">טיול בערכות</a><a href="#kits">ערכות נושא</a><a href="#club">המועדון</a><a href="#workshops">סדנאות</a><a href="#about">עליי</a>
+      <a href="#top">דף הבית</a><a href="#story">טיול בערכות</a><a href="#kits">ערכות נושא</a><a href="#club">המועדון</a><a href="#year">לוח השנה</a><a href="#about">עליי</a>
     </nav>
     <div class="icons">
       <button type="button" aria-label="חיפוש" id="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
@@ -522,11 +532,10 @@ body.cart-open{overflow:hidden}
   </div>
 </section>
 
-<section class="band" id="workshops">
-  <div class="wrap" style="max-width:980px">
-    <div class="ttl"><h2>סדנאות</h2><p>סדנאות זום ופרונטליות לצוותי גן ולהורים.</p></div>
-    <div class="ws" id="ws"></div>
-    <p class="note">התאריכים לדוגמה.</p>
+<section class="band" id="year">
+  <div class="wrap">
+    <div class="ttl"><h2>לוח השנה של הגן</h2><p>מה חוגגים כל חודש – ואיזו ערכה מחכה לכם. לחצו על ערכה כדי לראות אותה.</p></div>
+    <div class="yr" id="yr"></div>
   </div>
 </section>
 
@@ -559,14 +568,14 @@ body.cart-open{overflow:hidden}
   <div class="wrap">
     <div>
       <a class="logo" href="#top" style="padding:0">קשת בגן</a>
-      <p style="margin-top:10px;opacity:.85">ערכות פעילות, סדנאות ורעיונות לגיל הרך.</p>
+      <p style="margin-top:10px;opacity:.85">ערכות פעילות, שלטים ורעיונות לגיל הרך.</p>
       <div class="soc">
         <a href="#" aria-label="אינסטגרם"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zM17.3 5.5a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4zM12 2c-2.7 0-3 0-4.1.1C4.3 2.2 2.2 4.3 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.1 3.6 2.2 5.7 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.6-.1 5.7-2.2 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.1-3.6-2.2-5.7-5.8-5.8C15 2 14.7 2 12 2zm0 1.8c2.7 0 3 0 4 .1 2.6.1 3.9 1.4 4 4 .1 1 .1 1.3.1 4.1s0 3-.1 4c-.1 2.6-1.4 3.9-4 4-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.6-.1-3.9-1.4-4-4-.1-1-.1-1.3-.1-4s0-3 .1-4c.1-2.6 1.4-3.9 4-4 1-.1 1.3-.1 4-.1z"/></svg></a>
         <a href="#" aria-label="פייסבוק"><svg viewBox="0 0 24 24"><path d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.3 2 10 3.5 10 6v2H8v3h2v11h4V11h2.7L17 8z"/></svg></a>
         <a href="#" aria-label="וואטסאפ"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15l-1.4 5 5.1-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2z"/></svg></a>
       </div>
     </div>
-    <div><b>האתר</b><a href="#kits">ערכות</a><a href="#club">המועדון</a><a href="#workshops">סדנאות</a><a href="#about">עליי</a></div>
+    <div><b>האתר</b><a href="#kits">ערכות</a><a href="#club">המועדון</a><a href="#year">לוח השנה</a><a href="#about">עליי</a></div>
     <div><b>עזרה</b><a href="#faq">שאלות נפוצות</a><a href="#free">ערכה במתנה</a><a href="#faq">תקנון ומדיניות החזרות</a></div>
     <div class="small">© 2026 קשת בגן · כל הזכויות שמורות</div>
   </div>
@@ -724,17 +733,25 @@ drawF();drawG();drawCart();
 
 const plans=[
  {n:'חודשי',p:29,u:'לחודש',f:['ערכה חדשה כל חודש','גישה לארכיון הערכות','ביטול בכל רגע']},
- {n:'שנתי',p:249,u:'לשנה',top:1,f:['כל מה שבחודשי','חודשיים מתנה','מפגש זום חודשי עם שאלות ותשובות','הנחה של 20% על סדנאות']},
- {n:'צוות גן',p:449,u:'לשנה',f:['עד 4 אנשי צוות','כל מה שבשנתי','סדנה פרטית לצוות פעם בשנה']}
+ {n:'שנתי',p:249,u:'לשנה',top:1,f:['כל מה שבחודשי','חודשיים מתנה','גישה מוקדמת לערכות חדשות']},
+ {n:'צוות גן',p:449,u:'לשנה',f:['רישיון לכל צוות הגן','כל מה שבשנתי']}
 ];
 $('plans').innerHTML=plans.map(p=>`<div class="plan${p.top?' top':''}">${p.top?'<span class="k">הכי משתלם</span>':''}<h3>${p.n}</h3><div class="p">₪${p.p} <small>${p.u}</small></div><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn${p.top?'':' alt'}" href="#free">להצטרפות</a></div>`).join('');
 
-const ws=[
- {d:'12',m:'ינואר',c:C.sky,t:'פינות משחק שמזמינות לשחק',x:'זום · 90 דקות · לגננות וסייעות',p:'₪89'},
- {d:'26',m:'ינואר',c:C.orange,t:'מעגל בוקר שילדים מחכים לו',x:'זום · 75 דקות · לגננות',p:'₪79'},
- {d:'09',m:'פברואר',c:C.leaf,t:'יצירה עם ילדים בבית, בלי בלגן',x:'פרונטלי · שעתיים · להורים',p:'₪120'}
+const yr=[
+ {m:'ספטמבר',c:C.coral,h:'פתיחת שנה וראש השנה',k:['פתק למגירה','תוויות שם למגירות','ראש השנה']},
+ {m:'אוקטובר',c:C.leaf,h:'יום כיפור וסוכות',k:['יום כיפור','סוכות']},
+ {m:'נובמבר',c:C.orange,h:'הסתיו מגיע',k:['עונות השנה','חוקרים את הטבע']},
+ {m:'דצמבר',c:C.sky,h:'חנוכה',k:['חנוכה']},
+ {m:'ינואר',c:C.leaf,h:'ט״ו בשבט',k:['ט״ו בשבט']},
+ {m:'פברואר–מרץ',c:C.lilac,h:'פורים',k:['פורים']},
+ {m:'אפריל',c:C.sun,h:'פסח',k:['פסח']},
+ {m:'מאי',c:C.navy,h:'יום העצמאות ול״ג בעומר',k:['יום העצמאות','ל״ג בעומר']},
+ {m:'יוני',c:C.leaf,h:'שבועות',k:['שבועות']},
+ {m:'יולי–אוגוסט',c:C.coral,h:'סיום שנה ומוכנים לכיתה א׳',k:['הכנה לכיתה א׳']}
 ];
-$('ws').innerHTML=ws.map(w=>`<div class="w"><div class="d" style="background:${w.c}"><b>${w.d}</b>${w.m}</div><div><h3>${w.t}</h3><p>${w.x} · ${w.p}</p></div><a class="btn alt" href="#free">הרשמה</a></div>`).join('');
+$('yr').innerHTML=yr.map(y=>`<div class="mo"><span class="mm" style="background:${y.c}">${y.m}</span><h3>${y.h}</h3><div class="ks">${y.k.map(t=>{const i=kits.findIndex(k=>k.t===t);return i<0?'':`<button type="button" data-k="${i}">${t}</button>`}).join('')}</div></div>`).join('');
+$('yr').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;pick('הכול');const el=G.querySelector(`button[data-i="${b.dataset.k}"]`)?.closest('.kit');if(!el)return;el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')});
 
 const qa=[
  ['איך מקבלים את הערכה?','מיד אחרי התשלום נשלח למייל קישור להורדת קובץ PDF. אפשר להוריד שוב בכל זמן מהאזור האישי.'],
@@ -815,7 +832,7 @@ let io=null;
 if(!still&&'IntersectionObserver' in window){document.documentElement.classList.add('js');
  io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -30px 0px'})}
 const reveal=sel=>{if(!io)return;document.querySelectorAll(sel).forEach(el=>{const sib=[...el.parentNode.children].filter(x=>x.matches(sel));el.style.setProperty('--d',(Math.min(sib.indexOf(el),5)*.09)+'s');el.classList.add('rv');io.observe(el)})};
-reveal('.ttl,.filters,.carw,.about .wrap>*,.step,.plan,.w,.notecard,details,footer .wrap>div');
+reveal('.ttl,.filters,.carw,.about .wrap>*,.step,.plan,.mo,.notecard,details,footer .wrap>div');
 setTimeout(()=>document.querySelectorAll('.rv').forEach(el=>{if(el.getBoundingClientRect().top<innerHeight)el.classList.add('in')}),1500);
 
 const form=$('form'),ok=$('ok');
