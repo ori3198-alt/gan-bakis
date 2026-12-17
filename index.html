@@ -602,7 +602,7 @@ const pocket=`<svg viewBox="0 0 360 330"><g transform="rotate(-10 120 90)"><rect
 const stand=s=>`<svg viewBox="0 0 160 200"><ellipse cx="80" cy="192" rx="66" ry="8" fill="#2e4a1c" opacity=".18"/><rect x="18" y="150" width="124" height="40" rx="10" fill="${C.wood}"/><rect x="18" y="150" width="124" height="10" rx="5" fill="#f2dbb6"/><g transform="translate(20 20) scale(1.2)">${s.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g></svg>`;
 world.innerHTML=route.map(i=>`<div class="it">${stand(icons[kits[i].ic])}</div>`).join('')+`<div class="it last" style="height:min(32vh,44vw)">${pocket}</div>`;
 const items=[...world.children];
-const drawCards=()=>{cardsEl.innerHTML=`<div class="card intro"><div><h3>בואו נצא לטיול בערכות</h3><p>גללו למטה – בכל עצירה נכנסים לערכה אחרת.</p></div></div>`+
+const drawCards=()=>{cardsEl.innerHTML=`<div class="card intro"><div><h3>כל בוקר בגן הוא הרפתקה חדשה</h3><p>גללו למטה ובואו נצא לטיול קטן.</p></div></div>`+
  route.map((i,n)=>{const k=kits[i];return `<div class="card"><div class="th" style="background:${k.bg}">${icons[k.ic]}</div><div><span class="tag">ערכה ${n+1} מתוך ${route.length}${k.hot?' · '+k.hot:''}</span><h3>${k.t}</h3><p>${k.d}</p><div class="row"><span class="price">₪${k.p}</span><button type="button" class="btn${cart.has(i)?'':' warm'}" data-i="${i}">${cart.has(i)?'בסל ✓':'הוספה לסל'}</button></div></div></div>`}).join('')+
  `<div class="card end"><div><h3>והכול מחכה לך בכיס</h3><p>עוד ערכות, חגים ונושאים בחנות.</p><div class="row"><a class="btn" href="#kits">לכל הערכות</a></div></div></div>`;
  cards=[...cardsEl.children];onScroll()};
