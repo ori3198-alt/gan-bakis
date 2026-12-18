@@ -1,6 +1,6 @@
-// חיבור ל-Supabase. שני הערכים האלה ציבוריים ובטוחים לפרסום (המפתח הסודי לעולם לא נכנס לכאן).
-// כל עוד הם ריקים, האזור האישי עובד במצב מקומי (נשמר במכשיר בלבד).
+// חיבור ל-Supabase. שני הערכים האלה ציבוריים ובטוחים לפרסום.
+// המפתח הסודי (secret / service_role) לעולם לא נכנס לכאן.
 window.KB_CONFIG = {
-  url: '',      // לדוגמה: https://abcd1234.supabase.co
-  anonKey: ''   // anon public key
+  url: 'https://yizwleizntgjhbuuhuyl.supabase.co',
+  anonKey: 'sb_publishable_k_wgCJdy4F6ZeyAm9-beMQ_4rbYEThD'
 };
