@@ -930,7 +930,7 @@ const pic=k=>k.img?`<img class="cov" src="img/kits/${k.img}.jpg?v=9" alt="כרי
 const catIc={'הכול':'<path d="M3 18a9 9 0 0118 0M7 18a5 5 0 0110 0"/>','חגים':'<rect x="3" y="9" width="18" height="12" rx="1"/><path d="M2 9h20M12 9v12M12 9c-2-5-8-5-6 0M12 9c2-5 8-5 6 0"/>','עונות':'<path d="M5 19C5 9 11 4 20 4c0 10-5 15-15 15zM5 19l9-9"/>','טבע ומדע':'<circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 20 20M10 7v6M7 10h6"/>','אוריינות':'<path d="M3 5h7a2 2 0 012 2v13a2 2 0 00-2-2H3zM21 5h-7a2 2 0 00-2 2v13a2 2 0 012-2h7z"/>','מספרים':'<path d="M5 8l2-2v12M10 8a2 2 0 014 0c0 2-4 5-4 10h4M17 6h3l-2 5a3 3 0 11-2 5"/>','צבעים':'<path d="M12 3a9 9 0 100 18c1.5 0 2-1 2-2s-1-2 0-3 2-1 3-1a4 4 0 004-4c0-4.5-4-8-9-8z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>','עולם הרגש':'<path d="M12 20s-8-5-8-11a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 6-8 11-8 11z"/>','שלטים':'<rect x="3" y="4" width="18" height="10" rx="2"/><path d="M12 14v7M8 21h8"/>','התארגנות':'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>','יצירה':'<circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8 16 19 4M16 16 5 4"/>','משחקים':'<path d="M4 8h4a2 2 0 114 0h4v4a2 2 0 110 4v4h-4a2 2 0 10-4 0H4v-4a2 2 0 100-4z"/>'};
 const cats=Object.keys(catIc);
 let cur='הכול';const cart=new Set();
-try{(JSON.parse(localStorage.getItem('ganbakis-cart'))||[]).forEach(i=>{if(i>=0&&i<kits.length)cart.add(i)})}catch(e){}
+try{(JSON.parse(localStorage.getItem('ganbakis-cart'))||[]).forEach(i=>{if((typeof i==='string'&&/^f:[a-z0-9-]{2,40}$/.test(i))||(i>=0&&i<kits.length))cart.add(i)})}catch(e){}
 const $=id=>document.getElementById(id);
 const F=$('filters'),G=$('grid'),CT=$('cats'),toast=$('toast');
 const plus='<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',check='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
@@ -1023,7 +1023,7 @@ const GSVG='<svg viewBox="0 0 48 48" width="20" height="20"><path fill="#FFC107"
 const okMail=m=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m);
 const drawRemote=async()=>{const B=$('abody');B.innerHTML='<p class="empty">רגע…</p>';
  const u=await kbAuth.user();
- if(!u){B.innerHTML=`<div class="hello"><span class="av" aria-hidden="true"></span><div><b>ברוכים הבאים! 👋</b><small>התחברו כדי לשמור מועדפים, לראות רכישות ולקבל הטבות.</small></div></div>
+ if(!u){B.innerHTML=`<div class="hello"><span class="av" aria-hidden="true"></span><div><b>${ld('kb-free-pending',0)?'עוד רגע והקבצים אצלך 🎁':'ברוכים הבאים! 👋'}</b><small>${ld('kb-free-pending',0)?'כדי לקבל את התכנים החינמיים, נכנסים או נרשמים (בחינם, לוקח חצי דקה). הסל שלך שמור.':'התחברו כדי לשמור מועדפים, לראות רכישות ולקבל הטבות.'}</small></div></div>
   <div class="first"><b>✨ נרשמים בפעם הראשונה?</b>
   <div class="rr"><span>אני…</span>${ROLES.map((r,i)=>`<label><input type="radio" name="arole" value="${r}"${i===0?' checked':''}> ${r}</label>`).join('')}</div>
   <label class="chk"><input type="checkbox" id="aterms"><span>קראתי ואני מסכים/ה ל<a href="terms.html" target="_blank">תקנון</a> ול<a href="privacy.html" target="_blank">מדיניות הפרטיות</a></span></label>
@@ -1067,7 +1067,8 @@ const drawRemote=async()=>{const B=$('abody');B.innerHTML='<p class="empty">רג
   $('aprof').onsubmit=async e=>{e.preventDefault();const n=$('an').value.trim();if(!n){$('aerr').textContent='נא למלא שם';return}if(!$('aterms').checked){$('aerr').textContent='כדי להמשיך צריך לאשר את התקנון ומדיניות הפרטיות';return}
    try{await kbAuth.saveProfile({name:n,role:$('ar').value,terms:true,marketing:$('amkt').checked});say(`היי ${n}, ברוכים הבאים 💛`);drawRemote()}catch(x){$('aerr').textContent='לא הצלחנו לשמור, נסו שוב'}};
   return}
- drawAcct({n:pr.name||'',r:pr.role,mkt:pr.marketing_at,admin:pr.is_admin})};
+ drawAcct({n:pr.name||'',r:pr.role,mkt:pr.marketing_at,admin:pr.is_admin});
+ if(ld('kb-free-pending',0)){localStorage.removeItem('kb-free-pending');if([...cart].some(isF)){closeAcct();openCart();$('cmsg').textContent='מחוברת ✓ עכשיו לוחצים "קבלת הקבצים בחינם" 🎁'}}};
 if(window.kbAuth)kbAuth.onChange(()=>{if(document.body.classList.contains('acct-open'))drawAcct()});
 // חזרה מהתחברות (גוגל או קישור במייל): פותחים את האזור האישי כדי לסיים את ההרשמה ולברך
 if(window.kbAuth&&kbAuth.enabled&&/[?&]code=/.test(location.search))setTimeout(()=>{openAcct();history.replaceState(null,'',location.pathname+location.hash)},900);
@@ -1094,9 +1095,12 @@ $('capply').addEventListener('click',async()=>{const v=$('coupon').value.trim();
  const {sub,dis}=totals();if(!sub){$('cmsg').textContent='התכנים החינמיים כבר בחינם 😊 הקופון מיועד לערכות.';return}
  $('capply').disabled=true;const r=await (window.kbAuth?kbAuth.coupon(v,sub-dis):Promise.resolve({ok:false,message:''}));$('capply').disabled=false;
  if(r.ok){cpn={code:v.toUpperCase(),d:+r.discount};drawCart();$('cmsg').textContent='✓ '+r.message}else{cpn=null;drawCart();$('cmsg').textContent=r.message}});
-$('checkout').addEventListener('click',()=>{const {ids,paid,tot}=totals();
+$('checkout').addEventListener('click',async()=>{const {ids,paid,tot}=totals();
  if(tot){$('cmsg').textContent='כאן יחובר דף התשלום המאובטח (למשל Grow). אחרי התשלום הקבצים יישלחו אוטומטית למייל. כרגע זו תצוגה בלבד.';return}
  if(paid.length){$('cmsg').textContent='ערכות שהקופון הפך לחינמיות יישלחו למייל אחרי שנחבר את מערכת ההזמנות. בינתיים אפשר לקבל כאן את התכנים החינמיים.';return}
+ // תכנים חינמיים רק למחוברות: מי שלא מחוברת עוברת להתחברות והסל נשמר
+ if(window.kbAuth&&kbAuth.enabled){$('checkout').disabled=true;const u=await kbAuth.user();$('checkout').disabled=false;
+  if(!u){sv('kb-free-pending',1);closeCart();openAcct();return}}
  // הכול חינם: מסיימים בלי תשלום ומציגים הורדות
  const got=ids.filter(isF).map(fItem);const l=dls();got.forEach(f=>{const j=l.indexOf(f.id);if(j>-1)l.splice(j,1);l.unshift(f.id)});sv(DK,l.slice(0,30));
  cart.clear();save();cpn=null;$('cnt').textContent=0;drawFree();
@@ -1132,11 +1136,11 @@ let fcur='הכול';
 const wa='<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.3 2.2 2.2 0 00.1-1.3c0-.1-.2-.2-.5-.3z"/></svg>';
 const drawFree=()=>{$('fcats').innerHTML=FCATS.map(([c,e])=>`<button type="button" aria-pressed="${c===fcur}" data-fc="${c}"><span aria-hidden="true">${e}</span>${c}</button>`).join('');
  const site=location.href.split('#')[0];
- $('fgrid').innerHTML=FREE.filter(f=>fcur==='הכול'||f.cat===fcur).map(f=>`<article class="fi"><a class="th" href="${f.ready?`free/${f.id}.pdf`:'#freebies'}" ${f.ready?`target="_blank" rel="noopener" data-fd="${f.id}"`:''} style="background:${f.bg}" aria-label="פתיחת ${f.t}"><span class="fr">חינם</span>${true?`<img src="img/free/${f.id}.jpg?v=3" alt="${f.t}" loading="lazy">`:`<span class="em" aria-hidden="true">${f.em}</span>`}</a>
+ $('fgrid').innerHTML=FREE.filter(f=>fcur==='הכול'||f.cat===fcur).map(f=>`<article class="fi"><a class="th" href="#freebies" ${f.ready?`data-fa="f:${f.id}"`:''} style="background:${f.bg}" aria-label="הוספה לסל: ${f.t}"><span class="fr">חינם</span>${true?`<img src="img/free/${f.id}.jpg?v=3" alt="${f.t}" loading="lazy">`:`<span class="em" aria-hidden="true">${f.em}</span>`}</a>
  <div class="bd"><h3>${f.t}</h3><div class="mt">${f.cat} · גילאי ${f.age}</div><div class="ac">${f.ready?`<button type="button" class="dl${cart.has('f:'+f.id)?' in':''}" data-fa="f:${f.id}">${cart.has('f:'+f.id)?'✓ בסל':'🛒 הוספה לסל'}</button>`:`<span class="dl soon">בקרוב ✨</span>`}
  <a class="sh" href="https://wa.me/?text=${encodeURIComponent('מצאתי דפים חינמיים מקסימים לגן ולבית 🎨 '+site+'#freebies')}" target="_blank" rel="noopener" aria-label="שיתוף בוואטסאפ">${wa}</a></div></div></article>`).join('')};
 $('fcats').addEventListener('click',e=>{const b=e.target.closest('[data-fc]');if(!b)return;fcur=b.dataset.fc;drawFree()});
-$('fgrid').addEventListener('click',e=>{const b=e.target.closest('[data-fa]');if(b)toggle(b.dataset.fa)});
+$('fgrid').addEventListener('click',e=>{const b=e.target.closest('[data-fa]');if(!b)return;e.preventDefault();if(b.tagName==='A'&&cart.has(b.dataset.fa)){openCart();return}toggle(b.dataset.fa)});
 drawFree();
 
 const plans=[
