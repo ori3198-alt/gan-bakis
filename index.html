@@ -97,6 +97,7 @@ nav a:hover{background:var(--beige)}
 @media(max-width:900px){.cats{margin-top:0;padding:8px 16px 14px;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.cat{flex:none}.cat{width:88px;font-size:14px}.cat svg{width:28px;height:28px}}
 
 
+.sortw{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:-4px 0 12px;font-size:15px;color:var(--soft)}.sortw select{border:1.5px solid #e4d6c2;border-radius:999px;padding:7px 14px;font:inherit;background:#fff;color:var(--ink);cursor:pointer}
 /* views */
 [data-page][hidden]{display:none!important}
 .navfree{background:#fff0e6;color:var(--coral)!important;border-radius:999px;padding:4px 12px!important;font-weight:700;animation:wig 6s ease-in-out infinite}
@@ -747,6 +748,7 @@ body.app .mnav{transform:none}body.app .ann,body.app .topbar{display:none}
   <div class="wrap">
     <div class="ttl"><h2>כל מה שהגן צריך</h2><p>ערכות, שלטים, לוחות וטפסים מוכנים להדפסה.</p></div>
     <div class="filters" role="group" aria-label="סינון ערכות" id="filters"></div>
+    <div class="sortw"><label for="sort">מיון:</label><select id="sort"><option value="">מומלץ</option><option value="lo">מהזול ליקר</option><option value="hi">מהיקר לזול</option></select></div>
     <div class="carw">
       <button class="arr prev" type="button" aria-label="הקודם" id="prev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
       <div class="car" id="grid" tabindex="0" aria-label="ערכות"></div>
@@ -1005,7 +1007,8 @@ const say=t=>{toast.textContent=t;toast.classList.add('show');clearTimeout(say.t
 const drawF=()=>{F.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join('');
  CT.innerHTML=cats.map((c,i)=>`<button type="button" class="cat" style="animation-delay:${.4+i*.07}s" aria-pressed="${c===cur}" data-c="${c}"><svg viewBox="0 0 24 24">${catIc[c]}</svg>${c}</button>`).join('')};
 const soon={'יצירה':'בקרוב! ערכות יצירה עם כל החומרים בפנים – למשל ערכה להכנת חנוכייה וסביבון.','משחקים':'בקרוב! משחקים מעוצבים לגן יעלו לכאן.'};
-const drawG=()=>{const list=kits.map((k,i)=>({k,i})).sort((a,b)=>(a.k.o??a.i)-(b.k.o??b.i)).filter(({k})=>cur==='הכול'||k.tags.includes(cur));
+let srt='';
+const drawG=()=>{const list=kits.map((k,i)=>({k,i})).sort((a,b)=>srt==='lo'?a.k.p-b.k.p||(a.k.o??a.i)-(b.k.o??b.i):srt==='hi'?b.k.p-a.k.p||(a.k.o??a.i)-(b.k.o??b.i):(a.k.o??a.i)-(b.k.o??b.i)).filter(({k})=>cur==='הכול'||k.tags.includes(cur));
  G.innerHTML=list.length?list.map(({k,i})=>`<article class="kit"><div class="pic" style="background:${k.bg};aspect-ratio:${ar(k)}"><span class="tag${k.hot?'':' ct'}" style="${k.hot?'':'background:'+C.sage}">${k.hot||k.tags[0]}</span>${pic(k)}<button type="button" class="fav${favs.has(i)?' on':''}" data-fav="${i}" aria-label="שמירה למועדפים: ${k.t}">♥</button></div>
  <div class="body"><h3>${k.t}</h3><div class="meta">${k.pages} עמודים · <span style="white-space:nowrap">${k.age=='לצוות'?'לצוות הגן':'גילאי '+k.age}</span></div>${k.pv?`<button type="button" class="peek" data-pv="${i}">👀 הצצה לדוגמה</button>`:''}
  <div class="row"><span class="price">₪${k.p}${k.old?`<s>₪${k.old}</s>`:''}</span>
@@ -1194,6 +1197,7 @@ $('next').addEventListener('click',()=>step(-1));$('prev').addEventListener('cli
 G.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='ArrowRight'){e.preventDefault();step(1)}});
 $('cartb').addEventListener('click',openCart);
 $('srch').addEventListener('click',()=>{goHash('#kits')});
+$('sort').addEventListener('change',e=>{srt=e.target.value;drawG()});
 drawF();drawG();drawCart();
 
 // free downloads (files live in free/<id>.pdf + free/<id>.jpg; an entry shows a download button once ready:1)
