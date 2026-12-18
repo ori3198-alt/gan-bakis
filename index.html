@@ -643,6 +643,14 @@ html.a-sp p,html.a-sp li{line-height:2!important;word-spacing:.12em}
 html.a-na *,html.a-na *::before,html.a-na *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 html.a-cu,html.a-cu *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 24 24'%3E%3Cpath d='M4 2l15 11-7 1 4 8-3 1-4-8-5 5z' fill='%23000' stroke='%23fff' stroke-width='1.4'/%3E%3C/svg%3E") 4 2,auto!important}
 html.a-fc :focus-visible{outline:4px solid #f9c846!important;outline-offset:3px;box-shadow:0 0 0 7px #000!important}
+
+.acct .atabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--beige);border-radius:16px;padding:4px;margin:0 0 14px;position:sticky;top:0;z-index:2}
+.acct .atabs button{border:0;background:none;border-radius:12px;padding:8px 2px;font:inherit;font-size:18px;cursor:pointer;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.1}
+.acct .atabs button span{font-size:12.5px}
+.acct .atabs button[aria-selected=true]{background:#fff;color:var(--sage);font-weight:700;box-shadow:0 3px 10px #6b553a1f}
+.acct .asec h3:first-child{margin-top:4px}
+.acct .help{margin-top:18px;background:#e9f4f8}
+.acct .docs{font-size:14px}
 </style>
 </head>
 <body>
@@ -1158,16 +1166,39 @@ const drawAcct=(ra)=>{if(!ra&&window.kbAuth&&kbAuth.enabled)return drawRemote();
  $('aform').onsubmit=e=>{e.preventDefault();const n=$('an').value.trim().slice(0,40);if(!n){$('an').focus();return}if(!$('aterms').checked){$('aerr').textContent='כדי להמשיך צריך לאשר את התקנון ומדיניות הפרטיות';return}const em=$('ae').value.trim().slice(0,120);if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){$('aerr').textContent='כתובת המייל לא תקינה';return}sv(AK,{n,r:ROLES.includes($('ar').value)?$('ar').value:'אחר',e:em,terms:new Date().toISOString(),mkt:$('amkt').checked?new Date().toISOString():null});drawAcct();say(`היי ${n}, ברוכים הבאים 💛`)};return}
  const fl=[...favs],dl=dls().map(id=>FREE.find(f=>f.id===id)).filter(Boolean),m=new Date().getMonth(),rec=MONTHS[m].map(t=>kits.findIndex(k=>k.t===t)).filter(i=>i>=0);
  const hour=new Date().getHours(),greet=hour<12?'בוקר טוב':hour<18?'צהריים טובים':'ערב טוב';
+ const rows=(arr,fn)=>arr.length?arr.map(fn).join(''):'';
+ const kRow=i=>`<div class="li">${kimg(kits[i])}<div><b>${kits[i].t}</b><small>₪${kits[i].p}</small></div><button type="button" data-addk="${i}">${cart.has(i)?'בסל ✓':'לסל'}</button></div>`;
  B.innerHTML=`<div class="hello"><span class="av" aria-hidden="true"></span><div><b>${greet}, ${esc(a.n)}!</b><small>${a.r==='הורה'?'שמחים שאתם כאן 💛':'מה מכינים היום לגן? 💛'}</small></div></div>
- <div class="tiles"><button class="tile" type="button" data-go="#afav"><b>${fl.length}</b><span>ערכות במועדפים</span></button><button class="tile" type="button" data-go="#adl"><b>${dl.length}</b><span>הורדות חינם</span></button><button class="tile" type="button" data-cart><b>${cart.size}</b><span>ערכות בסל</span></button><button class="tile" type="button" data-go="#club"><b>⭐</b><span>הצטרפות למועדון</span></button></div>
- <h3>📅 מתאים לחודש הזה</h3>${rec.map(i=>`<div class="li">${kimg(kits[i])}<div><b>${kits[i].t}</b><small>₪${kits[i].p}</small></div><button type="button" data-addk="${i}">${cart.has(i)?'בסל ✓':'לסל'}</button></div>`).join('')||'<p class="empty">בקרוב</p>'}
- <h3 id="afav">♥ המועדפים שלי</h3>${fl.length?fl.map(i=>`<div class="li">${kimg(kits[i])}<div><b>${kits[i].t}</b><small>₪${kits[i].p}</small></div><button type="button" data-addk="${i}">${cart.has(i)?'בסל ✓':'לסל'}</button><button type="button" class="rm" data-fav="${i}" aria-label="הסרה מהמועדפים">✕</button></div>`).join(''):'<p class="empty">עוד אין מועדפים. לחצו על הלב ♥ שבפינת כל ערכה כדי לשמור אותה כאן.</p>'}
- <h3 id="adl">⬇ ההורדות החינמיות שלי</h3>${dl.length?dl.map(f=>`<div class="li"><img src="img/free/${f.id}.jpg?v=3" alt=""><div><b>${f.t}</b><small>${f.cat}</small></div><a href="free/${f.id}.pdf" target="_blank" rel="noopener">פתיחה</a></div>`).join(''):'<p class="empty">עוד לא הורדתם דפים חינמיים. <a href="#freebies" data-close>לדפים החינמיים ←</a></p>'}
- <h3>🛍 הרכישות שלי</h3><p class="empty">כאן יופיעו הערכות שרכשתם, עם קישור להורדה חוזרת בכל זמן.</p>
- <h3>💬 צריכים עזרה?</h3><div class="li"><span class="ph" style="background:var(--sky) url(img/duo-walk.webp?v=1) 22% 4%/330% auto no-repeat"></span><div><b>יש שאלה או בקשה?</b><small>אשמח לעזור באופן אישי</small></div><button type="button" data-chatopen>לצ'אט</button></div>
- <h3>✉️ דיוור</h3><label class="chk sw"><input type="checkbox" id="amkt2" ${a.mkt?'checked':''}> לקבל במייל עדכונים, ערכות חדשות והטבות</label>
- <h3>📱 אפליקציה</h3><div class="li"><img src="img/icons/icon-192.png" alt=""><div><b>קשת בגן על המסך</b><small>פותחים בלחיצה, כמו אפליקציה</small></div><button type="button" data-install>הוספה</button></div>
- <button class="lnk" type="button" id="aout">עריכת פרטים / יציאה</button>`;
+ <div class="atabs" role="tablist" aria-label="האזור האישי">
+  <button type="button" role="tab" data-sec="home" aria-selected="true">🏠<span>ראשי</span></button>
+  <button type="button" role="tab" data-sec="fav" aria-selected="false">♥<span>מועדפים</span></button>
+  <button type="button" role="tab" data-sec="dl" aria-selected="false">⬇<span>הקבצים שלי</span></button>
+  <button type="button" role="tab" data-sec="set" aria-selected="false">⚙<span>הגדרות</span></button>
+ </div>
+ <section class="asec" data-s="home" role="tabpanel">
+  <div class="tiles"><button class="tile" type="button" data-tab="fav"><b>${fl.length}</b><span>במועדפים</span></button><button class="tile" type="button" data-tab="dl"><b>${dl.length}</b><span>קבצים שלי</span></button><button class="tile" type="button" data-cart><b>${cart.size}</b><span>בסל</span></button><button class="tile" type="button" data-go="#club"><b>⭐</b><span>המועדון</span></button></div>
+  <div id="awins"></div>
+  <h3>📅 מתאים לחודש הזה</h3>${rows(rec,kRow)||'<p class="empty">בקרוב</p>'}
+  <div class="li help"><span class="ph" style="background:var(--sky) url(img/duo-walk.webp?v=1) 22% 4%/330% auto no-repeat"></span><div><b>יש שאלה או בקשה?</b><small>אשמח לעזור באופן אישי</small></div><button type="button" data-chatopen>לצ'אט</button></div>
+ </section>
+ <section class="asec" data-s="fav" role="tabpanel" hidden>
+  <h3>♥ המועדפים שלי</h3>${fl.length?fl.map(i=>`<div class="li">${kimg(kits[i])}<div><b>${kits[i].t}</b><small>₪${kits[i].p}</small></div><button type="button" data-addk="${i}">${cart.has(i)?'בסל ✓':'לסל'}</button><button type="button" class="rm" data-fav="${i}" aria-label="הסרה מהמועדפים">✕</button></div>`).join(''):'<p class="empty">עוד אין מועדפים. לוחצים על הלב ♥ שבפינת כל ערכה, והיא נשמרת כאן.</p>'}
+ </section>
+ <section class="asec" data-s="dl" role="tabpanel" hidden>
+  <h3>🎁 קבצים חינמיים</h3>${dl.length?dl.map(f=>`<div class="li"><img src="img/free/${f.id}.jpg?v=3" alt=""><div><b>${f.t}</b><small>${f.cat}</small></div><a href="free/${f.id}.pdf" target="_blank" rel="noopener">פתיחה</a></div>`).join(''):'<p class="empty">עוד לא הורדתם דפים חינמיים. <a href="#freebies" data-close>לדפים החינמיים ←</a></p>'}
+  <h3>🛍 ערכות שרכשתי</h3><p class="empty">כאן יופיעו הערכות שרכשתם, עם הורדה חוזרת בכל זמן.</p>
+ </section>
+ <section class="asec" data-s="set" role="tabpanel" hidden>
+  <h3>✉️ דיוור</h3><label class="chk sw"><input type="checkbox" id="amkt2" ${a.mkt?'checked':''}> לקבל במייל ערכות חדשות, קופונים והטבות</label>
+  <p class="note">הקופונים, ההטבות וגלגל ההפתעות נשלחים רק למי שמאשרת דיוור.</p>
+  <h3>📱 אפליקציה</h3><div class="li"><img src="img/icons/icon-192.png" alt=""><div><b>קשת בגן על המסך</b><small>פותחים בלחיצה, כמו אפליקציה</small></div><button type="button" data-install>הוספה</button></div>
+  <h3>📄 מסמכים</h3><p class="docs"><a href="terms.html" target="_blank">תקנון</a> · <a href="privacy.html" target="_blank">פרטיות</a> · <a href="accessibility.html" target="_blank">נגישות</a></p>
+  <button class="lnk" type="button" id="aout">עריכת פרטים / יציאה</button>
+ </section>`;
+ const tab=t=>{B.querySelectorAll('[data-sec]').forEach(x=>x.setAttribute('aria-selected',x.dataset.sec===t));B.querySelectorAll('.asec').forEach(x=>x.hidden=x.dataset.s!==t);sv('kb-atab',t)};
+ B.querySelectorAll('[data-sec]').forEach(x=>x.onclick=()=>tab(x.dataset.sec));B.querySelectorAll('[data-tab]').forEach(x=>x.onclick=()=>tab(x.dataset.tab));
+ tab(ld('kb-atab','home'));
+ if(ra&&kbAuth.sb)kbAuth.sb.from('wheel_spins').select('prize,coupon_code,created_at').order('created_at',{ascending:false}).limit(3).then(({data})=>{const w=$('awins');if(w&&data&&data.length)w.innerHTML='<h3>🎡 הזכיות שלי</h3>'+data.map(x=>`<div class="li"><span class="ph" style="display:grid;place-items:center;font-size:24px;background:#fde7da">🎁</span><div><b>${esc(x.prize)}</b><small dir="ltr">${esc(x.coupon_code||'')}</small></div><button type="button" data-copy="${esc(x.coupon_code||'')}">העתקה</button></div>`).join('')});
  $('amkt2').onchange=async e=>{const on=e.target.checked;if(ra){try{await kbAuth.setMarketing(on)}catch(x){e.target.checked=!on;say('לא הצלחנו לשמור, נסו שוב');return}}else{const x=ld(AK,{});x.mkt=on?new Date().toISOString():null;sv(AK,x)}say(on?'נרשמת לעדכונים 💛':'הוסרת מרשימת העדכונים')};
  if(ra){$('aout').textContent='התנתקות';$('aout').onclick=async()=>{await kbAuth.signOut();drawAcct()};if(ra.admin)$('aout').insertAdjacentHTML('beforebegin','<a class="btn" href="admin.html" style="margin-top:16px;display:inline-block">🛠️ ממשק מנהל</a> ')}
  if(!ra)$('aout').onclick=()=>{try{localStorage.removeItem(AK)}catch(e){}drawAcct()}};
@@ -1230,7 +1261,7 @@ const closeAcct=()=>{document.body.classList.remove('acct-open');$('acct').setAt
 $('acctb').addEventListener('click',openAcct);$('aclose').addEventListener('click',closeAcct);
 document.querySelector('.ovl')?.addEventListener('click',closeAcct);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAcct()});
-$('abody').addEventListener('click',e=>{const t=e.target.closest('[data-addk],[data-go],[data-cart],[data-close],[data-chatopen]');if(!t)return;
+$('abody').addEventListener('click',e=>{const cp=e.target.closest('[data-copy]');if(cp){navigator.clipboard?.writeText(cp.dataset.copy).then(()=>say('הקוד הועתק ✓'));return}const t=e.target.closest('[data-addk],[data-go],[data-cart],[data-close],[data-chatopen]');if(!t)return;
  if(t.dataset.addk!==undefined){const i=+t.dataset.addk;if(!cart.has(i))toggle(i);drawAcct();return}
  if(t.dataset.cart!==undefined){closeAcct();openCart();return}
  if(t.dataset.chatopen!==undefined){closeAcct();document.getElementById('chatb').click();return}
