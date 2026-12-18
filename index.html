@@ -888,7 +888,7 @@ const wa='<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3
 const drawFree=()=>{$('fcats').innerHTML=FCATS.map(([c,e])=>`<button type="button" aria-pressed="${c===fcur}" data-fc="${c}"><span aria-hidden="true">${e}</span>${c}</button>`).join('');
  const site=location.href.split('#')[0];
  $('fgrid').innerHTML=FREE.filter(f=>fcur==='הכול'||f.cat===fcur).map(f=>`<article class="fi"><div class="th" style="background:${f.bg}"><span class="fr">חינם</span>${true?`<img src="img/free/${f.id}.jpg?v=3" alt="${f.t}" loading="lazy">`:`<span class="em" aria-hidden="true">${f.em}</span>`}</div>
- <div class="bd"><h3>${f.t}</h3><div class="mt">${f.cat} · גילאי ${f.age}</div><div class="ac">${f.ready?`<a class="dl" href="free/${f.id}.pdf" download>⬇ הורדה חינם</a>`:`<span class="dl soon">בקרוב ✨</span>`}
+ <div class="bd"><h3>${f.t}</h3><div class="mt">${f.cat} · גילאי ${f.age}</div><div class="ac">${f.ready?`<a class="dl" href="free/${f.id}.pdf" target="_blank" rel="noopener">⬇ פתיחה והדפסה</a>`:`<span class="dl soon">בקרוב ✨</span>`}
  <a class="sh" href="https://wa.me/?text=${encodeURIComponent('מצאתי דפים חינמיים מקסימים לגן ולבית 🎨 '+site+'#freebies')}" target="_blank" rel="noopener" aria-label="שיתוף בוואטסאפ">${wa}</a></div></div></article>`).join('')};
 $('fcats').addEventListener('click',e=>{const b=e.target.closest('[data-fc]');if(!b)return;fcur=b.dataset.fc;drawFree()});
 drawFree();
