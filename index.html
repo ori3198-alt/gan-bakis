@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#fdf6ec">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M4 34a16 16 0 0132 0' fill='none' stroke='%23e8673c' stroke-width='5'/%3E%3Cpath d='M10 34a10 10 0 0120 0' fill='none' stroke='%23f9c846' stroke-width='5'/%3E%3Cpath d='M16 34a4 4 0 018 0' fill='none' stroke='%238dbb5a' stroke-width='5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Varela+Round&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Varela+Round&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;
 --bg:#fdf6ec;--paper:#fffaf3;--beige:#f3e7d6;--ink:#33302b;--soft:#6e665c;
@@ -136,16 +136,16 @@ nav a:hover{background:var(--beige)}
 .kit{min-width:0;background:var(--paper);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 22px #3a4a2a14;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
 .kit:hover{transform:translateY(-8px)}
 .kit .pic{aspect-ratio:1;display:grid;place-items:center;position:relative;overflow:hidden}
-.kit .pic svg{width:56%;position:relative;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
-.kit:hover .pic svg{transform:scale(1.08) rotate(4deg)}
-.gcov{position:absolute;inset:0;container-type:inline-size;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden;color:#1f4d2e}
+.kit .pic>svg{width:56%;position:relative;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.kit:hover .pic>svg{transform:scale(1.08) rotate(4deg)}
+.gcov{position:absolute;inset:0;container-type:inline-size;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden;color:#1d4a2c;background:#fdf4e6}
 .gcov .gb{position:absolute;inset:0;width:100%;height:100%}
-.gcov .gl{position:relative;margin-top:6cqw;background:#fff;border-radius:99px;padding:1.4cqw 5cqw 1.6cqw;font:700 5.4cqw Rubik,sans-serif;display:flex;flex-direction:column;align-items:center;line-height:1;box-shadow:0 1cqw 3cqw #0001}
+.gcov .gl{position:relative;margin-top:5cqw;background:#fff;color:#1d4a2c;border-radius:99px;padding:1.4cqw 5cqw 1.6cqw;font:700 5.4cqw Rubik,sans-serif;display:flex;flex-direction:column;align-items:center;line-height:1;box-shadow:0 1cqw 3cqw #0001}
 .gcov .gl svg{width:8cqw;margin-bottom:.6cqw}
-.gcov .gt{position:relative;font:400 12.5cqw/1.02 "Varela Round",Rubik,sans-serif;margin-top:4cqw;padding:0 7cqw;font-weight:700}
-.gcov .gt.s{font-size:10cqw}
-.gcov .gs{position:relative;margin-top:3cqw;color:#fff;font:600 4.6cqw/1.2 Rubik,sans-serif;padding:1.6cqw 4cqw;border-radius:99px;max-width:84%}
-.gcov .ga{position:relative;flex:none;width:58cqw;height:52cqw;margin-top:auto;margin-bottom:4cqw}
+.gcov .gt{position:relative;font:800 14cqw/1 Rubik,sans-serif;margin-top:3.5cqw;padding:0 7cqw;letter-spacing:-.02em;text-shadow:0 .4cqw 0 #fff8}
+.gcov .gt.s{font-size:11cqw}
+.gcov .gs{position:relative;margin-top:3cqw;color:#2e3a1f;background:#f8cf55!important;font:600 4.4cqw/1.2 Rubik,sans-serif;padding:1.6cqw 4.4cqw;border-radius:99px;max-width:86%;box-shadow:0 .6cqw 1.5cqw #b8860b22}
+.gcov .ga{position:relative;flex:none;width:62cqw;height:52cqw;margin-top:auto;margin-bottom:2cqw;overflow:visible}
 .ci .th .gcov .gs,.ci .th .gcov .gl,.ci .th .gcov .gt{display:none}.ci .th .gcov .ga{width:78cqw;margin:auto}
 .cov{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.3,1.3,.5,1)}
 .kit:hover .pic .cov{transform:scale(1.05)}
@@ -372,6 +372,7 @@ body.cart-open{overflow:hidden}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="clay" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="b"/><feSpecularLighting in="b" surfaceScale="3.5" specularConstant=".75" specularExponent="16" lighting-color="#fff" result="sp"><fePointLight x="-40" y="-60" z="90"/></feSpecularLighting><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feOffset in="SourceAlpha" dx="0" dy="-2.5" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="edge"/><feFlood flood-color="#000" flood-opacity=".18"/><feComposite in2="edge" operator="in" result="sh"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sh"/></feMerge><feComposite in2="sp2" operator="arithmetic" k1="0" k2="1" k3=".5" k4="0"/><feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#3a2a10" flood-opacity=".22"/></filter></defs></svg>
 <div id="pvw" hidden role="dialog" aria-modal="true" aria-label="הצצה לדוגמה"><div class="in"><button type="button" class="pvx" aria-label="סגירה">✕</button><h3></h3><p>עמודים לדוגמה מתוך הערכה. בערכה המלאה יש עוד מפגשים, משחקים, תעודה ודפי עבודה.</p><div class="pvs"></div></div></div>
 
 
@@ -679,8 +680,9 @@ flag:`<rect x="16" y="8" width="5" height="80" rx="2.5" fill="#c9975e"/><rect x=
 fire:`<path d="M20 80l60-16M20 64l60 16" stroke="#c9975e" stroke-width="8" stroke-linecap="round"/><path d="M50 10c18 18 22 30 16 44-4 10-28 10-32 0-6-14 0-22 8-30 0 10 4 12 8 12-4-10-4-18 0-26z" fill="#e8673c"/><path d="M50 34c8 8 10 14 6 20-2 4-10 4-12 0-2-6 2-12 6-20z" fill="#f9c846"/>`,
 corner:`<rect x="46" y="10" width="8" height="76" rx="4" fill="#c9975e"/><path d="M12 18h56l10 9-10 9H12z" fill="#5aa0d8"/><path d="M88 42H32l-10 9 10 9h56z" fill="#f9c846"/><path d="M14 66h50l8 7-8 7H14z" fill="#8dbb5a"/>`
 };
-const blob=(k)=>`<svg class="gb" viewBox="0 0 100 100" preserveAspectRatio="none"><circle cx="-4" cy="10" r="22" fill="${k.c}" opacity=".55"/><circle cx="104" cy="96" r="26" fill="${k.c}" opacity=".4"/><circle cx="98" cy="4" r="12" fill="#f9c846" opacity=".6"/></svg>`;
-const gcov=k=>`<div class="gcov" style="background:${k.bg}">${blob(k)}<span class="gl"><svg viewBox="0 0 40 24"><path d="M4 22a16 16 0 0132 0" stroke="#e8673c" stroke-width="4" fill="none"/><path d="M9 22a11 11 0 0122 0" stroke="#f9c846" stroke-width="4" fill="none"/><path d="M14 22a6 6 0 0112 0" stroke="#5aa0d8" stroke-width="4" fill="none"/></svg>קשת בגן</span><b class="gt${k.t.length>13?' s':''}">${k.t}</b><span class="gs" style="background:${k.c}">${k.sub}</span><svg class="ga" viewBox="0 0 100 90">${GA[k.ga]}</svg></div>`;
+const PAL=['#f39a4a','#5aa0d8','#8dbb5a','#f9c846','#e8673c','#cdb8e6'];
+const blob=(k)=>{const h=[...k.t].reduce((a,c)=>a+c.charCodeAt(0),0),c2=PAL[h%6],c3=PAL[(h+2)%6];return `<svg class="gb" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M70 -5C84 -2 92 6 100 14V-5z" fill="${c3}"/><circle cx="104" cy="8" r="20" fill="${k.c}" opacity=".9"/><circle cx="-6" cy="40" r="17" fill="${c2}" opacity=".85"/><circle cx="106" cy="70" r="12" fill="${c3}" opacity=".7"/><ellipse cx="50" cy="104" rx="70" ry="18" fill="${k.c}" opacity=".35"/></svg>`};
+const gcov=k=>`<div class="gcov">${blob(k)}<span class="gl"><svg viewBox="0 0 40 24"><path d="M4 22a16 16 0 0132 0" stroke="#e8673c" stroke-width="4" fill="none"/><path d="M9 22a11 11 0 0122 0" stroke="#f9c846" stroke-width="4" fill="none"/><path d="M14 22a6 6 0 0112 0" stroke="#5aa0d8" stroke-width="4" fill="none"/></svg>קשת בגן</span><b class="gt${k.t.length>13?' s':''}">${k.t}</b><span class="gs" style="background:${k.c}">${k.sub}</span><svg class="ga" viewBox="-6 -6 112 102"><ellipse cx="50" cy="92" rx="38" ry="5" fill="#3a2a10" opacity=".16"/><g filter="url(#clay)">${GA[k.ga]}</g></svg></div>`;
 const pic=k=>k.img?`<img class="cov" src="img/kits/${k.img}.jpg?v=1" alt="כריכת ${k.t}" loading="lazy">`:gcov(k);
 const catIc={'הכול':'<path d="M3 18a9 9 0 0118 0M7 18a5 5 0 0110 0"/>','חגים':'<rect x="3" y="9" width="18" height="12" rx="1"/><path d="M2 9h20M12 9v12M12 9c-2-5-8-5-6 0M12 9c2-5 8-5 6 0"/>','עונות':'<path d="M5 19C5 9 11 4 20 4c0 10-5 15-15 15zM5 19l9-9"/>','טבע ומדע':'<circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 20 20M10 7v6M7 10h6"/>','אוריינות':'<path d="M3 5h7a2 2 0 012 2v13a2 2 0 00-2-2H3zM21 5h-7a2 2 0 00-2 2v13a2 2 0 012-2h7z"/>','מספרים':'<path d="M5 8l2-2v12M10 8a2 2 0 014 0c0 2-4 5-4 10h4M17 6h3l-2 5a3 3 0 11-2 5"/>','צבעים':'<path d="M12 3a9 9 0 100 18c1.5 0 2-1 2-2s-1-2 0-3 2-1 3-1a4 4 0 004-4c0-4.5-4-8-9-8z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>','רגשי':'<path d="M12 20s-8-5-8-11a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 6-8 11-8 11z"/>','שלטים':'<rect x="3" y="4" width="18" height="10" rx="2"/><path d="M12 14v7M8 21h8"/>','התארגנות':'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>','יצירה':'<circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8 16 19 4M16 16 5 4"/>','משחקים':'<path d="M4 8h4a2 2 0 114 0h4v4a2 2 0 110 4v4h-4a2 2 0 10-4 0H4v-4a2 2 0 100-4z"/>'};
 const cats=Object.keys(catIc);
