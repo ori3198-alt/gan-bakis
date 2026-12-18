@@ -521,6 +521,8 @@ body.acct-open .acct{transform:none}body.acct-open .ovl{opacity:1;visibility:vis
 #ck .y{background:var(--sage);color:#fff}#ck .n{background:var(--beige);color:var(--ink)}
 #ck .opts{display:none;margin-top:8px}#ck.more .opts{display:block}#ck .opts label{display:flex;gap:8px;align-items:center;margin:4px 0}
 /* install */
+.first{background:var(--paper);border:1.5px dashed #e4d6c2;border-radius:16px;padding:12px 14px;margin:0 0 12px;display:grid;gap:6px}.first>b{font-size:15px}
+.rr{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:14.5px}.rr span{font-weight:700}.rr label{display:inline-flex;gap:4px;align-items:center;cursor:pointer}
 #inst{position:fixed;z-index:61;inset:0;background:#2b241c80;display:none;align-items:flex-end;justify-content:center}
 #inst.on{display:flex}#inst .s{background:var(--bg);width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));animation:min .3s both}
 #inst .t{display:flex;gap:14px;align-items:center}#inst .t img{width:64px;height:64px;border-radius:16px;box-shadow:0 4px 12px #0002}
@@ -996,6 +998,10 @@ const okMail=m=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m);
 const drawRemote=async()=>{const B=$('abody');B.innerHTML='<p class="empty">רגע…</p>';
  const u=await kbAuth.user();
  if(!u){B.innerHTML=`<div class="hello"><span class="av" aria-hidden="true"></span><div><b>ברוכים הבאים! 👋</b><small>התחברו כדי לשמור מועדפים, לראות רכישות ולקבל הטבות.</small></div></div>
+  <div class="first"><b>✨ נרשמים בפעם הראשונה?</b>
+  <div class="rr"><span>אני…</span>${ROLES.map((r,i)=>`<label><input type="radio" name="arole" value="${r}"${i===0?' checked':''}> ${r}</label>`).join('')}</div>
+  <label class="chk"><input type="checkbox" id="aterms"><span>קראתי ואני מסכים/ה ל<a href="terms.html" target="_blank">תקנון</a> ול<a href="privacy.html" target="_blank">מדיניות הפרטיות</a></span></label>
+  <label class="chk"><input type="checkbox" id="amkt"><span>אשמח לקבל במייל ערכות חדשות והטבות (לא חובה, אפשר לבטל בכל רגע)</span></label></div>
   <button class="gbtn" type="button" id="ag">${GSVG} המשך עם Google</button>
   <div class="or">או עם מייל</div>
   <div class="tabs"><button type="button" class="on" data-t="m">קישור כניסה למייל</button><button type="button" data-t="p">מייל וסיסמה</button></div>
@@ -1004,19 +1010,25 @@ const drawRemote=async()=>{const B=$('abody');B.innerHTML='<p class="empty">רג
   <p class="aerr" id="aerr" role="alert"></p>
   <button class="btn warm" type="submit" id="asub">שלחו לי קישור כניסה</button>
   <div id="apwb" hidden><button class="lnk" type="button" id="asup">פתיחת חשבון חדש</button><button class="lnk" type="button" id="arst">שכחתי סיסמה</button></div>
-  <p class="note">בכניסה הראשונה תתבקשו לאשר את <a href="terms.html" target="_blank">התקנון</a> ו<a href="privacy.html" target="_blank">מדיניות הפרטיות</a>.</p></form>`;
+  <p class="note">כבר רשומים? פשוט נכנסים, אין צורך לסמן שוב.</p></form>`;
   let mode='m';const err=t=>$('aerr').textContent=t||'';
-  $('ag').onclick=async()=>{const {error}=await kbAuth.google();if(error)err('ההתחברות עם Google לא הצליחה, נסו שוב')};
+  const cons=()=>({terms:$('aterms').checked,mkt:$('amkt').checked,role:(B.querySelector('[name=arole]:checked')||{}).value||'אחר'});
+  const keep=()=>{const c=cons();if(c.terms)sv('kb-consent',{...c,at:Date.now()});else localStorage.removeItem('kb-consent');return c};
+  $('ag').onclick=async()=>{keep();const {error}=await kbAuth.google();if(error)err('ההתחברות עם Google לא הצליחה, נסו שוב')};
   B.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{mode=b.dataset.t;B.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b));$('apw').hidden=mode!=='p';$('apwb').hidden=mode!=='p';$('asub').textContent=mode==='p'?'כניסה':'שלחו לי קישור כניסה';err()});
   let busy=false;const lock=async f=>{if(busy)return;busy=true;$('asub').disabled=true;try{await f()}finally{busy=false;$('asub').disabled=false}};
   $('alog').onsubmit=e=>{e.preventDefault();const em=$('aem').value.trim();if(!okMail(em)){err('כתובת המייל לא תקינה');return}
-   lock(async()=>{if(mode==='m'){const {error}=await kbAuth.magic(em);if(error){err('לא הצלחנו לשלוח, נסו שוב בעוד דקה');return}B.innerHTML='<div class="hello"><span class="av"></span><div><b>בדקו את המייל 📬</b><small>שלחנו קישור כניסה אל '+esc(em)+'. לוחצים עליו וחוזרים לכאן מחוברים.</small></div></div>'}
+   lock(async()=>{if(mode==='m'){const c=keep();const {error}=await kbAuth.magic(em,c);if(error){err('לא הצלחנו לשלוח, נסו שוב בעוד דקה');return}B.innerHTML='<div class="hello"><span class="av"></span><div><b>בדקו את המייל 📬</b><small>שלחנו קישור כניסה אל '+esc(em)+'. לוחצים עליו וחוזרים לכאן מחוברים.</small></div></div>'}
     else{const pw=$('apass').value;if(pw.length<10){err('הסיסמה צריכה להיות לפחות 10 תווים');return}const {error}=await kbAuth.signIn(em,pw);if(error){err('המייל או הסיסמה לא נכונים');return}drawRemote()}})};
   $('asup').onclick=()=>{const em=$('aem').value.trim(),pw=$('apass').value;if(!okMail(em)){err('כתובת המייל לא תקינה');return}if(pw.length<10||!/[A-Za-z]/.test(pw)||!/\d/.test(pw)){err('סיסמה של 10 תווים לפחות, עם אותיות ומספרים');return}
-   lock(async()=>{const {error}=await kbAuth.signUp(em,pw);if(error){err(/registered/i.test(error.message)?'כבר קיים חשבון עם המייל הזה':'לא הצלחנו לפתוח חשבון, נסו שוב');return}B.innerHTML='<div class="hello"><span class="av"></span><div><b>כמעט סיימנו 📬</b><small>שלחנו מייל לאימות הכתובת. לוחצים על הקישור במייל, וזהו.</small></div></div>'})};
+   const c=keep();if(!c.terms){err('כדי לפתוח חשבון צריך לאשר את התקנון ומדיניות הפרטיות (למעלה)');return}
+   lock(async()=>{const {error}=await kbAuth.signUp(em,pw,c);if(error){err(/registered/i.test(error.message)?'כבר קיים חשבון עם המייל הזה':'לא הצלחנו לפתוח חשבון, נסו שוב');return}B.innerHTML='<div class="hello"><span class="av"></span><div><b>כמעט סיימנו 📬</b><small>שלחנו מייל לאימות הכתובת. לוחצים על הקישור במייל, וזהו.</small></div></div>'})};
   $('arst').onclick=()=>{const em=$('aem').value.trim();if(!okMail(em)){err('הקלידו קודם את המייל');return}lock(async()=>{await kbAuth.reset(em);err('');B.querySelector('.note').textContent='אם קיים חשבון, נשלח אליו מייל לאיפוס סיסמה.'})};
   return}
- const pr=await kbAuth.profile();
+ let pr=await kbAuth.profile();
+ if(!pr||!pr.terms_at){const md=u.user_metadata||{},pc=ld('kb-consent',null),c=md.kb_terms?{terms:true,mkt:!!md.kb_mkt,role:md.kb_role}:(pc&&pc.terms&&Date.now()-pc.at<864e5?pc:null);
+  if(c){const nm0=(pr&&pr.name)||md.full_name||md.name||(u.email||'').split('@')[0];
+   try{await kbAuth.saveProfile({name:String(nm0).split(' ')[0],role:c.role,terms:true,marketing:!!c.mkt});localStorage.removeItem('kb-consent');pr=await kbAuth.profile();say(`היי ${pr&&pr.name||''}, ברוכים הבאים 💛`)}catch(x){}}}
  if(!pr||!pr.terms_at){const nm=(pr&&pr.name)||(u.user_metadata&&(u.user_metadata.full_name||u.user_metadata.name))||'';
   B.innerHTML=`<div class="hello"><span class="av" aria-hidden="true"></span><div><b>עוד צעד קטן ✨</b><small>${esc(u.email||'')}</small></div></div>
   <form id="aprof"><div><label for="an">שם פרטי</label><input id="an" required autocomplete="given-name" maxlength="40" value="${esc(nm.split(' ')[0])}"></div>
@@ -1031,6 +1043,8 @@ const drawRemote=async()=>{const B=$('abody');B.innerHTML='<p class="empty">רג
   return}
  drawAcct({n:pr.name||'',r:pr.role,mkt:pr.marketing_at,admin:pr.is_admin})};
 if(window.kbAuth)kbAuth.onChange(()=>{if(document.body.classList.contains('acct-open'))drawAcct()});
+// חזרה מהתחברות (גוגל או קישור במייל): פותחים את האזור האישי כדי לסיים את ההרשמה ולברך
+if(window.kbAuth&&kbAuth.enabled&&/[?&]code=/.test(location.search))setTimeout(()=>{openAcct();history.replaceState(null,'',location.pathname+location.hash)},900);
 const openAcct=()=>{closeCart();drawAcct();document.body.classList.add('acct-open');$('acct').setAttribute('aria-hidden','false');$('aclose').focus()};
 const closeAcct=()=>{document.body.classList.remove('acct-open');$('acct').setAttribute('aria-hidden','true')};
 $('acctb').addEventListener('click',openAcct);$('aclose').addEventListener('click',closeAcct);
@@ -1278,8 +1292,13 @@ $('instno').onclick=()=>{inst.classList.remove('on');sv('ganbakis-inst',Date.now
 inst.onclick=e=>{if(e.target===inst)inst.classList.remove('on')};
 $('instgo').onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;dp=null;inst.classList.remove('on')}else{$('instios').hidden=false;$('instgo').hidden=true}};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-install]');if(t){e.preventDefault();openInst()}});
-const last=ld('ganbakis-inst',0),mobile=matchMedia('(max-width:900px)').matches;
-if(mobile&&!standalone&&Date.now()-last>7*864e5)setTimeout(()=>{if(!document.body.classList.contains('acct-open')&&!ck.classList.contains('on'))openInst()},25000);
+// הצעת התקנה: רק למי שעוד לא התקינה. משתמשת רשומה רואה אותה לכל היותר פעם בחודש; אורחת פעם ב-3 ימים.
+if(standalone)sv('ganbakis-installed',1);
+addEventListener('appinstalled',()=>{sv('ganbakis-installed',1);inst.classList.remove('on')});
+const last=ld('ganbakis-inst',0),mobile=matchMedia('(max-width:900px)').matches,installed=ld('ganbakis-installed',0);
+const member=Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k));
+const gap=(member?30:3)*864e5;
+if(!standalone&&!installed&&Date.now()-last>gap)setTimeout(()=>{if((mobile||dp)&&!document.body.classList.contains('acct-open')&&!document.body.classList.contains('cart-open')&&!ck.classList.contains('on')&&!inst.classList.contains('on')){openInst();sv('ganbakis-inst',Date.now())}},member?40000:20000);
 /* side rail */
 const rail=$('rail'),th=$('railth');let hide;
 const pos=()=>{const h=rail.clientHeight-th.offsetHeight,max=document.documentElement.scrollHeight-innerHeight;th.style.top=(max>0?scrollY/max*h:0)+'px'};

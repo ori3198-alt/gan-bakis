@@ -7,12 +7,14 @@
   }) : null;
   const home = location.origin + location.pathname.replace(/[^/]*$/, '');
   const ROLES = ['גננת', 'סייעת', 'הורה', 'אחר'];
+  // ההסכמות שסומנו בטופס ההרשמה נשמרות עם החשבון, כך שהן תקפות גם אם הקישור נפתח במכשיר אחר
+  const meta = c => c && c.terms ? { kb_terms: new Date().toISOString(), kb_mkt: !!c.mkt, kb_role: ROLES.includes(c.role) ? c.role : 'אחר' } : {};
   const api = {
     enabled, sb,
     async user() { if (!sb) return null; const { data } = await sb.auth.getUser(); return data.user || null; },
     google() { return sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: home } }); },
-    magic(email) { return sb.auth.signInWithOtp({ email, options: { emailRedirectTo: home, shouldCreateUser: true } }); },
-    signUp(email, password) { return sb.auth.signUp({ email, password, options: { emailRedirectTo: home } }); },
+    magic(email, c) { return sb.auth.signInWithOtp({ email, options: { emailRedirectTo: home, shouldCreateUser: true, data: meta(c) } }); },
+    signUp(email, password, c) { return sb.auth.signUp({ email, password, options: { emailRedirectTo: home, data: meta(c) } }); },
     signIn(email, password) { return sb.auth.signInWithPassword({ email, password }); },
     reset(email) { return sb.auth.resetPasswordForEmail(email, { redirectTo: home }); },
     signOut() { return sb.auth.signOut(); },
