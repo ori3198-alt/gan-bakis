@@ -96,6 +96,43 @@ nav a:hover{background:var(--beige)}
 .cat[aria-pressed=true]{background:var(--sun)}
 @media(max-width:900px){.cats{margin-top:0;padding:8px 16px 14px;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.cat{flex:none}.cat{width:88px;font-size:14px}.cat svg{width:28px;height:28px}}
 
+
+/* views */
+[data-page][hidden]{display:none!important}
+.navfree{background:#fff0e6;color:var(--coral)!important;border-radius:999px;padding:4px 12px!important;font-weight:700;animation:wig 6s ease-in-out infinite}
+@keyframes wig{0%,88%,100%{transform:none}91%{transform:rotate(-6deg)}94%{transform:rotate(5deg)}97%{transform:rotate(-3deg)}}
+nav a.on{color:var(--coral)}
+.view-in{animation:vin .45s ease both}@keyframes vin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* free teaser */
+.fteaser{background:linear-gradient(135deg,#fff3e4,#fde3d6 60%,#fbe9f1);overflow:hidden;position:relative}
+.ftw{display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:center}
+.ftb{display:inline-block;background:var(--coral);color:#fff;font-weight:700;border-radius:999px;padding:6px 16px;font-size:15px;animation:pls 2.2s ease-in-out infinite}
+@keyframes pls{0%,100%{box-shadow:0 0 0 0 #e8673c66}50%{box-shadow:0 0 0 12px #e8673c00}}
+.fteaser h2{font:clamp(28px,3.6vw,42px)/1.2 "Varela Round",sans-serif;color:var(--sage);margin:14px 0 8px}.fteaser h2 span{color:var(--coral)}
+.fteaser p{color:var(--soft);font-size:18px;margin:0 0 18px}
+.ftgo{position:relative;overflow:hidden;font-size:18px;padding:14px 28px}
+.ftgo::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#fff8 50%,transparent 70%);transform:translateX(-120%);animation:shn 3.2s ease-in-out infinite}
+@keyframes shn{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.ftpics{position:relative;display:block;height:330px}
+.ftpics img{position:absolute;width:46%;aspect-ratio:1;object-fit:cover;border-radius:18px;box-shadow:0 12px 30px #6b553a33;border:5px solid #fff;transition:transform .3s}
+.fp1{right:2%;top:2%;--r:-6deg;animation:flt 5s ease-in-out infinite}.fp2{left:4%;top:0;--r:5deg;animation:flt 6s ease-in-out .8s infinite}
+.fp3{right:16%;bottom:0;--r:4deg;animation:flt 5.5s ease-in-out .4s infinite}.fp4{left:16%;bottom:4%;--r:-4deg;animation:flt 6.5s ease-in-out 1.2s infinite}
+@keyframes flt{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-12px) rotate(calc(var(--r)*-.5))}}
+.ftpics:hover img{animation-play-state:paused}
+.ftstar{position:absolute;color:#f9c846;font-size:26px;animation:tw 2.4s ease-in-out infinite}.s1{top:-4px;left:46%}.s2{bottom:30%;right:-6px;animation-delay:.8s}.s3{bottom:-6px;left:2%;animation-delay:1.5s;font-size:18px}
+@media(max-width:800px){.ftw{grid-template-columns:1fr;text-align:center}.ftpics{height:260px;max-width:380px;margin:0 auto;width:100%}}
+/* tiles */
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tile{background:var(--c);border-radius:24px;padding:22px 20px;text-decoration:none;color:var(--ink);display:grid;gap:2px;box-shadow:0 6px 18px #6b553a14;transition:transform .25s cubic-bezier(.3,1.4,.5,1),box-shadow .25s;position:relative;overflow:hidden}
+.tile:hover,.tile:focus-visible{transform:translateY(-6px) rotate(-1deg);box-shadow:0 14px 30px #6b553a26}
+.tile .te{font-size:38px;transition:transform .3s}.tile:hover .te{transform:scale(1.2) rotate(-8deg)}
+.tile b{font:22px "Varela Round",sans-serif;color:var(--sage)}.tile small{color:var(--soft);font-size:15px}
+.tile.hot::after{content:"חינם!";position:absolute;top:14px;left:-30px;background:var(--coral);color:#fff;font-weight:700;font-size:13px;padding:3px 34px;transform:rotate(-35deg)}
+@media(max-width:800px){.tgrid{grid-template-columns:repeat(2,1fr);gap:12px}.tile{padding:16px 14px}.tile b{font-size:18px}.tile .te{font-size:30px}}
+/* story skip */
+.skip{position:absolute;z-index:8;top:16px;left:16px;background:#fffffff0;color:var(--sage);font-weight:700;text-decoration:none;border-radius:999px;padding:9px 18px;box-shadow:0 4px 14px #0002;font-size:15px}
+.skip:hover{background:var(--coral);color:#fff}
+@media(prefers-reduced-motion:reduce){.navfree,.ftb,.ftgo::after,.ftpics img,.ftstar{animation:none!important}}
 /* story */
 .story{height:900vh;position:relative;margin-top:50px}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#cdeaf6;max-width:166vh;margin:0 auto}
@@ -567,7 +604,7 @@ body.app .mnav{transform:none}body.app .ann,body.app .topbar{display:none}
       קשת בגן
     </a>
     <nav aria-label="ראשי">
-      <a href="#top">דף הבית</a><a href="#story">טיול בערכות</a><a href="#kits">ערכות נושא</a><a href="#freebies">חינם להורדה</a><a href="#club">המועדון</a><a href="#year">לוח השנה</a><a href="#about">עליי</a>
+      <a href="#top">דף הבית</a><a href="#kits">ערכות נושא</a><a href="#freebies" class="navfree">חינם 🎁</a><a href="#story">טיול בערכות</a><a href="#year">לוח השנה</a><a href="#club">המועדון</a><a href="#about">עליי</a>
     </nav>
     <div class="icons">
       <button type="button" aria-label="חיפוש" id="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
@@ -577,7 +614,7 @@ body.app .mnav{transform:none}body.app .ann,body.app .topbar{display:none}
   </div>
 </header>
 
-<section class="hero" id="top" aria-label="פתיחה">
+<section class="hero" id="top" aria-label="פתיחה" data-page="home">
   <div class="bg" aria-hidden="true"></div>
   <div class="hduo" aria-hidden="true"><div class="bub">שלום! בואו לטייל איתנו בגן</div></div>
   <a class="stk" href="#kits"><span><b>חדש!</b>ערכת ט״ו בשבט</span></a>
@@ -603,9 +640,38 @@ body.app .mnav{transform:none}body.app .ann,body.app .topbar{display:none}
   </div>
 </section>
 
-<div class="cats" id="cats" role="group" aria-label="קטגוריות"></div>
+<div class="cats" id="cats" role="group" aria-label="קטגוריות" data-page="home"></div>
+<section class="band fteaser" data-page="home" aria-labelledby="ftH">
+  <div class="wrap ftw">
+    <div class="ftx">
+      <span class="ftb">🎁 חינם לגמרי</span>
+      <h2 id="ftH">דפי צביעה, מבוכים ומשחקים<br><span>מורידים ומדפיסים עכשיו</span></h2>
+      <p>13 דפים חינמיים לגן ולבית, לגילאי 3–6. בלי כרטיס אשראי, רק נרשמים ומורידים.</p>
+      <a class="btn warm ftgo" href="#freebies">לכל הדפים החינמיים <span aria-hidden="true">←</span></a>
+    </div>
+    <a class="ftpics" href="#freebies" aria-label="לדפים החינמיים">
+      <img src="img/free/color-animals.jpg?v=3" alt="" class="fp1" loading="lazy"><img src="img/free/maze-easy.jpg?v=3" alt="" class="fp2" loading="lazy"><img src="img/free/memory-game.jpg?v=3" alt="" class="fp3" loading="lazy"><img src="img/free/match-shadows.jpg?v=3" alt="" class="fp4" loading="lazy">
+      <span class="ftstar s1" aria-hidden="true">✦</span><span class="ftstar s2" aria-hidden="true">✦</span><span class="ftstar s3" aria-hidden="true">✦</span>
+    </a>
+  </div>
+</section>
 
-<section class="story" id="story" aria-label="טיול בערכות">
+<section class="band tiles" data-page="home" aria-labelledby="tlH">
+  <div class="wrap">
+    <div class="ttl"><h2 id="tlH">לאן נמשיך?</h2></div>
+    <div class="tgrid">
+      <a class="tile" href="#kits" style="--c:#fde7c7"><span class="te" aria-hidden="true">📚</span><b>כל הערכות</b><small>חגים, עונות, שלטים ועוד</small></a>
+      <a class="tile hot" href="#freebies" style="--c:#fcd9cc"><span class="te" aria-hidden="true">🎁</span><b>חינם להורדה</b><small>דפי צביעה ומשחקים</small></a>
+      <a class="tile" href="#story" style="--c:#dcefd0"><span class="te" aria-hidden="true">🚶‍♀️</span><b>טיול בערכות</b><small>מסע קטן עם הגננת והילד</small></a>
+      <a class="tile" href="#year" style="--c:#dff0f7"><span class="te" aria-hidden="true">📅</span><b>לוח השנה</b><small>מה חוגגים החודש</small></a>
+      <a class="tile" href="#club" style="--c:#efe4f6"><span class="te" aria-hidden="true">⭐</span><b>מועדון קשת בגן</b><small>ערכה חדשה כל חודש</small></a>
+      <a class="tile" href="#faq" style="--c:#fff1c4"><span class="te" aria-hidden="true">💬</span><b>שאלות נפוצות</b><small>הדפסה, רישיון ותשלום</small></a>
+    </div>
+  </div>
+</section>
+
+
+<section class="story" id="story" aria-label="טיול בערכות" data-page="story">
   <div class="stage">
     <div class="meadow" aria-hidden="true"></div>
     <div class="wash" aria-hidden="true"></div>
@@ -673,10 +739,11 @@ body.app .mnav{transform:none}body.app .ann,body.app .topbar{display:none}
     <div class="stop" id="stop"></div>
     <div id="cards"></div>
     <div class="hint" aria-hidden="true"><i></i>גללו לטיול</div>
+    <a class="skip" href="#kits">דילוג על הטיול ←</a>
   </div>
 </section>
 
-<section class="band shop" id="kits">
+<section class="band shop" id="kits" data-page="kits">
   <div class="wrap">
     <div class="ttl"><h2>כל מה שהגן צריך</h2><p>ערכות, שלטים, לוחות וטפסים מוכנים להדפסה.</p></div>
     <div class="filters" role="group" aria-label="סינון ערכות" id="filters"></div>
@@ -689,7 +756,7 @@ body.app .mnav{transform:none}body.app .ann,body.app .topbar{display:none}
   </div>
 </section>
 
-<section class="band freeb" id="freebies">
+<section class="band freeb" id="freebies" data-page="freebies">
   <div class="wrap">
     <div class="ttl"><h2>חינם להורדה 🎁</h2><p>דפי צביעה, מבוכים ומשחקים להדפסה – מורידים ומשתמשים מיד, בלי הרשמה ובלי התחייבות. לגננות ולהורים.</p></div>
     <div class="fcats" role="group" aria-label="סוגי דפים חינמיים" id="fcats"></div>
@@ -697,7 +764,7 @@ body.app .mnav{transform:none}body.app .ann,body.app .topbar{display:none}
   </div>
 </section>
 
-<section class="band about" id="about">
+<section class="band about" id="about" data-page="home">
   <div class="wrap">
     <div class="arch"><img src="img/duo.jpg?v=3" alt="איור: גננת הולכת יד ביד עם ילד" loading="lazy"></div>
     <div>
@@ -716,7 +783,7 @@ body.app .mnav{transform:none}body.app .ann,body.app .topbar{display:none}
   </div>
 </section>
 
-<section class="band" style="padding-top:0">
+<section class="band" style="padding-top:0" data-page="kits">
   <div class="wrap">
     <div class="ttl"><h2>מהמחשב לשולחן היצירה</h2></div>
     <div class="steps">
@@ -728,7 +795,7 @@ body.app .mnav{transform:none}body.app .ann,body.app .topbar{display:none}
   </div>
 </section>
 
-<section class="band club" id="club">
+<section class="band club" id="club" data-page="club">
   <div class="wrap">
     <div class="ttl"><h2>מועדון קשת בגן</h2><p>ערכה חדשה בכל חודש, ביום שהיא יוצאת, וגישה לכל הארכיון.</p></div>
     <div class="plans" id="plans"></div>
@@ -736,14 +803,14 @@ body.app .mnav{transform:none}body.app .ann,body.app .topbar{display:none}
   </div>
 </section>
 
-<section class="band" id="year">
+<section class="band" id="year" data-page="year">
   <div class="wrap">
     <div class="ttl"><h2>לוח השנה של הגן</h2><p>מה חוגגים כל חודש – ואיזו ערכה מחכה לכם. לחצו על ערכה כדי לראות אותה.</p></div>
     <div class="yr" id="yr"></div>
   </div>
 </section>
 
-<section class="band free" id="free">
+<section class="band free" id="free" data-page="free">
   <span class="cl" style="width:160px;top:12%;right:6%" aria-hidden="true"></span>
   <span class="cl" style="width:120px;bottom:14%;left:5%" aria-hidden="true"></span>
   <div class="notecard">
@@ -761,7 +828,7 @@ body.app .mnav{transform:none}body.app .ann,body.app .topbar{display:none}
   </div>
 </section>
 
-<section class="band" id="faq">
+<section class="band" id="faq" data-page="faq">
   <div class="wrap" style="max-width:860px">
     <div class="ttl"><h2>שאלות נפוצות</h2></div>
     <div id="qa"></div>
@@ -1081,8 +1148,8 @@ $('abody').addEventListener('click',e=>{const t=e.target.closest('[data-addk],[d
  if(t.dataset.addk!==undefined){const i=+t.dataset.addk;if(!cart.has(i))toggle(i);drawAcct();return}
  if(t.dataset.cart!==undefined){closeAcct();openCart();return}
  if(t.dataset.chatopen!==undefined){closeAcct();document.getElementById('chatb').click();return}
- const g=t.dataset.go;if(g&&g.startsWith('#a')){e.preventDefault();$(g.slice(1)).scrollIntoView({behavior:'smooth'});return}
- closeAcct();if(g){document.querySelector(g)?.scrollIntoView({behavior:'smooth'})}});
+ const g=t.dataset.go;if(g&&g.startsWith('#a')){e.preventDefault();$(g.slice(1))?.scrollIntoView({behavior:'smooth'});return}
+ closeAcct();if(g){goHash(g)}});
 document.querySelector('[data-macct]').addEventListener('click',openAcct);
 document.querySelector('[data-msrch]').addEventListener('click',()=>{$('srch').click()});
 $('totop').addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
@@ -1112,7 +1179,7 @@ $('checkout').addEventListener('click',async()=>{const {ids,paid,tot}=totals();
 toast.addEventListener('click',()=>{toast.classList.remove('show');openCart()});
 const pick=c=>{cur=c;drawF();drawG()};
 F.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.c)});
-CT.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick(b.dataset.c);$('kits').scrollIntoView({behavior:'smooth'})});
+CT.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick(b.dataset.c);goHash('#kits')});
 G.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)toggle(+b.dataset.i)});
 const PV=$('pvw');
 G.addEventListener('click',e=>{const b=e.target.closest('button[data-pv]');if(!b)return;const k=kits[+b.dataset.pv];
@@ -1126,7 +1193,7 @@ const step=d=>G.scrollBy({left:d*(G.querySelector('.kit')?.offsetWidth+20||280),
 $('next').addEventListener('click',()=>step(-1));$('prev').addEventListener('click',()=>step(1));
 G.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='ArrowRight'){e.preventDefault();step(1)}});
 $('cartb').addEventListener('click',openCart);
-$('srch').addEventListener('click',()=>{$('kits').scrollIntoView({behavior:'smooth'})});
+$('srch').addEventListener('click',()=>{goHash('#kits')});
 drawF();drawG();drawCart();
 
 // free downloads (files live in free/<id>.pdf + free/<id>.jpg; an entry shows a download button once ready:1)
@@ -1164,7 +1231,7 @@ const yr=[
  {m:'יולי–אוגוסט',c:C.coral,h:'סיום שנה ומוכנים לכיתה א׳',k:['הכנה לכיתה א׳']}
 ];
 $('yr').innerHTML=yr.map(y=>`<div class="mo"><span class="mm" style="background:${y.c}">${y.m}</span><h3>${y.h}</h3><div class="ks">${y.k.map(t=>{const i=kits.findIndex(k=>k.t===t);return i<0?'':`<button type="button" data-k="${i}">${t}</button>`}).join('')}</div></div>`).join('');
-$('yr').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;pick('הכול');const el=G.querySelector(`button[data-i="${b.dataset.k}"]`)?.closest('.kit');if(!el)return;el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')});
+$('yr').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;goHash('#kits',1);pick('הכול');const el=G.querySelector(`button[data-i="${b.dataset.k}"]`)?.closest('.kit');if(!el)return;el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')});
 
 const qa=[
  ['איך מקבלים את הערכה?','מיד אחרי התשלום נשלח למייל קישור להורדת קובץ PDF. אפשר להוריד שוב בכל זמן מהאזור האישי.'],
@@ -1198,7 +1265,7 @@ const drawCards=()=>{cardsEl.innerHTML=`<div class="card intro"><div><h3>כל ב
  `<div class="card end"><div><h3>והכול מחכה לך בקשת בגן</h3><p>כל הערכות, השלטים והלוחות – בחנות אחת.</p><div class="row"><a class="btn" href="#kits">לכל הערכות</a></div></div></div>`;
  cards=[...cardsEl.children];onScroll()};
 let cards=[];
-cardsEl.addEventListener('click',e=>{const c=e.target.closest('button[data-cat]');if(c){pick(c.dataset.cat);$('kits').scrollIntoView({behavior:'smooth'});return}const b=e.target.closest('button[data-i]');if(b)toggle(+b.dataset.i)});
+cardsEl.addEventListener('click',e=>{const c=e.target.closest('button[data-cat]');if(c){pick(c.dataset.cat);goHash('#kits');return}const b=e.target.closest('button[data-i]');if(b)toggle(+b.dataset.i)});
 const part=c=>duo.querySelector(c);
 const DI=duo.querySelector('.dimg');
 const T={lf:part('.tlf'),lb:part('.tlb'),ab:part('.tab'),kf:part('.klf'),kb:part('.klb'),b1:part('.bob1'),b2:part('.bob2'),sp:part('.spark')};
@@ -1260,6 +1327,22 @@ form.addEventListener('submit',e=>{e.preventDefault();const n=form.fname.value.t
  if(!n||!/^\S+@\S+\.\S+$/.test(m)){ok.textContent='נא למלא שם ומייל תקין.';return}
  ok.textContent=`תודה ${n}! (בגרסה הזו הטופס עוד לא מחובר לשירות דיוור, אז לא נשלח מייל.)`;form.reset()});
 }
+
+/* views: the home page is short; each area opens as its own screen */
+const VIEWS=['home','story','kits','freebies','club','year','free','faq'];
+const viewOf=h=>{h=(h||'').replace(/^#/,'');if(!h||h==='top')return 'home';if(VIEWS.includes(h))return h;const el=document.getElementById(h),pg=el&&el.closest('[data-page]');return pg?pg.dataset.page.split(' ')[0]:'home'};
+let curView=null;
+function showView(v,h,keep){const changed=v!==curView;curView=v;document.body.dataset.view=v;
+ document.querySelectorAll('[data-page]').forEach(sec=>{const on=sec.dataset.page.split(' ').includes(v);sec.hidden=!on;if(on&&changed){sec.classList.remove('view-in');void sec.offsetWidth;sec.classList.add('view-in')}});
+ document.querySelectorAll('header nav a').forEach(a=>a.classList.toggle('on',viewOf(a.getAttribute('href'))===v&&!(v==='home'&&a.getAttribute('href')==='#about')));
+ dispatchEvent(new Event('resize'));
+ const id=(h||'').replace(/^#/,''),el=id&&id!=='top'&&!VIEWS.includes(id)?document.getElementById(id):null;
+ if(!keep)requestAnimationFrame(()=>{if(el)el.scrollIntoView({behavior:changed?'auto':'smooth'});else scrollTo({top:0,behavior:changed?'auto':'smooth'});onScroll()})}
+function goHash(h,keep){if(location.hash!==h&&!(h==='#top'&&!location.hash))history.pushState(null,'',h);showView(viewOf(h),h,keep)}
+addEventListener('popstate',()=>showView(viewOf(location.hash),location.hash));
+addEventListener('hashchange',()=>showView(viewOf(location.hash),location.hash));
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||a.hasAttribute('data-fa'))return;const h=a.getAttribute('href');if(h.length<2)return;if(h===location.hash||(h==='#top'&&!location.hash)){e.preventDefault();showView(viewOf(h),h)}});
+showView(viewOf(location.hash),location.hash);
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 
@@ -1274,7 +1357,7 @@ form.addEventListener('submit',e=>{e.preventDefault();const n=form.fname.value.t
 (()=>{
 const WA='';// מספר וואטסאפ בפורמט 9725XXXXXXXX
 const C=document.getElementById('chat'),B=document.getElementById('chatbody'),Q=document.getElementById('chatqs'),btn=document.getElementById('chatb');
-const go=id=>{C.classList.remove('on');document.getElementById(id)?.scrollIntoView({behavior:'smooth'})};
+const go=id=>{C.classList.remove('on');goHash('#'+id)};
 const A={
  kits:{q:'אני גננת, מה מתאים לי?',a:'יש ערכות לכל השנה: חגים, עונות, אותיות ומספרים, שלטים לגן והתארגנות לפתיחת שנה. כל ערכה מגיעה בצבע ובשחור-לבן, מוכנה להדפסה.',go:['לכל הערכות 🎨','kits']},
  free:{q:'יש משהו בחינם?',a:'בטח! יש דפי צביעה, מבוכים ומשחקי חשיבה שאפשר להוריד עכשיו בחינם, בלי הרשמה.',go:['לדפים החינמיים 🎁','freebies']},
