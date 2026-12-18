@@ -101,13 +101,13 @@ nav a:hover{background:var(--beige)}
 .card .mini b{font-weight:400;color:var(--soft);font-size:14px}
 .world{position:absolute;top:0;bottom:0;left:0;right:auto;will-change:transform}
 .it{position:absolute;bottom:7%;height:min(30vh,40vw);transform:translateX(-50%)}
-.it svg{height:100%;width:auto;display:block;filter:drop-shadow(0 10px 8px #3a4a2a30)}
+.it>svg{height:100%;width:auto;display:block;filter:drop-shadow(0 10px 8px #3a4a2a30)}
 .duo{position:absolute;bottom:5.5%;height:min(42vh,60vw);transform:translateX(-50%);z-index:3}
 .duo svg{height:100%;width:auto;display:block;overflow:visible}
 .card{position:absolute;top:clamp(80px,12vh,120px);left:50%;width:min(560px,calc(100% - 32px));background:var(--paper);border-radius:28px;padding:20px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:center;box-shadow:0 20px 50px #3a4a2a2e;z-index:4;opacity:0;pointer-events:none;transform:translateX(-50%)}
 .card.on{pointer-events:auto}
 .card .th{aspect-ratio:1;border-radius:20px;display:grid;place-items:center;position:relative;overflow:hidden}
-.card .th svg{width:70%;position:relative}
+.card .th>svg{width:70%;position:relative}
 .card .tag{display:inline-block;background:var(--sun);border-radius:999px;padding:2px 12px;font-size:14px;margin-bottom:6px}
 .card h3{font:24px "Varela Round",sans-serif;margin:0 0 4px;color:var(--sage)}
 .card p{margin:0 0 10px;color:var(--soft);font-size:16px}
@@ -145,7 +145,9 @@ nav a:hover{background:var(--beige)}
 .gcov .gt{position:relative;font:800 14cqw/1 Rubik,sans-serif;margin-top:3.5cqw;padding:0 7cqw;letter-spacing:-.02em;text-shadow:0 .4cqw 0 #fff8}
 .gcov .gt.s{font-size:11cqw}
 .gcov .gs{position:relative;margin-top:3cqw;color:#2e3a1f;background:#f8cf55!important;font:600 4.4cqw/1.2 Rubik,sans-serif;padding:1.6cqw 4.4cqw;border-radius:99px;max-width:86%;box-shadow:0 .6cqw 1.5cqw #b8860b22}
-.gcov .ga{position:relative;flex:1 1 0;min-height:0;max-height:56cqw;width:70cqw;margin-top:2cqw;margin-bottom:-2cqw;overflow:visible}
+.gcov .ga{position:relative;flex:1 1 0;min-height:0;max-height:62cqw;width:80cqw;margin-top:1cqw;margin-bottom:-3cqw;overflow:visible}
+.gcov .deco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+.ci .th .gcov .deco,.card .mini .gcov .deco,.ci .th .gcov .sp,.ci .th .gcov .sp2,.card .mini .gcov .sp,.card .mini .gcov .sp2{display:none}
 .gcov .sp{position:absolute;width:12cqw;top:34cqw;left:6cqw}.gcov .sp2{position:absolute;width:9cqw;top:30cqw;right:5cqw;transform:scaleX(-1)}
 .ci .th .gcov .gs,.ci .th .gcov .gl,.ci .th .gcov .gt{display:none}.ci .th .gcov .ga{width:78cqw;margin:auto}
 .cov{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.3,1.3,.5,1)}
@@ -278,7 +280,7 @@ body.cart-open{overflow:hidden}
 .prog .tr i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--sun),var(--orange));transition:width .5s}
 .ci{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--paper);border-radius:18px;padding:10px;margin-bottom:10px;animation:popin .4s cubic-bezier(.3,1.4,.5,1) both}
 .ci .th{width:72px;height:72px;border-radius:14px;display:grid;place-items:center}
-.ci .th svg{width:70%}
+.ci .th>svg{width:70%}
 .ci h3{font-size:17px;margin:0}
 .ci .m{font-size:13px;color:var(--soft)}
 .ci .pr{font:20px "Varela Round",sans-serif;text-align:end}
@@ -688,7 +690,7 @@ corner:`<rect x="46" y="10" width="8" height="76" rx="4" fill="#c9975e"/><path d
 GA.bundle=`<g transform="translate(22 -6) scale(.56)">${GA.menorah}</g><g transform="translate(-8 36) scale(.56)">${GA.rosh}</g><g transform="translate(50 40) scale(.56)">${GA.purim}</g>`;
 const PAL=['#f39a4a','#5aa0d8','#8dbb5a','#f9c846','#e8673c','#cdb8e6'];
 const blob=(k)=>{const h=[...k.t].reduce((a,c)=>a+c.charCodeAt(0),0),c2=PAL[h%6],c3=PAL[(h+2)%6];return `<svg class="gb" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M70 -5C84 -2 92 6 100 14V-5z" fill="${c3}"/><circle cx="104" cy="8" r="20" fill="${k.c}" opacity=".9"/><circle cx="-6" cy="40" r="17" fill="${c2}" opacity=".85"/><circle cx="106" cy="70" r="12" fill="${c3}" opacity=".7"/><path d="M-5 88C20 76 40 80 55 84S85 78 105 82V105H-5z" fill="#a9d07a"/><path d="M-5 94C25 86 45 92 65 90S90 88 105 92V105H-5z" fill="#8dbb5a"/></svg>`};
-const gcov=k=>`<div class="gcov">${blob(k)}<span class="gl"><svg viewBox="0 0 40 24"><path d="M4 22a16 16 0 0132 0" stroke="#e8673c" stroke-width="4" fill="none"/><path d="M9 22a11 11 0 0122 0" stroke="#f9c846" stroke-width="4" fill="none"/><path d="M14 22a6 6 0 0112 0" stroke="#5aa0d8" stroke-width="4" fill="none"/></svg>קשת בגן</span><b class="gt${k.t.length>9?' s':''}">${k.t}</b><span class="gs" style="background:${k.c}">${k.sub}</span><svg class="sp" viewBox="0 0 30 30"><path d="M4 26 12 16M10 28l4-10M2 18l8-3" stroke="#f9c846" stroke-width="3" stroke-linecap="round"/></svg><svg class="sp2" viewBox="0 0 30 30"><path d="M4 26 12 16M10 28l4-10M2 18l8-3" stroke="#f9c846" stroke-width="3" stroke-linecap="round"/></svg><svg class="ga" viewBox="-6 -6 112 102"><ellipse cx="50" cy="92" rx="38" ry="5" fill="#3a2a10" opacity=".16"/><g filter="url(#clay)">${GA[k.ga]}</g></svg></div>`;
+const gcov=k=>`<div class="gcov">${blob(k)}<span class="gl"><svg viewBox="0 0 40 24"><path d="M4 22a16 16 0 0132 0" stroke="#e8673c" stroke-width="4" fill="none"/><path d="M9 22a11 11 0 0122 0" stroke="#f9c846" stroke-width="4" fill="none"/><path d="M14 22a6 6 0 0112 0" stroke="#5aa0d8" stroke-width="4" fill="none"/></svg>קשת בגן</span><b class="gt${k.t.length>9?' s':''}">${k.t}</b><span class="gs" style="background:${k.c}">${k.sub}</span><svg class="deco" viewBox="0 0 100 100"><g filter="url(#clay)" transform="translate(100 0) scale(-1 1)"><path d="M-4 12C6 6 14 4 24 5" stroke="#9a6a3a" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="9" cy="3" rx="5" ry="2.4" fill="#7fb24f" transform="rotate(-30 9 3)"/><ellipse cx="15" cy="9.5" rx="5" ry="2.4" fill="#8dbb5a" transform="rotate(25 15 9.5)"/><ellipse cx="21" cy="2" rx="4.4" ry="2.2" fill="#6fa046" transform="rotate(-15 21 2)"/><ellipse cx="3" cy="15" rx="4.6" ry="2.2" fill="#8dbb5a" transform="rotate(40 3 15)"/></g><g filter="url(#clay)"><g transform="translate(9 90)"><circle r="2.6" cx="0" cy="-3.2" fill="#fff"/><circle r="2.6" cx="3" cy="-1" fill="#fff"/><circle r="2.6" cx="2" cy="2.6" fill="#fff"/><circle r="2.6" cx="-2" cy="2.6" fill="#fff"/><circle r="2.6" cx="-3" cy="-1" fill="#fff"/><circle r="1.9" fill="#f9c846"/></g><g transform="translate(91 92) scale(.85)"><circle r="2.6" cx="0" cy="-3.2" fill="#fff"/><circle r="2.6" cx="3" cy="-1" fill="#fff"/><circle r="2.6" cx="2" cy="2.6" fill="#fff"/><circle r="2.6" cx="-2" cy="2.6" fill="#fff"/><circle r="2.6" cx="-3" cy="-1" fill="#fff"/><circle r="1.9" fill="#f9c846"/></g><path d="M80 96c2-6 6-9 10-10-3 3-5 6-6 10zM16 97c-1-5 1-9 4-11-1 4-1 7 0 11z" fill="#6fa046"/></g></svg><svg class="sp" viewBox="0 0 30 30"><path d="M4 26 12 16M10 28l4-10M2 18l8-3" stroke="#f9c846" stroke-width="3" stroke-linecap="round"/></svg><svg class="sp2" viewBox="0 0 30 30"><path d="M4 26 12 16M10 28l4-10M2 18l8-3" stroke="#f9c846" stroke-width="3" stroke-linecap="round"/></svg><svg class="ga" viewBox="-2 -2 104 98"><ellipse cx="50" cy="92" rx="38" ry="5" fill="#3a2a10" opacity=".16"/><g filter="url(#clay)">${GA[k.ga]}</g></svg></div>`;
 const pic=k=>k.img?`<img class="cov" src="img/kits/${k.img}.jpg?v=1" alt="כריכת ${k.t}" loading="lazy">`:gcov(k);
 const catIc={'הכול':'<path d="M3 18a9 9 0 0118 0M7 18a5 5 0 0110 0"/>','חגים':'<rect x="3" y="9" width="18" height="12" rx="1"/><path d="M2 9h20M12 9v12M12 9c-2-5-8-5-6 0M12 9c2-5 8-5 6 0"/>','עונות':'<path d="M5 19C5 9 11 4 20 4c0 10-5 15-15 15zM5 19l9-9"/>','טבע ומדע':'<circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 20 20M10 7v6M7 10h6"/>','אוריינות':'<path d="M3 5h7a2 2 0 012 2v13a2 2 0 00-2-2H3zM21 5h-7a2 2 0 00-2 2v13a2 2 0 012-2h7z"/>','מספרים':'<path d="M5 8l2-2v12M10 8a2 2 0 014 0c0 2-4 5-4 10h4M17 6h3l-2 5a3 3 0 11-2 5"/>','צבעים':'<path d="M12 3a9 9 0 100 18c1.5 0 2-1 2-2s-1-2 0-3 2-1 3-1a4 4 0 004-4c0-4.5-4-8-9-8z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>','רגשי':'<path d="M12 20s-8-5-8-11a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 6-8 11-8 11z"/>','שלטים':'<rect x="3" y="4" width="18" height="10" rx="2"/><path d="M12 14v7M8 21h8"/>','התארגנות':'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>','יצירה':'<circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8 16 19 4M16 16 5 4"/>','משחקים':'<path d="M4 8h4a2 2 0 114 0h4v4a2 2 0 110 4v4h-4a2 2 0 10-4 0H4v-4a2 2 0 100-4z"/>'};
 const cats=Object.keys(catIc);
