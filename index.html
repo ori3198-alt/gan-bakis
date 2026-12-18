@@ -108,7 +108,7 @@ nav a:hover{background:var(--beige)}
 .it{position:absolute;bottom:7%;height:min(30vh,40vw);transform:translateX(-50%)}
 .it>svg{height:100%;width:auto;display:block;filter:drop-shadow(0 10px 8px #3a4a2a30)}
 .duo{position:absolute;bottom:5.5%;height:min(42vh,60vw);transform:translateX(-50%);z-index:3}
-.duo svg{height:100%;width:auto;display:block;overflow:visible}
+.duo svg{display:none}.duo .dimg{height:100%;width:auto;display:block;transform-origin:50% 100%;filter:drop-shadow(0 10px 8px #3a4a2a22)}
 .card{position:absolute;top:clamp(80px,12vh,120px);left:50%;width:min(560px,calc(100% - 32px));background:var(--paper);border-radius:28px;padding:20px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:center;box-shadow:0 20px 50px #3a4a2a2e;z-index:4;opacity:0;pointer-events:none;transform:translateX(-50%)}
 .card.on{pointer-events:auto}
 .card .th{aspect-ratio:1;border-radius:20px;display:grid;place-items:center;position:relative;overflow:hidden}
@@ -312,12 +312,12 @@ body.cart-open{overflow:hidden}
 /* hero extras */
 .hi{display:inline-flex;align-items:center;gap:10px;background:var(--paper);border-radius:999px;padding:5px 16px 5px 6px;box-shadow:0 4px 14px #6b553a1a;margin-bottom:18px;font-size:16px}
 .hi .av{width:40px;height:40px;border-radius:50%;background:var(--sky);overflow:hidden;display:block}
-.hi .av svg{width:100%;height:100%;display:block}
+.hi .av svg{display:none}.hi .av{background:var(--sky) url(img/duo-walk.webp?v=1) 22% 4%/330% auto no-repeat}
 .perks{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin:22px 0 0;padding:0;list-style:none;font-size:15px;color:#4d463e}
 .perks li{display:flex;align-items:center;gap:7px}
 .perks svg{width:22px;height:22px;fill:none;stroke:var(--sage);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .hduo{position:absolute;z-index:2;left:6%;--h:clamp(170px,15vw,280px);height:var(--h);top:calc(38.5vw - .94 * var(--h))}
-.hduo>svg{height:100%;width:auto;display:block;overflow:visible}
+.hduo>svg{display:none}.hduo>.dimg{height:100%;width:auto;display:block;transform-origin:50% 100%}
 .bub{position:absolute;bottom:100%;left:8%;background:#fff;border-radius:20px;padding:10px 16px;font:17px "Varela Round",Rubik,sans-serif;color:var(--sage);white-space:nowrap;box-shadow:0 6px 18px #6b553a22}
 .bub::after{content:"";position:absolute;bottom:-9px;left:24px;border:10px solid transparent;border-top-color:#fff;border-bottom:0}
 .stk{position:absolute;z-index:2;right:7%;top:20%;width:clamp(110px,11vw,140px);aspect-ratio:1;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;align-content:center;text-align:center;text-decoration:none;font-size:14px;line-height:1.25;padding:10px;transform:rotate(-12deg);box-shadow:0 8px 20px #e8673c55;border:4px dashed #fff8;outline:6px solid var(--coral)}
@@ -462,7 +462,7 @@ body.cart-open{overflow:hidden}
   <span class="tw" style="top:6%;right:30%;width:14px;height:14px;animation-delay:1.6s" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z"/></svg></span>
   <img class="mimg" src="img/hero.jpg?v=3" alt="קשת, עננים, ספרים ועפרונות צבעוניים">
   <div class="txt">
-    <div class="hi"><span class="av" id="av" aria-hidden="true"></span>היי, כאן הגננת של קשת בגן</div>
+    <div class="hi"><span class="av" id="av" aria-hidden="true"></span>היי, נעים להכיר! כאן קשת בגן</div>
     <h1>עולם של יצירה, למידה <span class="ul">והשראה לגן<svg viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true"><path d="M4 10q50-8 96-2t96-2" fill="none" stroke="#f39a4a" stroke-width="5" stroke-linecap="round"/></svg></span></h1>
     <p class="lead">ערכות פעילות מעוצבות להדפסה, רעיונות ליצירה ומשחק – הכול במקום אחד, לגננות, לסייעות ולהורים.</p>
     <div class="who" role="group" aria-label="למי האתר">
@@ -486,6 +486,7 @@ body.cart-open{overflow:hidden}
     <div class="wash" aria-hidden="true"></div>
     <div class="world" aria-hidden="true"></div>
     <div class="duo" aria-hidden="true">
+<img class="dimg" src="img/duo-walk.webp?v=1" alt="">
 <svg viewBox="0 0 300 340">
 <defs>
 <clipPath id="ks"><path d="M208 228c0-8 8-12 24-12s24 4 24 14v44c0 6-6 10-12 10h-24c-6 0-12-4-12-10z"/></clipPath>
@@ -576,15 +577,15 @@ body.cart-open{overflow:hidden}
     <div class="arch"><img src="img/duo.jpg?v=3" alt="איור: גננת הולכת יד ביד עם ילד" loading="lazy"></div>
     <div>
       <div class="kicker">נעים להכיר</div>
-      <h2>גננת, יוצרת, ואמא לשלושה</h2>
-      <p>אחרי שנים בגן גיליתי שהחלק הכי שוחק בעבודה הוא לא הילדים, אלא הערבים שבהם מכינים, גוזרים ומחפשים רעיון חדש לשבוע הבא. "קשת בגן" נולד כדי לחסוך את הערבים האלה.</p>
-      <p>כל ערכה נבנית ונבדקת בגן אמיתי, עם ילדים אמיתיים, ומגיעה עם מערך מסודר: מה עושים במפגש, אילו חומרים צריך, ואיך מתאימים לגילאים שונים.</p>
-      <div class="facts" aria-label="מספרים (להשלמה)">
-        <div><b>__</b><span>שנות ניסיון בגן</span></div>
-        <div><b>__</b><span>ערכות בחנות</span></div>
-        <div><b>__</b><span>גננות במועדון</span></div>
+      <h2>אוהבת ילדים, יוצרת מהלב</h2>
+      <p>נעים מאוד! אני בת 28, ומגיל צעיר עבדתי בגנים – מהתינוקייה ועד הצהרונים. שם התאהבתי בעולם של הילדים הקטנים: בסקרנות, בצחוק, ובקסם שקורה כשפעילות פשוטה מצליחה.</p>
+<p>עם השנים צברתי ידע וניסיון רב בעבודה עם ילדים, ועד היום אני נשארת קרובה לעולם הזה – גם כבייביסיטר אחר הצהריים. במקביל גיליתי את האהבה שלי לעיצוב וליצירה, ומשם נולדה "קשת בגן".</p>
+      <p>המטרה שלי פשוטה: לחסוך לגננות ולהורים את הערבים של חיפוש, גזירה והכנה, ולתת להם ערכות יפות ומסודרות שאפשר להדפיס ולהפעיל מיד – עם הרבה אהבה לכל פרט.</p>
+      <div class="facts" aria-label="קצת עליי">
+        <div><b>28</b><span>שנים של אהבה לילדים</span></div>
+        <div><b>מגיל צעיר</b><span>עבודה בגנים, מהתינוקייה ועד הצהרונים</span></div>
+        <div><b>33</b><span>ערכות בחנות</span></div>
       </div>
-      <p class="note">כאן נכנסים השם, התמונה והמספרים האמיתיים שלך.</p>
     </div>
   </div>
 </section>
@@ -690,7 +691,7 @@ const kits=[
  {o:0.25,t:'ט״ו בשבט',img:'tubishvat',tags:['חגים'],ic:'tree',bg:'#e5f1d6',c:C.leaf,p:39,old:49,pages:15,pv:3,age:'3–6',hot:'חדש',d:'4 מפגשים קצרים לחג (יום הולדת לעץ, בלשי עצים, שבעת המינים ושתילה), משחק זיכרון, משחק לוח, תעודה ודפי עבודה.'},
  {t:'עונות השנה',img:'seasons',tags:['עונות'],ic:'leaf',bg:'#e2f0f7',c:C.sky,p:45,pages:14,pv:3,age:'3–6',d:'ערכת למידה ופעילויות: מיון לפי עונות, לוח מזג אוויר ויצירות לכל עונה.'},
  {t:'אותיות בעברית',img:'letters',tags:['אוריינות'],ic:'abc',bg:'#fdebd5',c:C.coral,p:59,pages:16,pv:3,age:'4–6',d:'משחקים, פעילויות ודפי עבודה: כרטיסיות אותיות, משחקי צלילים והכנה רכה לכיתה א׳.'},
- {t:'רגשות',img:'feelings',tags:['רגשי'],ic:'heart',bg:'#efe6f7',c:C.lilac,p:49,pages:14,pv:3,age:'3–6',d:'הכרת רגשות, שיח וכלים חברתיים: קלפי רגשות, משחקי שיתוף ופינת הרגעה.'},
+ {t:'רגשות',img:'feelings',tags:['עולם הרגש'],ic:'heart',bg:'#efe6f7',c:C.lilac,p:49,pages:14,pv:3,age:'3–6',d:'הכרת רגשות, שיח וכלים חברתיים: קלפי רגשות, משחקי שיתוף ופינת הרגעה.'},
  {t:'חוקרים את הטבע',img:'nature',tags:['טבע ומדע'],ic:'sun',bg:'#e5f1d6',c:C.leaf,p:45,pages:14,pv:3,age:'3–6',d:'4 מפגשי חקר קצרים (התרמיל של החוקר, מי גר מתחת לאבן, מקשיבים לטבע, צף או שוקע), משחק זיכרון, משחק לוח, תעודה ודפי תצפית.'},
  {t:'צבעים וצורות',img:'shapes',tags:['צבעים'],ic:'mask',bg:'#fdf1c8',c:C.sun,p:39,pages:14,pv:3,age:'3–6',d:'4 מפגשים קצרים (ציד צבעים, קסם ערבוב הצבעים, בלשי צורות ובונים עם צורות), משחק זיכרון, משחק לוח, תעודה, צורות לגזירה ודפי עבודה.'}
  ,{t:'דפי ספרות להדפסה',img:'digits',sub:'ספרות 0–10 לצביעה, ספירה ועקיבה',ga:'digits',tags:['מספרים'],bg:'#e2f0f7',c:C.sky,p:29,pages:24,age:'3–6',d:'דף לכל ספרה: עקיבה, צביעה, ספירת חפצים ומשחק התאמה.'}
@@ -718,8 +719,8 @@ const kits=[
  ,{t:'סוכות',img:'sukkot',sub:'בונים סוכה, ארבעת המינים וקישוטים',ga:'sukkah',o:.14,tags:['חגים'],bg:'#e5f1d6',c:C.leaf,p:39,pages:15,pv:3,age:'3–6',d:'4 מפגשים קצרים (בונים סוכה, ארבעת המינים, מקשטים את הסוכה, אורחים בסוכה ושמחת תורה), משחק זיכרון, משחק לוח, בינגו סוכות ונספחים: קישוטים לגזירה, דגל לשמחת תורה, דף התאמה, דף ספירה ודף צביעה. בצבע ובשחור-לבן.'}
  ,{t:'יום העצמאות',img:'flag',sub:'דגלים, ירושלים וחגיגה כחול-לבן',ga:'flag',o:.45,tags:['חגים'],bg:'#e2f0f7',c:C.navy,p:39,pages:14,pv:3,age:'3–6',d:'4 מפגשים קצרים (הדגל שלנו, יום הולדת למדינה, מטיילים בארץ, מסיבה כחול-לבן), משחק זיכרון, משחק לוח, בינגו כחול-לבן ונספחים: שרשרת דגלים, כרטיסי מקומות בארץ, דף ספירה ודף צביעה. בצבע ובשחור-לבן.'}
  ,{t:'ל״ג בעומר',img:'lag',sub:'מדורה, חצים וקשתות בענן',ga:'fire',o:.47,tags:['חגים'],bg:'#fdebd5',c:C.orange,p:29,pages:14,pv:3,age:'3–6',d:'4 מפגשים קצרים (מדורה בטוחה, קשת וחץ, קשת בענן, פיקניק ביער), משחק זיכרון, משחק לוח, משחק קליעה למטרה ונספחים: מדורה מנייר, פוסטר כללי בטיחות ליד המדורה, קשת בענן לצביעה, דף ספירה ודף צביעה. בצבע ובשחור-לבן.'}
- ,{t:'ערכת מחמאות',img:'compl',sub:'מילים טובות שמחזקות כל ילד',ga:'compl',tags:['רגשי'],bg:'#fbe3dc',c:C.coral,p:29,pages:20,age:'3–6',d:'כרטיסי מחמאות מאוירים, משחק "מחמאה לחבר" ותעודות קטנות לחיזוק חיובי.'}
- ,{t:'כוכב השבוע',img:'star',sub:'לוח, תעודה ומשימות לילד המיוחד',ga:'star',tags:['רגשי','שלטים'],bg:'#fdf1c8',c:C.sun,p:29,pages:16,age:'3–6',d:'לוח "כוכב השבוע" לקיר, דף "הכירו אותי" להורים, כתר ותעודת כוכב.'}
+ ,{t:'ערכת מחמאות',img:'compl',sub:'מילים טובות שמחזקות כל ילד',ga:'compl',tags:['עולם הרגש'],bg:'#fbe3dc',c:C.coral,p:29,pages:20,age:'3–6',d:'כרטיסי מחמאות מאוירים, משחק "מחמאה לחבר" ותעודות קטנות לחיזוק חיובי.'}
+ ,{t:'כוכב השבוע',img:'star',sub:'לוח, תעודה ומשימות לילד המיוחד',ga:'star',tags:['עולם הרגש','שלטים'],bg:'#fdf1c8',c:C.sun,p:29,pages:16,age:'3–6',d:'לוח "כוכב השבוע" לקיר, דף "הכירו אותי" להורים, כתר ותעודת כוכב.'}
 ];
 
 const GA={
@@ -777,7 +778,7 @@ const blob=(k)=>{const h=[...k.t].reduce((a,c)=>a+c.charCodeAt(0),0);
  </g></svg>`};
 const gcov=k=>`<div class="gcov">${blob(k)}<img class="gl" src="img/logo-cov.png?v=1" alt=""><b class="gt${k.t.length>9?' s':''}">${k.t}</b><span class="gs" style="background:${k.c}">${k.sub}</span><svg class="sp" viewBox="0 0 30 30"><path d="M4 26 12 16M10 28l4-10M2 18l8-3" stroke="#f9c846" stroke-width="3" stroke-linecap="round"/></svg><svg class="sp2" viewBox="0 0 30 30"><path d="M4 26 12 16M10 28l4-10M2 18l8-3" stroke="#f9c846" stroke-width="3" stroke-linecap="round"/></svg><svg class="ga" viewBox="-2 -2 104 98"><ellipse cx="50" cy="93" rx="36" ry="4" fill="#3a2a10" opacity=".12"/><g filter="url(#clay)">${GA[k.ga]}</g></svg></div>`;
 const pic=k=>k.img?`<img class="cov" src="img/kits/${k.img}.jpg?v=3" alt="כריכת ${k.t}" loading="lazy">`:gcov(k);
-const catIc={'הכול':'<path d="M3 18a9 9 0 0118 0M7 18a5 5 0 0110 0"/>','חגים':'<rect x="3" y="9" width="18" height="12" rx="1"/><path d="M2 9h20M12 9v12M12 9c-2-5-8-5-6 0M12 9c2-5 8-5 6 0"/>','עונות':'<path d="M5 19C5 9 11 4 20 4c0 10-5 15-15 15zM5 19l9-9"/>','טבע ומדע':'<circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 20 20M10 7v6M7 10h6"/>','אוריינות':'<path d="M3 5h7a2 2 0 012 2v13a2 2 0 00-2-2H3zM21 5h-7a2 2 0 00-2 2v13a2 2 0 012-2h7z"/>','מספרים':'<path d="M5 8l2-2v12M10 8a2 2 0 014 0c0 2-4 5-4 10h4M17 6h3l-2 5a3 3 0 11-2 5"/>','צבעים':'<path d="M12 3a9 9 0 100 18c1.5 0 2-1 2-2s-1-2 0-3 2-1 3-1a4 4 0 004-4c0-4.5-4-8-9-8z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>','רגשי':'<path d="M12 20s-8-5-8-11a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 6-8 11-8 11z"/>','שלטים':'<rect x="3" y="4" width="18" height="10" rx="2"/><path d="M12 14v7M8 21h8"/>','התארגנות':'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>','יצירה':'<circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8 16 19 4M16 16 5 4"/>','משחקים':'<path d="M4 8h4a2 2 0 114 0h4v4a2 2 0 110 4v4h-4a2 2 0 10-4 0H4v-4a2 2 0 100-4z"/>'};
+const catIc={'הכול':'<path d="M3 18a9 9 0 0118 0M7 18a5 5 0 0110 0"/>','חגים':'<rect x="3" y="9" width="18" height="12" rx="1"/><path d="M2 9h20M12 9v12M12 9c-2-5-8-5-6 0M12 9c2-5 8-5 6 0"/>','עונות':'<path d="M5 19C5 9 11 4 20 4c0 10-5 15-15 15zM5 19l9-9"/>','טבע ומדע':'<circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 20 20M10 7v6M7 10h6"/>','אוריינות':'<path d="M3 5h7a2 2 0 012 2v13a2 2 0 00-2-2H3zM21 5h-7a2 2 0 00-2 2v13a2 2 0 012-2h7z"/>','מספרים':'<path d="M5 8l2-2v12M10 8a2 2 0 014 0c0 2-4 5-4 10h4M17 6h3l-2 5a3 3 0 11-2 5"/>','צבעים':'<path d="M12 3a9 9 0 100 18c1.5 0 2-1 2-2s-1-2 0-3 2-1 3-1a4 4 0 004-4c0-4.5-4-8-9-8z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>','עולם הרגש':'<path d="M12 20s-8-5-8-11a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 6-8 11-8 11z"/>','שלטים':'<rect x="3" y="4" width="18" height="10" rx="2"/><path d="M12 14v7M8 21h8"/>','התארגנות':'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>','יצירה':'<circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8 16 19 4M16 16 5 4"/>','משחקים':'<path d="M4 8h4a2 2 0 114 0h4v4a2 2 0 110 4v4h-4a2 2 0 10-4 0H4v-4a2 2 0 100-4z"/>'};
 const cats=Object.keys(catIc);
 let cur='הכול';const cart=new Set();
 try{(JSON.parse(localStorage.getItem('ganbakis-cart'))||[]).forEach(i=>{if(i>=0&&i<kits.length)cart.add(i)})}catch(e){}
@@ -897,11 +898,11 @@ $('qa').innerHTML=qa.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></
 
 // hero characters + avatar (copies of the story duo)
 {const src=document.querySelector('.duo svg');const hd=document.querySelector('.hduo');
- const c=src.cloneNode(true);c.querySelector('.tab').classList.add('wave');c.querySelector('.spark')?.remove();hd.prepend(c);
+ const c=src.cloneNode(true);c.querySelector('.tab').classList.add('wave');c.querySelector('.spark')?.remove();hd.prepend(c);const hi=document.createElement('img');hi.className='dimg';hi.src='img/duo-walk.webp?v=1';hi.alt='';hd.prepend(hi);
  const av=src.cloneNode(true);av.setAttribute('viewBox','84 28 76 76');av.querySelectorAll('.bob2,ellipse').forEach(e=>e.remove());$('av').append(av);}
 // story: each stop is a different kit
 const story=$('story'),stage=story.querySelector('.stage'),meadow=story.querySelector('.meadow'),wash=story.querySelector('.wash'),world=story.querySelector('.world'),duo=story.querySelector('.duo'),cardsEl=$('cards'),stopEl=$('stop'),hint=story.querySelector('.hint');
-const CATS=[['חגים','מארז חגי השנה','כל חגי השנה – מראש השנה ועד שבועות'],['עונות','עונות השנה','סתיו, חורף, אביב וקיץ בגן'],['טבע ומדע','חוקרים את הטבע','תצפית, גילוי ולמידה בחצר'],['אוריינות','אותיות בעברית','אותיות, צלילים והכנה לכיתה א׳'],['מספרים','דפי ספרות להדפסה','ספרות, כמויות ומשחקי ספירה'],['צבעים','צבעים וצורות','מיון, התאמה ויצירה'],['רגשי','רגשות','הכרת רגשות, שיח וחברות'],['שלטים','שלטי שירותים ודלתות','שלטים ולוחות מעוצבים לכל פינה בגן'],['התארגנות','טפסים לאסיפת הורים','פתיחת שנה ואסיפות הורים בקלות']]
+const CATS=[['חגים','מארז חגי השנה','כל חגי השנה – מראש השנה ועד שבועות'],['עונות','עונות השנה','סתיו, חורף, אביב וקיץ בגן'],['טבע ומדע','חוקרים את הטבע','תצפית, גילוי ולמידה בחצר'],['אוריינות','אותיות בעברית','אותיות, צלילים והכנה לכיתה א׳'],['מספרים','דפי ספרות להדפסה','ספרות, כמויות ומשחקי ספירה'],['צבעים','צבעים וצורות','מיון, התאמה ויצירה'],['עולם הרגש','רגשות','הכרת רגשות, שיח וחברות'],['שלטים','שלטי שירותים ודלתות','שלטים ולוחות מעוצבים לכל פינה בגן'],['התארגנות','טפסים לאסיפת הורים','פתיחת שנה ואסיפות הורים בקלות']]
  .map(([c,main,line])=>({c,line,k:kits.find(k=>k.t===main),list:kits.map((k,i)=>({k,i})).filter(x=>x.k.tags.includes(c))})).filter(x=>x.k&&x.list.length);
 const route=CATS;
 const N=route.length+2,K=N;
@@ -913,12 +914,13 @@ const easel=k=>`<div class="esl"><div class="bd">${pic(k)}</div><svg viewBox="0 
 world.innerHTML=route.map(r=>`<div class="it">${easel(r.k)}</div>`).join('')+`<div class="it last" style="height:min(32vh,44vw)">${pocket}</div>`;
 const items=[...world.children];
 const drawCards=()=>{cardsEl.innerHTML=`<div class="card intro"><div><h3>כל בוקר בגן הוא הרפתקה חדשה</h3><p>גללו למטה ובואו נצא לטיול קטן.</p></div></div>`+
- route.map((r,n)=>`<div class="card kc"><div class="th" style="background:${r.k.bg}">${pic(r.k)}</div><div><span class="tag">עצירה ${n+1} מתוך ${route.length} · ${r.list.length} ${r.list.length>1?'מוצרים':'מוצר'}</span><h3>${r.c}</h3><p>${r.line}</p><div class="mini">${r.list.slice(0,4).map(({k})=>`<span title="${k.t}">${pic(k)}</span>`).join('')}${r.list.length>4?`<b>+${r.list.length-4}</b>`:''}</div><div class="row"><button type="button" class="btn warm" data-cat="${r.c}">לכל ${r.c==='רגשי'?'הערכות הרגשיות':r.c==='שלטים'?'השלטים':r.c==='התארגנות'?'ערכות ההתארגנות':'ערכות ה'+r.c}</button></div></div></div>`).join('')+
+ route.map((r,n)=>`<div class="card kc"><div class="th" style="background:${r.k.bg}">${pic(r.k)}</div><div><span class="tag">עצירה ${n+1} מתוך ${route.length} · ${r.list.length} ${r.list.length>1?'מוצרים':'מוצר'}</span><h3>${r.c}</h3><p>${r.line}</p><div class="mini">${r.list.slice(0,4).map(({k})=>`<span title="${k.t}">${pic(k)}</span>`).join('')}${r.list.length>4?`<b>+${r.list.length-4}</b>`:''}</div><div class="row"><button type="button" class="btn warm" data-cat="${r.c}">לכל ${r.c==='עולם הרגש'?'ערכות עולם הרגש':r.c==='שלטים'?'השלטים':r.c==='התארגנות'?'ערכות ההתארגנות':'ערכות ה'+r.c}</button></div></div></div>`).join('')+
  `<div class="card end"><div><h3>והכול מחכה לך בקשת בגן</h3><p>כל הערכות, השלטים והלוחות – בחנות אחת.</p><div class="row"><a class="btn" href="#kits">לכל הערכות</a></div></div></div>`;
  cards=[...cardsEl.children];onScroll()};
 let cards=[];
 cardsEl.addEventListener('click',e=>{const c=e.target.closest('button[data-cat]');if(c){pick(c.dataset.cat);$('kits').scrollIntoView({behavior:'smooth'});return}const b=e.target.closest('button[data-i]');if(b)toggle(+b.dataset.i)});
 const part=c=>duo.querySelector(c);
+const DI=duo.querySelector('.dimg');
 const T={lf:part('.tlf'),lb:part('.tlb'),ab:part('.tab'),kf:part('.klf'),kb:part('.klb'),b1:part('.bob1'),b2:part('.bob2'),sp:part('.spark')};
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let vw=0,duoX=0,propX=0;
@@ -939,6 +941,7 @@ const drawStory=()=>{
  const a=walking?Math.sin(ph)*20:0,b=walking?Math.sin(ph*1.25)*28:0;
  T.lf.setAttribute('transform',`rotate(${a} 127 240)`);T.lb.setAttribute('transform',`rotate(${-a} 108 240)`);T.ab.setAttribute('transform',`rotate(${-a*.6} 98 130)`);
  T.kf.setAttribute('transform',`rotate(${b} 242 286)`);T.kb.setAttribute('transform',`rotate(${-b} 224 286)`);
+ DI.style.transform=`translateY(${walking?-Math.abs(Math.cos(ph))*7:0}px) rotate(${walking?Math.sin(ph)*1.6:0}deg)`;
  T.b1.setAttribute('transform',`translate(0 ${walking?-Math.abs(Math.cos(ph))*4:0})`);T.b2.setAttribute('transform',`translate(0 ${walking?-Math.abs(Math.cos(ph*1.25))*5:0})`);
  T.sp.style.opacity=walking?0:1;
  cards.forEach((c,i)=>{const d=(p-P[i])*(N-1);let o=Math.min(1,Math.max(0,(.42-Math.abs(d))/.18));if(i===N-1&&d>=0)o=1;if(i===0&&d<=0)o=1;
