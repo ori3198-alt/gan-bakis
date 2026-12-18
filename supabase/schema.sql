@@ -11,7 +11,8 @@ create table if not exists public.profiles (
   created_at timestamptz not null default now()
 );
 alter table public.profiles enable row level security;
-create policy "own profile read"   on public.profiles for select using (auth.uid() = id);
+drop policy if exists "own profile read" on public.profiles;
+create policy "own profile read" on public.profiles for select using (auth.uid() = id);
 drop policy if exists "own profile insert" on public.profiles;
 create policy "own profile insert" on public.profiles for insert
   with check (auth.uid() = id and is_admin = false and (email is null or email = auth.jwt()->>'email'));
