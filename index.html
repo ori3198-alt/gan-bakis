@@ -98,6 +98,26 @@ nav a:hover{background:var(--beige)}
 
 
 .sortw{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:-4px 0 12px;font-size:15px;color:var(--soft)}.sortw select{border:1.5px solid #e4d6c2;border-radius:999px;padding:7px 14px;font:inherit;background:#fff;color:var(--ink);cursor:pointer}
+
+/* prize wheel */
+.wfab{position:fixed;z-index:30;left:0;top:46%;transform:translateY(-50%);writing-mode:vertical-rl;border:0;background:linear-gradient(180deg,#e8673c,#f39a4a);color:#fff;font:700 15px Rubik,sans-serif;padding:14px 9px;border-radius:0 16px 16px 0;cursor:pointer;box-shadow:0 6px 18px #e8673c55;animation:wfb 4s ease-in-out infinite}
+.wfab span{display:inline-block;writing-mode:horizontal-tb;margin-bottom:6px;font-size:20px;animation:wsp 6s linear infinite}
+@keyframes wfb{0%,85%,100%{padding-left:9px}90%{padding-left:15px}}@keyframes wsp{to{transform:rotate(360deg)}}
+.wmod{position:fixed;inset:0;z-index:70;background:#2b241c99;display:grid;place-items:center;padding:16px}
+.wmod[hidden]{display:none}
+.wbox{background:var(--bg);border-radius:28px;max-width:440px;width:100%;padding:22px 20px 20px;text-align:center;position:relative;animation:min .3s both;max-height:94vh;overflow:auto}
+.wx{position:absolute;top:12px;left:12px}.wbox h2{font:26px "Varela Round",sans-serif;color:var(--sage);margin:4px 0}.wsub{color:var(--soft);margin:0 0 10px;font-size:15px}
+.wwrap{position:relative;width:min(320px,78vw);aspect-ratio:1;margin:8px auto}
+#wsvg{width:100%;height:100%;transition:transform 5.2s cubic-bezier(.15,.7,.1,1);filter:drop-shadow(0 8px 16px #6b553a33)}
+.wptr{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:30px solid var(--sage);z-index:2;filter:drop-shadow(0 2px 3px #0003)}
+.wspin{position:absolute;inset:0;margin:auto;width:27%;height:27%;border-radius:50%;border:5px solid #fff;background:var(--coral);color:#fff;font:700 17px Rubik,sans-serif;cursor:pointer;box-shadow:0 4px 12px #0003}
+.wspin:disabled{opacity:.75;cursor:default}
+.wmsg{min-height:24px;font-size:15.5px}.wmsg .btn{margin:8px 4px 0}
+.wwin{background:#fff;border-radius:18px;padding:14px;margin-top:6px;box-shadow:0 4px 14px #6b553a1a}.wwin b.code{display:block;font-size:28px;letter-spacing:3px;color:var(--coral);direction:ltr;margin:4px 0}
+.wcf{position:fixed;top:40%;left:50%;font-size:26px;pointer-events:none;z-index:80;animation:wcf 1.4s ease-out forwards}
+@keyframes wcf{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+@media(max-width:900px){.wfab{top:auto;bottom:150px;font-size:13px;padding:10px 7px}}
+@media(prefers-reduced-motion:reduce){.wfab,.wfab span{animation:none}#wsvg{transition-duration:.01s}}
 /* views */
 [data-page][hidden]{display:none!important}
 .navfree{background:#fff0e6;color:var(--coral)!important;border-radius:999px;padding:4px 12px!important;font-weight:700;animation:wig 6s ease-in-out infinite}
@@ -871,6 +891,17 @@ body.app .mnav{transform:none}body.app .ann,body.app .topbar{display:none}
   <div class="dh"><h2>האזור האישי</h2><button class="x" type="button" id="aclose" aria-label="סגירת האזור האישי"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="db" id="abody"></div>
 </aside>
+
+<button type="button" class="wfab" id="wfab" hidden aria-haspopup="dialog"><span aria-hidden="true">🎡</span> גלגל ההפתעות</button>
+<div class="wmod" id="wmod" hidden role="dialog" aria-modal="true" aria-labelledby="wH">
+  <div class="wbox">
+    <button type="button" class="x wx" id="wx" aria-label="סגירה"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h2 id="wH">🎡 גלגל ההפתעות</h2>
+    <p class="wsub">כל סיבוב זוכה! מסובבים ומקבלים קוד הנחה אישי לערכות.</p>
+    <div class="wwrap"><div class="wptr" aria-hidden="true"></div><svg id="wsvg" viewBox="-110 -110 220 220" aria-hidden="true"></svg><button type="button" class="wspin" id="wspin">סובבו!</button></div>
+    <div class="wmsg" id="wmsg" role="status"></div>
+  </div>
+</div>
 <nav class="mnav" aria-label="ניווט מהיר">
   <a href="#top"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>בית</a>
   <a href="#kits"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>ערכות</a>
@@ -1330,6 +1361,38 @@ const form=$('form'),ok=$('ok');
 form.addEventListener('submit',e=>{e.preventDefault();const n=form.fname.value.trim(),m=form.email.value.trim();
  if(!n||!/^\S+@\S+\.\S+$/.test(m)){ok.textContent='נא למלא שם ומייל תקין.';return}
  ok.textContent=`תודה ${n}! (בגרסה הזו הטופס עוד לא מחובר לשירות דיוור, אז לא נשלח מייל.)`;form.reset()});
+/* prize wheel (the draw and the coupon are made on the server) */
+addEventListener('DOMContentLoaded',()=>{const A=window.kbAuth;if(!A||!A.enabled)return;
+ const fab=$('wfab'),mod=$('wmod'),svg=$('wsvg'),spin=$('wspin'),msg=$('wmsg');let cfg=null,rot=0,busy=false;
+ const COL=['#e8673c','#f9c846','#8dbb5a','#7cc0e0','#b99ad8','#f39a4a','#5fa38a','#f07fa0'];
+ const draw=()=>{const P=cfg.prizes,n=P.length,a=2*Math.PI/n,R=100;
+  svg.innerHTML=P.map((p,i)=>{const a0=i*a-Math.PI/2,a1=a0+a,x0=R*Math.cos(a0),y0=R*Math.sin(a0),x1=R*Math.cos(a1),y1=R*Math.sin(a1),m=a0+a/2,deg=m*180/Math.PI;
+   return `<path d="M0 0L${x0.toFixed(2)} ${y0.toFixed(2)}A${R} ${R} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)}Z" fill="${COL[i%COL.length]}" stroke="#fff" stroke-width="2"/><text transform="rotate(${deg.toFixed(1)}) translate(62 0) rotate(90)" text-anchor="middle" dominant-baseline="middle" font-family="Rubik" font-weight="700" font-size="${n>6?10:12}" fill="#fff">${esc(p.label)}</text>`}).join('')+'<circle r="100" fill="none" stroke="#fff" stroke-width="5"/>'};
+ const open=async()=>{mod.hidden=false;document.body.style.overflow='hidden';draw();await state()};
+ const close=()=>{mod.hidden=true;document.body.style.overflow=''};
+ const state=async()=>{spin.disabled=false;msg.innerHTML='';const u=await A.user();
+  if(!u){spin.disabled=true;msg.innerHTML='כדי לסובב צריך להיות מחוברת 💛<br><button type="button" class="btn warm" data-wl>כניסה או הרשמה</button>';return}
+  const pr=await A.profile();if(pr&&!pr.marketing_at){spin.disabled=true;msg.innerHTML='הגלגל מיועד לחברות שמאשרות דיוור (ככה שולחים לך את ההטבות). אפשר לבטל בכל רגע.<br><button type="button" class="btn warm" data-wm>מצטרפת לדיוור ומסובבת 🎉</button>'}};
+ const conf=()=>{for(let i=0;i<22;i++){const e=document.createElement('span');e.className='wcf';e.textContent=['🎉','✨','🌈','⭐','🎁'][i%5];e.style.setProperty('--x',(Math.random()*500-250)+'px');e.style.setProperty('--y',(Math.random()*-400-60)+'px');e.style.setProperty('--r',(Math.random()*720-360)+'deg');document.body.appendChild(e);setTimeout(()=>e.remove(),1500)}};
+ spin.onclick=async()=>{if(busy)return;busy=true;spin.disabled=true;msg.textContent='מסובבים…';
+  const {data,error}=await A.sb.rpc('spin_wheel');const r=data&&data[0];
+  if(error||!r){msg.textContent='משהו השתבש, נסי שוב בעוד רגע';busy=false;spin.disabled=false;return}
+  if(r.status==='wait'){msg.innerHTML=`כבר סובבת 💛 הסיבוב הבא שלך: <b>${new Date(r.next_at).toLocaleDateString('he-IL')}</b>`;busy=false;return}
+  if(r.status==='marketing'||r.status==='login'||r.status==='profile'){busy=false;await state();return}
+  if(r.status==='closed'){msg.textContent='הגלגל סגור כרגע. נעדכן כשייפתח שוב!';busy=false;return}
+  const n=cfg.prizes.length,a=360/n,jit=(Math.random()-.5)*a*.6;rot+=360*6+((360-(r.idx*a+a/2)-rot%360)+360)%360+jit;
+  svg.style.transform=`rotate(${rot}deg)`;
+  setTimeout(()=>{conf();busy=false;
+   msg.innerHTML=`<div class="wwin">🎉 זכית ב<b>${esc(r.prize)}</b>!${r.code?`<b class="code">${esc(r.code)}</b><small>קוד אישי לשימוש אחד · בתוקף עד ${new Date(r.expires_at).toLocaleDateString('he-IL')}</small><br><button type="button" class="btn warm" data-wuse="${esc(r.code)}">לשימוש בסל</button><button type="button" class="btn alt" data-wcp="${esc(r.code)}">העתקה</button>`:''}</div>`},matchMedia('(prefers-reduced-motion: reduce)').matches?50:5400)};
+ msg.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.hasAttribute('data-wl')){close();openAcct()}
+  else if(t.hasAttribute('data-wm')){t.disabled=true;try{await A.setMarketing(true);await state()}catch(x){t.disabled=false}}
+  else if(t.dataset.wcp){navigator.clipboard?.writeText(t.dataset.wcp);t.textContent='הועתק ✓'}
+  else if(t.dataset.wuse){close();$('coupon').value=t.dataset.wuse;openCart();say('הקוד הוכנס לסל. מוסיפים ערכות ולוחצים "הפעלה" 🎁')}});
+ fab.onclick=open;$('wx').onclick=close;mod.addEventListener('click',e=>{if(e.target===mod)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!mod.hidden)close()});
+ document.addEventListener('click',e=>{if(e.target.closest('[data-wheel]')){e.preventDefault();if(cfg)open()}});
+ A.sb.from('site_settings').select('value').eq('key','wheel').maybeSingle().then(({data})=>{if(data&&data.value&&data.value.enabled&&(data.value.prizes||[]).length){cfg=data.value;fab.hidden=false;document.body.classList.add('wheel-on')}});
+});
 }
 
 /* views: the home page is short; each area opens as its own screen */
@@ -1347,6 +1410,7 @@ addEventListener('popstate',()=>showView(viewOf(location.hash),location.hash));
 addEventListener('hashchange',()=>showView(viewOf(location.hash),location.hash));
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||a.hasAttribute('data-fa'))return;const h=a.getAttribute('href');if(h.length<2)return;if(h===location.hash||(h==='#top'&&!location.hash)){e.preventDefault();showView(viewOf(h),h)}});
 showView(viewOf(location.hash),location.hash);
+
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 

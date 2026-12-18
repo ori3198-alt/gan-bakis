@@ -21,6 +21,11 @@
       sb.from('profiles').select('id,email,name,role,terms_at,marketing_at,created_at').order('created_at', { ascending: false }),
       sb.from('campaigns').select('*').order('created_at', { ascending: false }).limit(30)
     ]);
+    const [{ data: wset }, { data: spins }] = await Promise.all([
+      sb.from('site_settings').select('value').eq('key', 'wheel').maybeSingle(),
+      sb.from('wheel_spins').select('*').order('created_at', { ascending: false }).limit(20)
+    ]);
+    const W = (wset && wset.value) || { enabled: false, every_days: 30, coupon_days: 14, min_total: 0, prizes: [] }, S = spins || [];
     const C = coupons || [], U = users || [], K = camps || [];
     const M = U.filter(x => x.marketing_at);
     const lastMail = {}; K.forEach(k => (k.recipients || []).forEach(id => { if (!lastMail[id]) lastMail[id] = k.created_at; }));
@@ -41,6 +46,21 @@
       ${C.map(c => `<tr><td dir="ltr"><b>${esc(c.code)}</b></td><td>${c.kind === 'percent' ? esc(c.value) + '%' : '₪' + esc(c.value)}</td><td>₪${esc(c.min_total)}</td><td>${c.uses}${c.max_uses ? ' / ' + c.max_uses : ''}</td><td>${d(c.expires_at)}</td><td>${esc(c.note)}</td>
       <td><button class="s ${c.active ? 'on' : 'off'}" data-tg="${esc(c.code)}" data-v="${c.active ? 0 : 1}">${c.active ? 'פעיל' : 'כבוי'}</button></td><td><button class="s off" data-del="${esc(c.code)}">מחיקה</button></td></tr>`).join('') || '<tr><td colspan="8">עוד אין קופונים</td></tr>'}
     </tbody></table></div></div>
+    <div class="card" id="wheel"><h2>🎡 גלגל ההפתעות</h2>
+      <p class="hint">הגלגל מופיע באתר רק כשהוא פתוח. כל סיבוב זוכה בקוד הנחה אישי לשימוש אחד. רק משתמשות מחוברות שאישרו דיוור יכולות לסובב, וההגרלה נעשית בשרת.</p>
+      <div class="bar"><button type="button" class="s ${W.enabled ? 'on' : 'off'}" id="wtog" style="font-size:15px;padding:8px 18px">${W.enabled ? '🟢 פתוח באתר · ללחוץ לסגירה' : '⚪ סגור · ללחוץ לפתיחה'}</button></div>
+      <div class="grid4">
+        <div><label for="wed">סיבוב אחד כל (ימים)</label><input id="wed" type="number" min="1" max="365" value="${W.every_days}"></div>
+        <div><label for="wcd">תוקף הקוד (ימים)</label><input id="wcd" type="number" min="1" max="365" value="${W.coupon_days}"></div>
+        <div><label for="wmt">מינימום הזמנה לקוד (₪)</label><input id="wmt" type="number" min="0" value="${W.min_total}"></div>
+      </div>
+      <h3>הפרסים</h3><p class="hint">"סיכוי" הוא משקל יחסי: פרס עם 30 יוצא פי 3 יותר מפרס עם 10.</p>
+      <div class="wrap"><table><thead><tr><th>מה כתוב על הגלגל</th><th>סוג</th><th>גובה</th><th>סיכוי</th><th>באחוזים</th><th></th></tr></thead><tbody id="wpr"></tbody></table></div>
+      <div class="bar"><button type="button" class="btn alt sm" id="wadd">+ פרס</button><button type="button" class="btn" id="wsave">שמירה</button><span class="msg" id="wmsg2" role="status"></span></div>
+      <h3>סיבובים אחרונים</h3><div class="wrap"><table><thead><tr><th>מתי</th><th>מי</th><th>זכתה ב</th><th>קוד</th></tr></thead><tbody>
+      ${S.map(x => `<tr><td>${d(x.created_at)}</td><td dir="ltr">${esc(x.email)}</td><td>${esc(x.prize)}</td><td dir="ltr">${esc(x.coupon_code || '—')}</td></tr>`).join('') || '<tr><td colspan="4">עוד אין סיבובים</td></tr>'}
+      </tbody></table></div>
+    </div>
     <div class="card" id="mail"><h2>📣 דיוור ללקוחות</h2>
       <p class="hint">רק מי שאישרה דיוור מופיעה כאן. כל מייל נשלח אישית לכל אחת (אף אחת לא רואה כתובות של אחרות), עם קישור הסרה ועם המילה "פרסומת" בכותרת, כנדרש בחוק.</p>
       <h3>1. למי שולחים?</h3>
@@ -89,6 +109,27 @@
     };
     app.querySelectorAll('[data-tg]').forEach(b => b.onclick = async () => { await sb.from('coupons').update({ active: b.dataset.v === '1' }).eq('code', b.dataset.tg); load(); });
     app.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { if (!confirm('למחוק את הקופון ' + b.dataset.del + '?')) return; await sb.from('coupons').delete().eq('code', b.dataset.del); load(); });
+    // ---- גלגל ----
+    let WP = (W.prizes || []).map(x => ({ ...x }));
+    const drawW = () => { const tot = WP.reduce((a, x) => a + (+x.weight || 0), 0) || 1;
+      document.getElementById('wpr').innerHTML = WP.map((x, i) => `<tr><td><input data-wf="label" data-wi="${i}" value="${esc(x.label)}" maxlength="18"></td>
+        <td><select data-wf="kind" data-wi="${i}"><option value="percent"${x.kind === 'percent' ? ' selected' : ''}>אחוז</option><option value="amount"${x.kind === 'amount' ? ' selected' : ''}>₪</option></select></td>
+        <td><input type="number" min="1" max="100" data-wf="value" data-wi="${i}" value="${esc(x.value)}" style="width:70px"></td>
+        <td><input type="number" min="0" max="1000" data-wf="weight" data-wi="${i}" value="${esc(x.weight)}" style="width:70px"></td>
+        <td>${Math.round((+x.weight || 0) / tot * 100)}%</td><td><button type="button" class="s off" data-wdel="${i}">הסרה</button></td></tr>`).join('');
+      document.querySelectorAll('[data-wf]').forEach(el => el.oninput = () => { const x = WP[+el.dataset.wi], f = el.dataset.wf; x[f] = f === 'label' || f === 'kind' ? el.value : +el.value; if (f === 'weight') drawW(); });
+      document.querySelectorAll('[data-wdel]').forEach(b => b.onclick = () => { WP.splice(+b.dataset.wdel, 1); drawW(); }); };
+    drawW();
+    document.getElementById('wadd').onclick = () => { if (WP.length >= 8) return; WP.push({ label: '5% הנחה', kind: 'percent', value: 5, weight: 10 }); drawW(); };
+    const saveW = async enabled => { const wm = document.getElementById('wmsg2');
+      const clean = WP.filter(x => x.label && +x.value > 0).map(x => ({ label: String(x.label).slice(0, 18), kind: x.kind === 'amount' ? 'amount' : 'percent', value: Math.min(x.kind === 'amount' ? 1000 : 100, Math.round(+x.value)), weight: Math.max(0, Math.round(+x.weight || 0)) }));
+      if (clean.length < 2) { wm.textContent = 'צריך לפחות 2 פרסים'; wm.className = 'msg err'; return false; }
+      const value = { enabled, every_days: Math.max(1, +document.getElementById('wed').value || 30), coupon_days: Math.max(1, +document.getElementById('wcd').value || 14), min_total: Math.max(0, +document.getElementById('wmt').value || 0), prizes: clean };
+      const { error } = await sb.from('site_settings').upsert({ key: 'wheel', value, updated_at: new Date().toISOString() });
+      if (error) { wm.textContent = 'השמירה נכשלה'; wm.className = 'msg err'; return false; }
+      wm.textContent = '✓ נשמר'; wm.className = 'msg'; return true; };
+    document.getElementById('wsave').onclick = () => saveW(W.enabled);
+    document.getElementById('wtog').onclick = async () => { if (await saveW(!W.enabled)) load(); };
     // ---- דיוור ----
     const sel = new Set(), $ = id => document.getElementById(id);
     const now = Date.now(), daysAgo = t => (now - new Date(t)) / 864e5;
