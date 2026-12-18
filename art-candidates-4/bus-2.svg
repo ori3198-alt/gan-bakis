@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+<svg
+    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns="http://www.w3.org/2000/svg"
+    xmlns:cc="http://creativecommons.org/ns#"
+    xmlns:dc="http://purl.org/dc/elements/1.1/"
+    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+    xmlns:svg="http://www.w3.org/2000/svg"
+    xmlns:ns1="http://sozi.baierouge.fr"
+    xmlns:xlink="http://www.w3.org/1999/xlink"
+    id="svg2"
+    sodipodi:docname="funny_bus.svg"
+    viewBox="0 0 32 32"
+    sodipodi:version="0.32"
+    version="1.0"
+    inkscape:output_extension="org.inkscape.output.svg.inkscape"
+    inkscape:version="0.46"
+  >
+  <sodipodi:namedview
+      id="base"
+      bordercolor="#666666"
+      inkscape:pageshadow="2"
+      guidetolerance="10"
+      pagecolor="#ffffff"
+      gridtolerance="10000"
+      inkscape:window-height="818"
+      inkscape:zoom="14.375"
+      objecttolerance="10"
+      showgrid="false"
+      borderopacity="1.0"
+      inkscape:current-layer="layer1"
+      inkscape:cx="5.6526391"
+      inkscape:cy="10.889667"
+      inkscape:window-y="25"
+      inkscape:window-x="0"
+      inkscape:window-width="1440"
+      inkscape:pageopacity="0.0"
+      inkscape:document-units="px"
+  />
+  <g
+      id="layer1"
+      inkscape:label="Layer 1"
+      inkscape:groupmode="layer"
+    >
+    <rect
+        id="rect3165"
+       
+        transform="scale(-1,1)"
+        ry="3.1304"
+        height="10.922"
+        width="6.2609"
+        y="20.591"
+        x="-9.6696" style="stroke-linejoin:round;stroke:#000000;stroke-linecap:round;fill:#ffffff"/>
+    <rect
+        id="rect3167"
+       
+        transform="scale(-1,1)"
+        ry="3.1304"
+        height="10.922"
+        width="6.2609"
+        y="20.591"
+        x="-28.765" style="stroke-linejoin:round;stroke:#000000;stroke-linecap:round;fill:#ffffff"/>
+    <path
+        id="rect2383"
+        sodipodi:nodetypes="ccccccccc"
+       
+        d="m7.7111 1.3015l15.534-0.1391c4.476 0 7.245 3.1163 7.245 7.5922l0.278 14.63c0 4.475-3.116 5.713-7.592 5.713h-14.352c-4.4757 0-7.1051-1.029-7.1051-5.505l-0.2087-14.769c0-4.4757 1.7251-7.5225 6.2009-7.5225z" style="stroke-linejoin:round;stroke:#000000;stroke-linecap:round;fill:#ffffff"/>
+    <path
+        id="rect3169"
+        sodipodi:nodetypes="ccccc"
+       
+        d="m7.0261 4.4522c4.7839-2.6464 15.257-2.2377 18.087 0 2.881 1.8898 6.756 11.596 2.365 13.426-7.04 2.671-14.776 1.017-21.565-1.321-4.8484-1.755-2.2894-9.9916 1.1131-12.105z" style="stroke-linejoin:round;stroke:#000000;stroke-linecap:round;fill:#ffffff"/>
+    <path
+        id="path3172"
+        sodipodi:rx="2.2608695"
+        sodipodi:ry="2.2956522"
+       
+        sodipodi:type="arc"
+        d="m7.8609 22.609a2.2609 2.2957 0 1 1 -4.5218 0 2.2609 2.2957 0 1 1 4.5218 0z"
+        transform="translate(2.3652 -.34783)"
+        sodipodi:cy="22.608696"
+        sodipodi:cx="5.5999999" style="stroke-linejoin:round;stroke:#000000;stroke-linecap:round;fill:#ffffff"/>
+    <path
+        id="path3174"
+        sodipodi:rx="2.4695652"
+        sodipodi:ry="2.5739131"
+       
+        sodipodi:type="arc"
+        d="m24.974 23.443a2.4696 2.5739 0 1 1 -4.939 0 2.4696 2.5739 0 1 1 4.939 0z"
+        sodipodi:cy="23.443478"
+        sodipodi:cx="22.504349" style="stroke-linejoin:round;stroke:#000000;stroke-linecap:round;fill:#ffffff"/>
+  </g
+  >
+  <metadata
+    >
+    <rdf:RDF
+      >
+      <cc:Work
+        >
+        <dc:format
+          >image/svg+xml</dc:format
+        >
+        <dc:type
+            rdf:resource="http://purl.org/dc/dcmitype/StillImage"
+        />
+        <cc:license
+            rdf:resource="http://creativecommons.org/licenses/publicdomain/"
+        />
+        <dc:publisher
+          >
+          <cc:Agent
+              rdf:about="http://openclipart.org/"
+            >
+            <dc:title
+              >Openclipart</dc:title
+            >
+          </cc:Agent
+          >
+        </dc:publisher
+        >
+        <dc:title
+          >Funny Bus</dc:title
+        >
+        <dc:date
+          >2009-03-19T10:00:31</dc:date
+        >
+        <dc:description
+        />
+        <dc:source
+          >https://openclipart.org/detail/22575/funny-bus-by-milovanderlinden</dc:source
+        >
+        <dc:creator
+          >
+          <cc:Agent
+            >
+            <dc:title
+              >milovanderlinden</dc:title
+            >
+          </cc:Agent
+          >
+        </dc:creator
+        >
+        <dc:subject
+          >
+          <rdf:Bag
+            >
+            <rdf:li
+              >bus</rdf:li
+            >
+            <rdf:li
+              >cartoon</rdf:li
+            >
+            <rdf:li
+              >icon</rdf:li
+            >
+          </rdf:Bag
+          >
+        </dc:subject
+        >
+      </cc:Work
+      >
+      <cc:License
+          rdf:about="http://creativecommons.org/licenses/publicdomain/"
+        >
+        <cc:permits
+            rdf:resource="http://creativecommons.org/ns#Reproduction"
+        />
+        <cc:permits
+            rdf:resource="http://creativecommons.org/ns#Distribution"
+        />
+        <cc:permits
+            rdf:resource="http://creativecommons.org/ns#DerivativeWorks"
+        />
+      </cc:License
+      >
+    </rdf:RDF
+    >
+  </metadata
+  >
+</svg
+>
