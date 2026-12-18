@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<script>try{(JSON.parse(localStorage.getItem("kb-a11y"))||[]).forEach(c=>document.documentElement.classList.add(c))}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <script src="js/supabase.js" defer></script><script src="js/config.js" defer></script><script src="js/auth.js" defer></script>
 <link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png">
@@ -610,6 +611,38 @@ body.app .mnav{transform:none}body.app .ann,body.app .topbar{display:none}
 .acct .or{text-align:center;color:var(--soft);font-size:13.5px;margin:14px 0 8px;display:flex;align-items:center;gap:10px}.acct .or::before,.acct .or::after{content:'';flex:1;height:1px;background:#e4d6c2}
 .acct .tabs{display:flex;background:var(--beige);border-radius:999px;padding:4px;margin-bottom:10px}.acct .tabs button{flex:1;border:0;background:none;border-radius:999px;padding:8px;font:inherit;font-size:14px;cursor:pointer}.acct .tabs button.on{background:#fff;font-weight:700;box-shadow:0 1px 4px #0001}
 .acct #apwb:not([hidden]){display:flex;gap:14px;flex-wrap:wrap}
+
+/* accessibility */
+.skipc{position:fixed;top:-60px;right:16px;z-index:300;background:var(--sage);color:#fff;padding:10px 18px;border-radius:0 0 14px 14px;font-weight:700;text-decoration:none;transition:top .2s}
+.skipc:focus{top:0}
+#a11yb{position:fixed;z-index:35;left:18px;bottom:18px;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;background:var(--navy);color:#fff;display:grid;place-items:center;box-shadow:0 8px 22px #24408f55}
+#a11yb svg{width:30px;height:30px;fill:#fff}
+#a11y{position:fixed;z-index:62;left:18px;bottom:82px;width:min(330px,calc(100% - 28px));max-height:calc(100vh - 110px);overflow:auto;background:#fff;color:#222;border-radius:22px;box-shadow:0 18px 50px #0004;padding:18px}
+#a11y[hidden]{display:none}
+#a11y h2{font-size:21px;margin:0 0 4px;color:var(--navy);display:flex;justify-content:space-between;align-items:center}
+#a11y h2 button{border:0;background:#eef1f8;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:18px}
+#a11y .ag{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+#a11y .ag button{border:2px solid #dde3f0;background:#f7f9fd;border-radius:14px;padding:10px 6px;font:inherit;font-size:14.5px;cursor:pointer;color:#222;display:flex;flex-direction:column;align-items:center;gap:4px;line-height:1.25}
+#a11y .ag button b{font-size:20px;font-weight:400}
+#a11y .ag button[aria-pressed=true]{border-color:var(--navy);background:#e3e9f8;font-weight:700}
+#a11y .af{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+#a11y .af button{border:0;background:var(--coral);color:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer}
+#a11y .af a{color:var(--navy)}
+#a11yb{z-index:40}@media (max-width:900px){#a11yb{left:10px;top:82px;bottom:auto;width:42px;height:42px}#a11yb svg{width:26px;height:26px}#a11y{left:10px;top:132px;bottom:auto;max-height:calc(100vh - 150px)}}
+html.a-t1 :is(header,section:not(.story),footer,.drawer,#chat,#a11y,.wmod>div){zoom:1.15}
+html.a-t2 :is(header,section:not(.story),footer,.drawer,#chat,#a11y,.wmod>div){zoom:1.3}
+html.a-hc{--ink:#000;--soft:#1f1f1f;--sage:#12301c;--coral:#a8360f;--navy:#0b2366}
+html.a-hc body{background:#fff}
+html.a-hc :is(p,li,span,label,td,small,.small,a,h1,h2,h3,h4){text-shadow:none!important}
+html.a-hc :is(.card,.kit,.tile,.plan,details,.mo,.notecard,.drawer){background:#fff!important;outline:2px solid #000}
+html.a-gs :is(header,main,section,footer,.drawer,#chat){filter:grayscale(1)}
+html.a-ln a{text-decoration:underline!important;text-underline-offset:3px}
+html.a-ln a:not(.btn){color:#0b2366!important}
+html.a-rf,html.a-rf *{font-family:Arial,"Segoe UI",sans-serif!important;letter-spacing:.02em}
+html.a-sp p,html.a-sp li{line-height:2!important;word-spacing:.12em}
+html.a-na *,html.a-na *::before,html.a-na *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.a-cu,html.a-cu *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 24 24'%3E%3Cpath d='M4 2l15 11-7 1 4 8-3 1-4-8-5 5z' fill='%23000' stroke='%23fff' stroke-width='1.4'/%3E%3C/svg%3E") 4 2,auto!important}
+html.a-fc :focus-visible{outline:4px solid #f9c846!important;outline-offset:3px;box-shadow:0 0 0 7px #000!important}
 </style>
 </head>
 <body>
@@ -618,6 +651,7 @@ body.app .mnav{transform:none}body.app .ann,body.app .topbar{display:none}
 
 
 <div class="ann">חדש באתר: ערכת ט״ו בשבט מוכנה להורדה</div>
+<a class="skipc" href="#" data-skipmain>דילוג לתוכן הראשי</a>
 <header>
   <div class="wrap">
     <a class="logo" href="#top" aria-label="קשת בגן – דף הבית">
@@ -869,11 +903,29 @@ body.app .mnav{transform:none}body.app .ann,body.app .topbar{display:none}
       </div>
     </div>
     <div><b>האתר</b><a href="#kits">ערכות</a><a href="#freebies">חינם להורדה</a><a href="#club">המועדון</a><a href="#year">לוח השנה</a><a href="#about">עליי</a></div>
-    <div><b>עזרה</b><a href="#faq">שאלות נפוצות</a><a href="#free">ערכה במתנה</a><a href="terms.html">תקנון ומדיניות החזרות</a><a href="privacy.html">מדיניות פרטיות</a><a href="#" data-cookies>הגדרות עוגיות</a><a href="#" data-install>הוספת האפליקציה למסך הבית</a></div>
+    <div><b>עזרה</b><a href="#faq">שאלות נפוצות</a><a href="#free">ערכה במתנה</a><a href="terms.html">תקנון ומדיניות החזרות</a><a href="privacy.html">מדיניות פרטיות</a><a href="accessibility.html">הצהרת נגישות</a><a href="#" data-cookies>הגדרות עוגיות</a><a href="#" data-install>הוספת האפליקציה למסך הבית</a></div>
     <div class="small">© 2026 קשת בגן · כל הזכויות שמורות</div>
   </div>
 </footer>
 
+
+<button id="a11yb" type="button" aria-label="תפריט נגישות" aria-expanded="false" aria-controls="a11y" title="נגישות"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a2 2 0 110 4 2 2 0 010-4zm8 6.5l-5 .9V14l2.2 7.2-1.9.6L13 15h-2l-2.3 6.8-1.9-.6L9 14V9.4l-5-.9.3-1.9 6.2 1.1h3l6.2-1.1z"/></svg></button>
+<div id="a11y" role="dialog" aria-modal="false" aria-labelledby="a11yh" hidden>
+  <h2 id="a11yh">התאמות נגישות <button type="button" data-a11yx aria-label="סגירת תפריט הנגישות">✕</button></h2>
+  <div class="ag">
+    <button type="button" data-a="t1" aria-pressed="false"><b>A+</b>הגדלת טקסט</button>
+    <button type="button" data-a="t2" aria-pressed="false"><b>A++</b>הגדלה גדולה</button>
+    <button type="button" data-a="hc" aria-pressed="false"><b>◐</b>ניגודיות גבוהה</button>
+    <button type="button" data-a="gs" aria-pressed="false"><b>▒</b>גווני אפור</button>
+    <button type="button" data-a="ln" aria-pressed="false"><b>🔗</b>הדגשת קישורים</button>
+    <button type="button" data-a="rf" aria-pressed="false"><b>Aa</b>גופן קריא</button>
+    <button type="button" data-a="sp" aria-pressed="false"><b>↕</b>ריווח שורות</button>
+    <button type="button" data-a="na" aria-pressed="false"><b>⏸</b>עצירת אנימציות</button>
+    <button type="button" data-a="cu" aria-pressed="false"><b>➤</b>סמן גדול</button>
+    <button type="button" data-a="fc" aria-pressed="false"><b>⌨</b>הדגשת מיקוד מקלדת</button>
+  </div>
+  <div class="af"><button type="button" data-a11yr>איפוס</button><a href="accessibility.html">הצהרת נגישות</a></div>
+</div>
 <div id="bar" aria-hidden="true"></div>
 <div class="ovl" id="ovl"></div>
 <aside class="drawer" id="drawer" aria-label="סל הקניות" aria-hidden="true">
@@ -1393,7 +1445,24 @@ addEventListener('DOMContentLoaded',()=>{const A=window.kbAuth;if(!A||!A.enabled
  document.addEventListener('click',e=>{if(e.target.closest('[data-wheel]')){e.preventDefault();if(cfg)open()}});
  A.sb.from('site_settings').select('value').eq('key','wheel').maybeSingle().then(({data})=>{if(data&&data.value&&data.value.enabled&&(data.value.prizes||[]).length){cfg=data.value;fab.hidden=false;document.body.classList.add('wheel-on')}});
 });
+/* accessibility menu (choices saved on this device) */
+{const H=document.documentElement,K='kb-a11y',P=$('a11y'),B=$('a11yb'),all=[...P.querySelectorAll('[data-a]')];
+ const get=()=>{try{return JSON.parse(localStorage.getItem(K))||[]}catch(e){return[]}};
+ const sync=()=>{const on=get();all.forEach(b=>b.setAttribute('aria-pressed',on.includes('a-'+b.dataset.a)))};
+ const put=on=>{['a-t1','a-t2','a-hc','a-gs','a-ln','a-rf','a-sp','a-na','a-cu','a-fc'].forEach(c=>H.classList.toggle(c,on.includes(c)));try{localStorage.setItem(K,JSON.stringify(on))}catch(e){}sync()};
+ all.forEach(b=>b.addEventListener('click',()=>{const c='a-'+b.dataset.a;let on=get();on=on.includes(c)?on.filter(x=>x!==c):[...on.filter(x=>!(c.startsWith('a-t')&&x.startsWith('a-t'))),c];put(on)}));
+ const open=v=>{P.hidden=!v;B.setAttribute('aria-expanded',v);if(v)all[0].focus();else B.focus()};
+ B.addEventListener('click',()=>open(P.hidden));P.querySelector('[data-a11yx]').addEventListener('click',()=>open(false));
+ P.querySelector('[data-a11yr]').addEventListener('click',()=>put([]));
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&!P.hidden)open(false)});
+ document.addEventListener('click',e=>{if(!P.hidden&&!P.contains(e.target)&&!B.contains(e.target))P.hidden=true,B.setAttribute('aria-expanded',false)});
+ sync();
+ document.querySelector('[data-skipmain]').addEventListener('click',e=>{e.preventDefault();const t=[...document.querySelectorAll('section')].find(x=>x.offsetParent!==null&&!x.hidden);if(t){t.setAttribute('tabindex','-1');t.focus();t.scrollIntoView()}});
 }
+
+
+}
+
 
 /* views: the home page is short; each area opens as its own screen */
 const VIEWS=['home','story','kits','freebies','club','year','free','faq'];
