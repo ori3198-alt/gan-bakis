@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://ori3198-alt.github.io/gan-bakis/sitemap.xml
