@@ -2,6 +2,7 @@
 -- פרופיל לכל משתמש
 create table if not exists public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
+  email text,
   name text check (char_length(name) <= 40),
   role text check (role in ('גננת','סייעת','הורה','אחר')),
   terms_at timestamptz not null,
@@ -11,13 +12,14 @@ create table if not exists public.profiles (
 );
 alter table public.profiles enable row level security;
 create policy "own profile read"   on public.profiles for select using (auth.uid() = id);
-create policy "own profile insert" on public.profiles for insert with check (auth.uid() = id and is_admin = false);
+create policy "own profile insert" on public.profiles for insert
+  with check (auth.uid() = id and is_admin = false and (email is null or email = auth.jwt()->>'email'));
 create or replace function public.is_admin() returns boolean
 language sql stable security definer set search_path = public as
 $$ select coalesce((select is_admin from profiles where id = auth.uid()), false) $$;
 
 create policy "own profile update" on public.profiles for update using (auth.uid() = id)
-  with check (auth.uid() = id and is_admin = public.is_admin());
+  with check (auth.uid() = id and is_admin = public.is_admin() and (email is null or email = auth.jwt()->>'email'));
 
 create policy "admin reads all profiles" on public.profiles for select using (public.is_admin());
 
@@ -53,3 +55,7 @@ begin
 end $$;
 revoke all on function public.check_coupon(text,numeric) from public;
 grant execute on function public.check_coupon(text,numeric) to anon, authenticated;
+
+-- מנהלת יכולה לעדכן קופונים בלבד; פרופילים של אחרים רק לקריאה.
+-- כדי להפוך חשבון למנהלת (מריצים פעם אחת, אחרי שנכנסת לאתר בפעם הראשונה):
+-- update public.profiles set is_admin = true where email = 'YOUR-EMAIL';

@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="manifest" href="manifest.webmanifest">
+<script src="js/supabase.js" defer></script><script src="js/config.js" defer></script><script src="js/auth.js" defer></script>
 <link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="קשת בגן"><meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -469,6 +470,7 @@ body.cart-open{overflow:hidden}
 .fi a.th{display:block;text-decoration:none;color:inherit}
 /* account */
 .acct{right:0;left:auto;transform:translateX(105%)}
+body.cart-open .acct{transform:translateX(105%)}
 body.acct-open .acct{transform:none}body.acct-open .ovl{opacity:1;visibility:visible}body.acct-open{overflow:hidden}
 .acct .hello{display:flex;align-items:center;gap:12px;background:var(--paper);border-radius:18px;padding:14px;margin-bottom:16px}
 .acct .hello .av{width:54px;height:54px;border-radius:50%;flex:none;background:var(--sky) url(img/duo-walk.webp?v=1) 22% 4%/330% auto no-repeat}
@@ -513,7 +515,7 @@ body.acct-open .acct{transform:none}body.acct-open .ovl{opacity:1;visibility:vis
 .acct .chk.sw{background:var(--paper);border-radius:14px;padding:12px}
 .acct .aerr{color:#c0392b;font-size:13.5px;min-height:1px;margin:0}
 /* cookies */
-#ck{position:fixed;z-index:60;bottom:14px;left:14px;right:14px;max-width:560px;margin-inline:auto;background:#fff;border-radius:20px;box-shadow:0 14px 40px #2b241c40;padding:16px 18px;display:none;font-size:14.5px;line-height:1.6}
+#ck{position:fixed;z-index:39;bottom:14px;left:14px;right:14px;max-width:560px;margin-inline:auto;background:#fff;border-radius:20px;box-shadow:0 14px 40px #2b241c40;padding:16px 18px;display:none;font-size:14.5px;line-height:1.6}
 #ck.on{display:block;animation:min .3s both}#ck b{font-size:16px}
 #ck .r{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}#ck button{border:0;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
 #ck .y{background:var(--sage);color:#fff}#ck .n{background:var(--beige);color:var(--ink)}
@@ -537,6 +539,12 @@ body.acct-open .acct{transform:none}body.acct-open .ovl{opacity:1;visibility:vis
  body.scrolled #chatb{bottom:80px}
 }
 body.app .mnav{transform:none}body.app .ann,body.app .topbar{display:none}
+
+.acct .gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;border:1.5px solid #e4d6c2;border-radius:999px;padding:12px;font:inherit;font-weight:700;cursor:pointer}
+.acct .gbtn:hover{background:var(--paper)}
+.acct .or{text-align:center;color:var(--soft);font-size:13.5px;margin:14px 0 8px;display:flex;align-items:center;gap:10px}.acct .or::before,.acct .or::after{content:'';flex:1;height:1px;background:#e4d6c2}
+.acct .tabs{display:flex;background:var(--beige);border-radius:999px;padding:4px;margin-bottom:10px}.acct .tabs button{flex:1;border:0;background:none;border-radius:999px;padding:8px;font:inherit;font-size:14px;cursor:pointer}.acct .tabs button.on{background:#fff;font-weight:700;box-shadow:0 1px 4px #0001}
+.acct #apwb:not([hidden]){display:flex;gap:14px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -930,8 +938,8 @@ const drawG=()=>{const list=kits.map((k,i)=>({k,i})).sort((a,b)=>(a.k.o??a.i)-(b
  <button type="button" class="addb${cart.has(i)?' in':''}" data-i="${i}" aria-label="${cart.has(i)?'הסרה מהסל':'הוספה לסל'}: ${k.t}">${cart.has(i)?check:plus}</button></div></div></article>`).join(''):`<p class="empty">${soon[cur]||'אין עדיין ערכות בקטגוריה הזו.'}</p>`;
  G.scrollTo({left:0})};
 const save=()=>{try{localStorage.setItem('ganbakis-cart',JSON.stringify([...cart]))}catch(e){}};
-const toggle=i=>{cart.has(i)?cart.delete(i):cart.add(i);save();const c=$('cnt');c.textContent=cart.size;c.classList.remove('b');void c.offsetWidth;c.classList.add('b');drawG();drawCards();drawCart();say(cart.has(i)?`"${kits[i].t}" נוספה לסל · לצפייה בסל`:'הערכה הוסרה מהסל')};
-const BUNDLE=3,OFF=.15;
+const toggle=i=>{cpn=null;cart.has(i)?cart.delete(i):cart.add(i);save();const c=$('cnt');c.textContent=cart.size;c.classList.remove('b');void c.offsetWidth;c.classList.add('b');drawG();drawCards();drawCart();say(cart.has(i)?`"${kits[i].t}" נוספה לסל · לצפייה בסל`:'הערכה הוסרה מהסל')};
+let cpn=null;const BUNDLE=3,OFF=.15;
 const drawCart=()=>{const ids=[...cart],sub=ids.reduce((a,i)=>a+kits[i].p,0),dis=ids.length>=BUNDLE?Math.round(sub*OFF):0,left=Math.max(0,BUNDLE-ids.length);
  $('cnt').textContent=ids.length;
  $('cfoot').style.display=ids.length?'':'none';
@@ -941,7 +949,7 @@ const drawCart=()=>{const ids=[...cart],sub=ids.reduce((a,i)=>a+kits[i].p,0),dis
   (sug.length?`<div class="sug"><h3>אולי תאהבי גם</h3>${sug.map(({k,i})=>`<div class="ci"><div class="th" style="background:${k.bg}">${pic(k)}</div><div><h3>${k.t}</h3><div class="m">₪${k.p}</div></div><button class="addb" type="button" data-a="${i}" aria-label="הוספה לסל: ${k.t}">${plus}</button></div>`).join('')}</div>`:'')+
   '<p class="note">המחירים והנחת החבילה לדוגמה.</p>'
   :`<div class="cempty"><svg viewBox="0 0 100 80"><path d="M10 14h12l8 40h48l8-30H26" fill="none" stroke="#c9b9a2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38" cy="68" r="6" fill="#c9b9a2"/><circle cx="72" cy="68" r="6" fill="#c9b9a2"/></svg><p>הסל עדיין ריק.<br>בואי נמלא אותו בערכות!</p><a class="btn" href="#kits" id="cgo">לכל הערכות</a></div>`;
- $('csum').innerHTML=`<div><span>סכום ביניים</span><span>₪${sub}</span></div>${dis?`<div class="dis"><span>הנחת חבילה (15%)</span><span dir="ltr">−₪${dis}</span></div>`:''}<div class="tot"><span>סה״כ לתשלום</span><span>₪${sub-dis}</span></div><div style="font-size:13px;color:var(--soft)"><span>כולל מע״מ · הקבצים נשלחים למייל מיד אחרי התשלום</span></div>`;
+ $('csum').innerHTML=`<div><span>סכום ביניים</span><span>₪${sub}</span></div>${dis?`<div class="dis"><span>הנחת חבילה (15%)</span><span dir="ltr">−₪${dis}</span></div>`:''}${cpn?`<div class="dis"><span>קופון ${esc(cpn.code)}</span><span dir="ltr">−₪${cpn.d}</span></div>`:''}<div class="tot"><span>סה״כ לתשלום</span><span>₪${Math.max(0,sub-dis-(cpn?cpn.d:0))}</span></div><div style="font-size:13px;color:var(--soft)"><span>כולל מע״מ · הקבצים נשלחים למייל מיד אחרי התשלום</span></div>`;
  $('cmsg').textContent=''};
 const openCart=()=>{drawCart();document.body.classList.add('cart-open');$('drawer').setAttribute('aria-hidden','false');$('cclose').focus()};
 const closeCart=()=>{document.body.classList.remove('cart-open');$('drawer').setAttribute('aria-hidden','true')};
@@ -957,7 +965,7 @@ const MONTHS=[['ט״ו בשבט','חנוכה'],['פורים','ט״ו בשבט'],
 const kimg=k=>k.img?`<img src="img/kits/${k.img}.jpg?v=9" alt="" loading="lazy">`:'<span class="ph"></span>';
 const ROLES=['גננת','סייעת','הורה','אחר'];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const drawAcct=()=>{const a=ld(AK,null),B=$('abody');
+const drawAcct=(ra)=>{if(!ra&&window.kbAuth&&kbAuth.enabled)return drawRemote();const a=ra||ld(AK,null),B=$('abody');
  if(!a){B.innerHTML=`<div class="hello"><span class="av" aria-hidden="true"></span><div><b>ברוכים הבאים! 👋</b><small>כמה פרטים קטנים, ויהיה לכם אזור אישי עם מועדפים, הורדות והמלצות לכל חודש.</small></div></div>
  <form id="aform"><div><label for="an">שם פרטי</label><input id="an" required autocomplete="given-name"></div>
  <div><label for="ar">אני…</label><select id="ar">${ROLES.map(r=>`<option>${r}</option>`).join('')}</select></div>
@@ -979,8 +987,50 @@ const drawAcct=()=>{const a=ld(AK,null),B=$('abody');
  <h3>✉️ דיוור</h3><label class="chk sw"><input type="checkbox" id="amkt2" ${a.mkt?'checked':''}> לקבל במייל עדכונים, ערכות חדשות והטבות</label>
  <h3>📱 אפליקציה</h3><div class="li"><img src="img/icons/icon-192.png" alt=""><div><b>קשת בגן על המסך</b><small>פותחים בלחיצה, כמו אפליקציה</small></div><button type="button" data-install>הוספה</button></div>
  <button class="lnk" type="button" id="aout">עריכת פרטים / יציאה</button>`;
- $('amkt2').onchange=e=>{const x=ld(AK,{});x.mkt=e.target.checked?new Date().toISOString():null;sv(AK,x);say(e.target.checked?'נרשמת לעדכונים 💛':'הוסרת מרשימת העדכונים')};
- $('aout').onclick=()=>{try{localStorage.removeItem(AK)}catch(e){}drawAcct()}};
+ $('amkt2').onchange=async e=>{const on=e.target.checked;if(ra){try{await kbAuth.setMarketing(on)}catch(x){e.target.checked=!on;say('לא הצלחנו לשמור, נסו שוב');return}}else{const x=ld(AK,{});x.mkt=on?new Date().toISOString():null;sv(AK,x)}say(on?'נרשמת לעדכונים 💛':'הוסרת מרשימת העדכונים')};
+ if(ra){$('aout').textContent='התנתקות';$('aout').onclick=async()=>{await kbAuth.signOut();drawAcct()};if(ra.admin)$('aout').insertAdjacentHTML('beforebegin','<a class="btn" href="admin.html" style="margin-top:16px;display:inline-block">🛠️ ממשק מנהל</a> ')}
+ if(!ra)$('aout').onclick=()=>{try{localStorage.removeItem(AK)}catch(e){}drawAcct()}};
+
+const GSVG='<svg viewBox="0 0 48 48" width="20" height="20"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+const okMail=m=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m);
+const drawRemote=async()=>{const B=$('abody');B.innerHTML='<p class="empty">רגע…</p>';
+ const u=await kbAuth.user();
+ if(!u){B.innerHTML=`<div class="hello"><span class="av" aria-hidden="true"></span><div><b>ברוכים הבאים! 👋</b><small>התחברו כדי לשמור מועדפים, לראות רכישות ולקבל הטבות.</small></div></div>
+  <button class="gbtn" type="button" id="ag">${GSVG} המשך עם Google</button>
+  <div class="or">או עם מייל</div>
+  <div class="tabs"><button type="button" class="on" data-t="m">קישור כניסה למייל</button><button type="button" data-t="p">מייל וסיסמה</button></div>
+  <form id="alog" novalidate><div><label for="aem">אימייל</label><input id="aem" type="email" dir="ltr" autocomplete="email" required></div>
+  <div id="apw" hidden><label for="apass">סיסמה</label><input id="apass" type="password" autocomplete="current-password" minlength="10" dir="ltr"><p class="note">לפחות 10 תווים</p></div>
+  <p class="aerr" id="aerr" role="alert"></p>
+  <button class="btn warm" type="submit" id="asub">שלחו לי קישור כניסה</button>
+  <div id="apwb" hidden><button class="lnk" type="button" id="asup">פתיחת חשבון חדש</button><button class="lnk" type="button" id="arst">שכחתי סיסמה</button></div>
+  <p class="note">בכניסה הראשונה תתבקשו לאשר את <a href="terms.html" target="_blank">התקנון</a> ו<a href="privacy.html" target="_blank">מדיניות הפרטיות</a>.</p></form>`;
+  let mode='m';const err=t=>$('aerr').textContent=t||'';
+  $('ag').onclick=async()=>{const {error}=await kbAuth.google();if(error)err('ההתחברות עם Google לא הצליחה, נסו שוב')};
+  B.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{mode=b.dataset.t;B.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b));$('apw').hidden=mode!=='p';$('apwb').hidden=mode!=='p';$('asub').textContent=mode==='p'?'כניסה':'שלחו לי קישור כניסה';err()});
+  let busy=false;const lock=async f=>{if(busy)return;busy=true;$('asub').disabled=true;try{await f()}finally{busy=false;$('asub').disabled=false}};
+  $('alog').onsubmit=e=>{e.preventDefault();const em=$('aem').value.trim();if(!okMail(em)){err('כתובת המייל לא תקינה');return}
+   lock(async()=>{if(mode==='m'){const {error}=await kbAuth.magic(em);if(error){err('לא הצלחנו לשלוח, נסו שוב בעוד דקה');return}B.innerHTML='<div class="hello"><span class="av"></span><div><b>בדקו את המייל 📬</b><small>שלחנו קישור כניסה אל '+esc(em)+'. לוחצים עליו וחוזרים לכאן מחוברים.</small></div></div>'}
+    else{const pw=$('apass').value;if(pw.length<10){err('הסיסמה צריכה להיות לפחות 10 תווים');return}const {error}=await kbAuth.signIn(em,pw);if(error){err('המייל או הסיסמה לא נכונים');return}drawRemote()}})};
+  $('asup').onclick=()=>{const em=$('aem').value.trim(),pw=$('apass').value;if(!okMail(em)){err('כתובת המייל לא תקינה');return}if(pw.length<10||!/[A-Za-z]/.test(pw)||!/\d/.test(pw)){err('סיסמה של 10 תווים לפחות, עם אותיות ומספרים');return}
+   lock(async()=>{const {error}=await kbAuth.signUp(em,pw);if(error){err(/registered/i.test(error.message)?'כבר קיים חשבון עם המייל הזה':'לא הצלחנו לפתוח חשבון, נסו שוב');return}B.innerHTML='<div class="hello"><span class="av"></span><div><b>כמעט סיימנו 📬</b><small>שלחנו מייל לאימות הכתובת. לוחצים על הקישור במייל, וזהו.</small></div></div>'})};
+  $('arst').onclick=()=>{const em=$('aem').value.trim();if(!okMail(em)){err('הקלידו קודם את המייל');return}lock(async()=>{await kbAuth.reset(em);err('');B.querySelector('.note').textContent='אם קיים חשבון, נשלח אליו מייל לאיפוס סיסמה.'})};
+  return}
+ const pr=await kbAuth.profile();
+ if(!pr||!pr.terms_at){const nm=(pr&&pr.name)||(u.user_metadata&&(u.user_metadata.full_name||u.user_metadata.name))||'';
+  B.innerHTML=`<div class="hello"><span class="av" aria-hidden="true"></span><div><b>עוד צעד קטן ✨</b><small>${esc(u.email||'')}</small></div></div>
+  <form id="aprof"><div><label for="an">שם פרטי</label><input id="an" required autocomplete="given-name" maxlength="40" value="${esc(nm.split(' ')[0])}"></div>
+  <div><label for="ar">אני…</label><select id="ar">${ROLES.map(r=>`<option>${r}</option>`).join('')}</select></div>
+  <label class="chk"><input type="checkbox" id="aterms"> קראתי ואני מסכים/ה ל<a href="terms.html" target="_blank">תקנון</a> ול<a href="privacy.html" target="_blank">מדיניות הפרטיות</a></label>
+  <label class="chk"><input type="checkbox" id="amkt"> אשמח לקבל במייל עדכונים, ערכות חדשות והטבות (לא חובה, אפשר לבטל בכל רגע)</label>
+  <p class="aerr" id="aerr" role="alert"></p><button class="btn warm" type="submit">שמירה וכניסה</button>
+  <button class="lnk" type="button" id="acancel">התנתקות</button></form>`;
+  $('acancel').onclick=async()=>{await kbAuth.signOut();drawRemote()};
+  $('aprof').onsubmit=async e=>{e.preventDefault();const n=$('an').value.trim();if(!n){$('aerr').textContent='נא למלא שם';return}if(!$('aterms').checked){$('aerr').textContent='כדי להמשיך צריך לאשר את התקנון ומדיניות הפרטיות';return}
+   try{await kbAuth.saveProfile({name:n,role:$('ar').value,terms:true,marketing:$('amkt').checked});say(`היי ${n}, ברוכים הבאים 💛`);drawRemote()}catch(x){$('aerr').textContent='לא הצלחנו לשמור, נסו שוב'}};
+  return}
+ drawAcct({n:pr.name||'',r:pr.role,mkt:pr.marketing_at,admin:pr.is_admin})};
+if(window.kbAuth)kbAuth.onChange(()=>{if(document.body.classList.contains('acct-open'))drawAcct()});
 const openAcct=()=>{closeCart();drawAcct();document.body.classList.add('acct-open');$('acct').setAttribute('aria-hidden','false');$('aclose').focus()};
 const closeAcct=()=>{document.body.classList.remove('acct-open');$('acct').setAttribute('aria-hidden','true')};
 $('acctb').addEventListener('click',openAcct);$('aclose').addEventListener('click',closeAcct);
@@ -1000,7 +1050,10 @@ const onS=()=>document.body.classList.toggle('scrolled',scrollY>innerHeight*.8);
 $('cclose').addEventListener('click',closeCart);$('ovl').addEventListener('click',closeCart);
 addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()});
 $('cbody').addEventListener('click',e=>{const r=e.target.closest('[data-r]'),a=e.target.closest('[data-a]');if(r)toggle(+r.dataset.r);if(a)toggle(+a.dataset.a);if(e.target.closest('#cgo'))closeCart()});
-$('capply').addEventListener('click',()=>{$('cmsg').textContent=$('coupon').value.trim()?'קודי קופון יופעלו אחרי חיבור מערכת התשלום.':'נא להקליד קוד קופון.'});
+$('capply').addEventListener('click',async()=>{const v=$('coupon').value.trim();if(!v){$('cmsg').textContent='נא להקליד קוד קופון.';return}
+ const ids=[...cart],sub=ids.reduce((a,i)=>a+kits[i].p,0),dis=ids.length>=BUNDLE?Math.round(sub*OFF):0;
+ $('capply').disabled=true;const r=await (window.kbAuth?kbAuth.coupon(v,sub-dis):Promise.resolve({ok:false,message:''}));$('capply').disabled=false;
+ if(r.ok){cpn={code:v.toUpperCase(),d:+r.discount};drawCart();$('cmsg').textContent='✓ '+r.message}else{cpn=null;drawCart();$('cmsg').textContent=r.message}});
 $('checkout').addEventListener('click',()=>{$('cmsg').textContent='כאן יחובר דף התשלום המאובטח (למשל Grow). אחרי התשלום הקבצים יישלחו אוטומטית למייל. כרגע זו תצוגה בלבד.'});
 toast.addEventListener('click',()=>{toast.classList.remove('show');openCart()});
 const pick=c=>{cur=c;drawF();drawG()};
