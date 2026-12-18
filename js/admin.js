@@ -73,9 +73,9 @@
     <div class="card"><h2>📬 דיוורים שנשלחו</h2><div class="wrap"><table><thead><tr><th>תאריך</th><th>כותרת</th><th>נשלחו</th><th>קופון</th></tr></thead><tbody>
       ${K.map(k => `<tr><td>${d(k.created_at)}</td><td>${esc(k.subject)}</td><td>${k.sent}${k.failed ? ` <span class="err">(${k.failed} נכשלו)</span>` : ''}</td><td>${k.coupon_mode === 'none' ? '—' : (k.coupon_mode === 'personal' ? 'אישי · ' : 'משותף · ') + esc(k.coupon_info)}</td></tr>`).join('') || '<tr><td colspan="4">עוד לא נשלח דיוור</td></tr>'}
     </tbody></table></div></div>
-    <div class="card"><h2>👩‍🏫 משתמשות</h2><p><button class="btn alt" id="exp">⬇ הורדת רשימת מי שאישרו דיוור (Excel)</button></p><div class="wrap"><table><thead><tr><th>שם</th><th>מייל</th><th>תפקיד</th><th>נרשמה</th><th>דיוור</th></tr></thead><tbody>
-      ${U.map(x => `<tr><td>${esc(x.name)}</td><td dir="ltr">${esc(x.email)}</td><td>${esc(x.role)}</td><td>${d(x.created_at)}</td><td>${x.marketing_at ? '✅' : '—'}</td></tr>`).join('') || '<tr><td colspan="5">עוד אין משתמשות</td></tr>'}
-    </tbody></table></div></div>`);
+    <div class="card"><h2>👩‍🏫 משתמשות</h2><p class="bar"><button class="btn alt" id="exp">⬇ רשימת מי שאישרו דיוור (Excel)</button><button class="btn alt" id="expc">📄 כל האסמכתאות להסכמות (Excel)</button></p><div class="wrap"><table><thead><tr><th>שם</th><th>מייל</th><th>תפקיד</th><th>נרשמה</th><th>דיוור</th><th>אסמכתא</th></tr></thead><tbody>
+      ${U.map(x => `<tr><td>${esc(x.name)}</td><td dir="ltr">${esc(x.email)}</td><td>${esc(x.role)}</td><td>${d(x.created_at)}</td><td>${x.marketing_at ? '✅' : '—'}</td><td><button class="s on" data-cons="${esc(x.id)}">📄 הצגה</button></td></tr>`).join('') || '<tr><td colspan="6">עוד אין משתמשות</td></tr>'}
+    </tbody></table></div><div id="consbox"></div></div>`);
     const msg = (t, bad) => { const m = document.getElementById('cmsg'); m.textContent = t; m.className = 'msg' + (bad ? ' err' : ''); };
     document.getElementById('cf').onsubmit = async e => {
       e.preventDefault();
@@ -137,6 +137,22 @@
       mm(`✅ נשלח ל-${data.sent} לקוחות${data.failed ? `, ${data.failed} נכשלו` : ''}`); setTimeout(load, 2500);
     };
     drawList();
+    const dt = t => t ? new Date(t).toLocaleString('he-IL', { timeZone: 'Asia/Jerusalem' }) : '';
+    const KN = { terms: 'אישור תקנון ומדיניות פרטיות', marketing: 'הסכמה לדיוור' };
+    app.querySelectorAll('[data-cons]').forEach(b => b.onclick = async () => {
+      const u0 = U.find(x => x.id === b.dataset.cons), box = document.getElementById('consbox');
+      const { data, error } = await sb.from('consent_log').select('*').eq('user_id', b.dataset.cons).order('created_at');
+      if (error) { box.innerHTML = '<p class="err">לא הצלחנו לטעון</p>'; return; }
+      box.innerHTML = `<div class="cons"><h3>📄 אסמכתא: ${esc(u0.name || '')} · <span dir="ltr">${esc(u0.email)}</span></h3>
+        <table><thead><tr><th>מתי</th><th>מה</th><th>החלטה</th><th>גרסה</th><th>IP</th><th>דפדפן</th></tr></thead><tbody>
+        ${(data || []).map(c => `<tr><td>${dt(c.created_at)}</td><td>${KN[c.kind]}</td><td>${c.granted ? '✅ אישרה' : '❌ ביטלה'}</td><td>${esc(c.doc_version)}${c.doc_url ? `<br><small>${esc(c.doc_url).split(' | ').map(l => `<a href="${l}" target="_blank" rel="noopener">${l.includes('terms') ? 'התקנון שאושר' : 'מדיניות הפרטיות שאושרה'}</a>`).join(' · ')}</small>` : ''}</td><td dir="ltr">${esc(c.ip || '—')}</td><td><small>${esc((c.user_agent || '—').slice(0, 60))}</small></td></tr>`).join('') || '<tr><td colspan="6">אין רשומות</td></tr>'}
+        </tbody></table><p class="hint">הרשומות נוצרות אוטומטית בשרת ברגע האישור, ואי אפשר לערוך או למחוק אותן מהאתר.</p></div>`;
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+    document.getElementById('expc').onclick = async () => {
+      const { data } = await sb.from('consent_log').select('*').order('created_at');
+      download('keshet-bagan-consents.csv', csv([['תאריך ושעה', 'מייל', 'מה', 'החלטה', 'גרסה', 'קישור לנוסח', 'טביעת אצבע (SHA-256)', 'IP', 'דפדפן'], ...(data || []).map(c => [dt(c.created_at), c.email, KN[c.kind], c.granted ? 'אישרה' : 'ביטלה', c.doc_version, c.doc_url, c.doc_sha256, c.ip, c.user_agent])]));
+    };
     document.getElementById('exp').onclick = () => download('keshet-bagan-mailing.csv', csv([['שם', 'מייל', 'תפקיד', 'אישור דיוור'], ...U.filter(x => x.marketing_at).map(x => [x.name, x.email, x.role, d(x.marketing_at)])]));
   }
   load();

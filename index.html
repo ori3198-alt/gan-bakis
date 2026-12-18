@@ -521,7 +521,7 @@ body.acct-open .acct{transform:none}body.acct-open .ovl{opacity:1;visibility:vis
 #ck .y{background:var(--sage);color:#fff}#ck .n{background:var(--beige);color:var(--ink)}
 #ck .opts{display:none;margin-top:8px}#ck.more .opts{display:block}#ck .opts label{display:flex;gap:8px;align-items:center;margin:4px 0}
 /* install */
-.first{background:var(--paper);border:1.5px dashed #e4d6c2;border-radius:16px;padding:12px 14px;margin:0 0 12px;display:grid;gap:6px}.first>b{font-size:15px}
+.first{background:var(--paper);border:1.5px dashed #e4d6c2;border-radius:16px;padding:12px 14px;margin:0 0 12px;display:grid;gap:6px}.first>b{font-size:15px}.mnote{margin:2px 0 0;font-size:13px;color:var(--soft);background:#fff6ef;border-radius:10px;padding:7px 10px;line-height:1.5}
 .rr{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:14.5px}.rr span{font-weight:700}.rr label{display:inline-flex;gap:4px;align-items:center;cursor:pointer}
 .fr0{color:var(--sage);font-weight:700}
 .fi .dl{border:0;cursor:pointer;font:inherit}.fi .dl.in{background:var(--sage);color:#fff}
@@ -996,7 +996,7 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const drawAcct=(ra)=>{if(!ra&&window.kbAuth&&kbAuth.enabled)return drawRemote();const a=ra||ld(AK,null),B=$('abody');
  if(!a){B.innerHTML=`<div class="hello"><span class="av" aria-hidden="true"></span><div><b>ברוכים הבאים! 👋</b><small>כמה פרטים קטנים, ויהיה לכם אזור אישי עם מועדפים, הורדות והמלצות לכל חודש.</small></div></div>
  <form id="aform"><div><label for="an">שם פרטי</label><input id="an" required autocomplete="given-name"></div>
- <div><label for="ar">אני…</label><select id="ar">${ROLES.map(r=>`<option>${r}</option>`).join('')}</select></div>
+ <div><label for="ar">אני…</label><select id="ar">${ROLES.map(r=>`<option${pr&&pr.role===r?' selected':''}>${r}</option>`).join('')}</select></div>
  <div><label for="ae">אימייל (לא חובה)</label><input id="ae" type="email" dir="ltr" autocomplete="email"></div>
  <label class="chk"><input type="checkbox" id="aterms" required> קראתי ואני מסכים/ה ל<a href="terms.html" target="_blank">תקנון</a> ול<a href="privacy.html" target="_blank">מדיניות הפרטיות</a></label>
  <label class="chk"><input type="checkbox" id="amkt"> אשמח לקבל במייל עדכונים, ערכות חדשות והטבות (לא חובה, אפשר לבטל בכל רגע)</label>
@@ -1027,7 +1027,7 @@ const drawRemote=async()=>{const B=$('abody');B.innerHTML='<p class="empty">רג
   <div class="first"><b>✨ נרשמים בפעם הראשונה?</b>
   <div class="rr"><span>אני…</span>${ROLES.map((r,i)=>`<label><input type="radio" name="arole" value="${r}"${i===0?' checked':''}> ${r}</label>`).join('')}</div>
   <label class="chk"><input type="checkbox" id="aterms"><span>קראתי ואני מסכים/ה ל<a href="terms.html" target="_blank">תקנון</a> ול<a href="privacy.html" target="_blank">מדיניות הפרטיות</a></span></label>
-  <label class="chk"><input type="checkbox" id="amkt"><span>אשמח לקבל במייל ערכות חדשות והטבות (לא חובה, אפשר לבטל בכל רגע)</span></label></div>
+  <label class="chk"><input type="checkbox" id="amkt"><span>אשמח לקבל במייל ערכות חדשות, קופונים והטבות (לא חובה, אפשר לבטל בכל רגע)</span></label><p class="mnote">💡 הקופונים, ההטבות וגלגל ההפתעות נשלחים רק למי שמאשרת דיוור. בלי אישור לא תקבלי אותם (ואפשר להצטרף או לבטל בכל רגע).</p></div>
   <button class="gbtn" type="button" id="ag">${GSVG} המשך עם Google</button>
   <div class="or">או עם מייל</div>
   <div class="tabs"><button type="button" class="on" data-t="m">קישור כניסה למייל</button><button type="button" data-t="p">מייל וסיסמה</button></div>
@@ -1052,15 +1052,15 @@ const drawRemote=async()=>{const B=$('abody');B.innerHTML='<p class="empty">רג
   $('arst').onclick=()=>{const em=$('aem').value.trim();if(!okMail(em)){err('הקלידו קודם את המייל');return}lock(async()=>{await kbAuth.reset(em);err('');B.querySelector('.note').textContent='אם קיים חשבון, נשלח אליו מייל לאיפוס סיסמה.'})};
   return}
  let pr=await kbAuth.profile();
- if(!pr||!pr.terms_at){const md=u.user_metadata||{},pc=ld('kb-consent',null),c=md.kb_terms?{terms:true,mkt:!!md.kb_mkt,role:md.kb_role}:(pc&&pc.terms&&Date.now()-pc.at<864e5?pc:null);
+ if(!pr||!pr.terms_at||pr.terms_version!==kbAuth.TERMS_V){const md=u.user_metadata||{},pc=ld('kb-consent',null),c=(!pr&&md.kb_terms)?{terms:true,mkt:!!md.kb_mkt,role:md.kb_role}:(pc&&pc.terms&&Date.now()-pc.at<864e5?pc:null);
   if(c){const nm0=(pr&&pr.name)||md.full_name||md.name||(u.email||'').split('@')[0];
    try{await kbAuth.saveProfile({name:String(nm0).split(' ')[0],role:c.role,terms:true,marketing:!!c.mkt});localStorage.removeItem('kb-consent');pr=await kbAuth.profile();say(`היי ${pr&&pr.name||''}, ברוכים הבאים 💛`)}catch(x){}}}
- if(!pr||!pr.terms_at){const nm=(pr&&pr.name)||(u.user_metadata&&(u.user_metadata.full_name||u.user_metadata.name))||'';
-  B.innerHTML=`<div class="hello"><span class="av" aria-hidden="true"></span><div><b>עוד צעד קטן ✨</b><small>${esc(u.email||'')}</small></div></div>
+ if(!pr||!pr.terms_at||pr.terms_version!==kbAuth.TERMS_V){const upd=!!(pr&&pr.terms_at),nm=(pr&&pr.name)||(u.user_metadata&&(u.user_metadata.full_name||u.user_metadata.name))||'';
+  B.innerHTML=`<div class="hello"><span class="av" aria-hidden="true"></span><div><b>${upd?'עדכנו את התקנון 📄':'עוד צעד קטן ✨'}</b><small>${upd?'כדי להמשיך, נא לאשר את הגרסה החדשה של התקנון ומדיניות הפרטיות.':esc(u.email||'')}</small></div></div>
   <form id="aprof"><div><label for="an">שם פרטי</label><input id="an" required autocomplete="given-name" maxlength="40" value="${esc(nm.split(' ')[0])}"></div>
-  <div><label for="ar">אני…</label><select id="ar">${ROLES.map(r=>`<option>${r}</option>`).join('')}</select></div>
-  <label class="chk"><input type="checkbox" id="aterms"> קראתי ואני מסכים/ה ל<a href="terms.html" target="_blank">תקנון</a> ול<a href="privacy.html" target="_blank">מדיניות הפרטיות</a></label>
-  <label class="chk"><input type="checkbox" id="amkt"> אשמח לקבל במייל עדכונים, ערכות חדשות והטבות (לא חובה, אפשר לבטל בכל רגע)</label>
+  <div><label for="ar">אני…</label><select id="ar">${ROLES.map(r=>`<option${pr&&pr.role===r?' selected':''}>${r}</option>`).join('')}</select></div>
+  <label class="chk"><input type="checkbox" id="aterms"><span>קראתי ואני מסכים/ה ל<a href="terms.html" target="_blank">תקנון</a> ול<a href="privacy.html" target="_blank">מדיניות הפרטיות</a></span></label>
+  <label class="chk"><input type="checkbox" id="amkt"${pr&&pr.marketing_at?' checked':''}><span>אשמח לקבל במייל ערכות חדשות, קופונים והטבות (לא חובה, אפשר לבטל בכל רגע)</span></label><p class="mnote">💡 הקופונים, ההטבות וגלגל ההפתעות נשלחים רק למי שמאשרת דיוור. בלי אישור לא תקבלי אותם (ואפשר להצטרף או לבטל בכל רגע).</p>
   <p class="aerr" id="aerr" role="alert"></p><button class="btn warm" type="submit">שמירה וכניסה</button>
   <button class="lnk" type="button" id="acancel">התנתקות</button></form>`;
   $('acancel').onclick=async()=>{await kbAuth.signOut();drawRemote()};
