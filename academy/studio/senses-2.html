@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>מסע חמשת החושים · פרק 2</title>
+<link rel="stylesheet" href="studio.css">
+<style>
+.title-bg{position:absolute;inset:0;background:url(../../img/hero.jpg) center/cover}
+.duo{position:absolute;width:250px}
+.duo img{width:100%;display:block}
+.obj{position:absolute;width:150px;text-align:center}
+.obj .o{width:118px;height:118px;margin:0 auto;background:#fff;border-radius:28px;padding:12px;box-shadow:0 10px 24px #6b553a1f}
+.obj b{display:block;font:500 24px Rubik,sans-serif;margin-top:8px}
+.word{position:absolute;width:160px;height:212px;padding:16px 10px;text-align:center}
+.word .o{width:100px;height:100px;margin:0 auto}
+.word b{display:block;font:400 38px "Varela Round",sans-serif;color:var(--coral);margin-top:8px}
+.word small{display:block;font-size:22px;color:var(--soft)}
+.col{position:absolute;top:210px;width:330px;height:330px;padding:26px 26px;text-align:center}
+.col .age{display:inline-block;font:400 40px "Varela Round",sans-serif;color:#fff;background:var(--c);border-radius:22px;padding:4px 26px;margin-bottom:14px}
+.col h3{font-size:30px;color:var(--sage);margin-bottom:10px}
+.col p{font-size:24px;color:var(--soft);line-height:1.4}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script src="art.js"></script>
+<script>
+const A = ART;
+const tw = (x, y, s, d, c) => `<span class="abs" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px"><span style="display:block;width:100%;height:100%" data-loop="twinkle 2.4 ${d}">${A.star(c)}</span></span>`;
+const ck = c => `<span style="width:40px;height:40px;flex:none">${A.check(c)}</span>`;
+window.EPISODE = {num: 2, course: 'מסע חמשת החושים', scenes: [
+
+/* 1 · פתיחה */
+{d: 6.5, chrome: false, html: `
+  <div class="title-bg" data-in="zoom 0 2"></div>
+  <div class="abs" style="left:0;right:0;top:120px;text-align:center">
+    <div data-in="pop .3"><span class="kick">🎓 האקדמיה של קשת בגן</span></div>
+    <p class="lead" style="margin-top:22px;font-size:34px" data-in="up .6">מסע חמשת החושים · פרק 2</p>
+    <h1 style="margin-top:2px" data-in="up 1">קופסת המסתורין</h1>
+    <p class="lead" style="margin-top:6px;font-size:33px" data-in="up 1.5">פעילות מישוש ראשונה · <span class="hl">גילאי 3–6</span></p>
+    <div style="width:250px;height:200px;margin:18px auto 0" data-in="pop 2"><div style="width:100%;height:100%" data-loop="wiggle 1.8 3">${A.box(2)}</div></div>
+  </div>
+  <div class="duo" style="left:60px;bottom:-10px" data-in="fromL .6 1.1"><div data-loop="walk 1.1"><img src="../../img/duo-walk.webp" alt=""></div></div>
+`},
+
+/* 2 · מה צריך */
+{d: 12.5, html: `
+  <div class="abs" style="right:100px;top:120px;width:560px">
+    <div data-in="up .1"><span class="kick sun">ציוד</span></div>
+    <h2 style="margin:16px 0 22px" data-in="up .4">מה צריך?</h2>
+    <div class="tick" data-in="fromR 1.4">${ck()}קופסת נעליים עם מכסה</div>
+    <div class="tick" data-in="fromR 2.2">${ck('#a8d8ea')}גרב ישנה, שתשמש כשרוול</div>
+    <div class="tick" data-in="fromR 3">${ck('#f39a4a')}5–6 חפצים במרקמים שונים</div>
+  </div>
+  <div class="abs" style="left:120px;top:110px;width:420px;height:336px" data-in="pop .8">${A.box(0, false)}</div>
+  <div class="obj" style="right:110px;top:470px" data-in="pop 4.6"><div class="o">${A.feather}</div><b>נוצה</b></div>
+  <div class="obj" style="right:285px;top:470px" data-in="pop 5.2"><div class="o">${A.stone}</div><b>אבן חלקה</b></div>
+  <div class="obj" style="right:460px;top:470px" data-in="pop 5.8"><div class="o">${A.sponge}</div><b>ספוג</b></div>
+  <div class="obj" style="right:635px;top:470px" data-in="pop 6.4"><div class="o">${A.pinecone}</div><b>אצטרובל</b></div>
+  <div class="obj" style="right:810px;top:470px" data-in="pop 7"><div class="o">${A.yarn}</div><b>כדור צמר</b></div>
+  <div class="obj" style="right:985px;top:470px" data-in="pop 7.6"><div class="o">${A.brush}</div><b>מברשת</b></div>
+`},
+
+/* 3 · הכנה */
+{d: 11.5, html: `
+  <div class="abs" style="right:100px;top:120px;width:600px">
+    <div data-in="up .1"><span class="kick">הכנה · 5 דקות</span></div>
+    <h2 style="margin:16px 0 26px" data-in="up .4">מכינים את הקופסה</h2>
+    <div class="tick" data-in="fromR 1.2"><span class="n" style="--c:var(--coral)">1</span>גוזרים בצד הקופסה חור בגודל כף יד</div>
+    <div class="tick" data-in="fromR 4"><span class="n" style="--c:var(--sky)">2</span>מותחים גרב על החור: היד נכנסת,<br>העיניים לא מציצות</div>
+    <div class="tick" data-in="fromR 7"><span class="n" style="--c:var(--leaf)">3</span>מכניסים חפץ אחד בכל פעם</div>
+  </div>
+  <div class="abs" style="left:90px;top:170px;width:450px;height:360px">
+    <div class="abs" style="inset:0" data-in="fade .3">${A.box(0, false)}</div>
+    <div class="abs" style="inset:0" data-in="fade 2.4 .4">${A.box(1, false)}</div>
+    <div class="abs" style="left:250px;top:60px;width:130px;height:130px" data-in="pop 1.4" data-out="popOut 3"><div style="width:100%;height:100%" data-loop="wiggle .5 1.4">${A.scissors}</div></div>
+    <div class="abs" style="inset:0" data-in="fade 5 .4">${A.box(2, false)}</div>
+    <div class="abs" style="left:290px;top:-10px;width:120px;height:120px" data-in="fromR 4.2" data-out="fadeOut 5.2">${A.sock}</div>
+    <div class="abs" style="left:120px;top:-30px;width:110px;height:110px" data-in="down 7.6" data-out="upOut 9.6">${A.feather}</div>
+  </div>
+`},
+
+/* 4 · איך משחקים */
+{d: 16, html: `
+  <div class="abs" style="right:90px;top:110px;width:560px">
+    <h2 style="margin-bottom:26px" data-in="up .2">איך משחקים?</h2>
+    <div class="tick" data-in="fromR 1"><span class="n" style="--c:var(--coral)">1</span>מכניסים יד ומרגישים, בלי להציץ</div>
+    <div class="tick" data-in="fromR 3.6"><span class="n" style="--c:var(--orange)">2</span>מתארים במילים: איך זה מרגיש?</div>
+    <div class="tick" data-in="fromR 8.4"><span class="n" style="--c:var(--leaf)">3</span>מנחשים, ורק אז מוציאים ובודקים!</div>
+  </div>
+  <div class="abs" style="left:110px;top:230px;width:450px;height:360px">
+    <div class="abs" style="inset:0">${A.box(2)}</div>
+    <div class="abs" style="left:150px;top:-30px;width:150px;height:150px" data-in="down 1.3" data-out="upOut 10.6"><div style="width:100%;height:100%;transform-origin:50% 90%" data-loop="wiggle 1.2 2">${A.handBare}</div></div>
+    <div class="abs" style="left:150px;top:-40px;width:150px;height:150px" data-in="pop 11"><div style="width:100%;height:100%" data-loop="sway 2.4">${A.feather}</div></div>
+    ${tw(110, -30, 30, 11, '#f9c846')}${tw(320, 10, 24, 11.6, '#e8673c')}
+  </div>
+  <div class="bubble" style="left:90px;top:150px;--c:var(--coral)" data-in="pop 4.4">רך?</div>
+  <div class="bubble" style="left:440px;top:190px;--c:var(--navy)" data-in="pop 5.2">קשה?</div>
+  <div class="bubble" style="left:40px;top:330px;--c:var(--sage)" data-in="pop 6">חלק?</div>
+  <div class="bubble" style="left:500px;top:420px;--c:var(--orange)" data-in="pop 6.8">מחוספס?</div>
+  <div class="bubble" style="left:250px;top:120px;--c:#4d93ad" data-in="pop 7.6" data-out="popOut 10.6">קר?</div>
+  <div class="abs" style="right:90px;top:520px;width:560px" data-in="up 12"><div class="banner" style="font-size:29px">"זו נוצה! היא <b>רכה</b> ומדגדגת"</div></div>
+`},
+
+/* 5 · מילים של מגע */
+{d: 12, html: `
+  <div class="abs" style="left:0;right:0;top:96px;text-align:center">
+    <h2 data-in="up .2">מילים של מגע</h2>
+    <p class="lead" style="margin-top:6px" data-in="up .7">כל חפץ מביא איתו מילה חדשה לאוצר המילים</p>
+  </div>
+  <div class="word card" style="right:100px;top:270px" data-in="pop 1.4"><div class="o">${A.feather}</div><b>רך</b><small>נוצה</small></div>
+  <div class="word card" style="right:280px;top:270px" data-in="pop 2"><div class="o">${A.stone}</div><b>חלק</b><small>אבן</small></div>
+  <div class="word card" style="right:460px;top:270px" data-in="pop 2.6"><div class="o">${A.pinecone}</div><b>מחוספס</b><small>אצטרובל</small></div>
+  <div class="word card" style="right:640px;top:270px" data-in="pop 3.2"><div class="o">${A.sponge}</div><b>נמעך</b><small>ספוג</small></div>
+  <div class="word card" style="right:820px;top:270px" data-in="pop 3.8"><div class="o">${A.brush}</div><b>דוקרני</b><small>מברשת</small></div>
+  <div class="word card" style="right:1000px;top:270px" data-in="pop 4.4"><div class="o">${A.yarn}</div><b>נעים</b><small>צמר</small></div>
+  <div class="abs" style="left:150px;right:150px;top:530px" data-in="up 6.2"><div class="banner" style="font-size:28px">טיפ: חוזרים על המילה בקול רם ובהתלהבות, <b>"וואו, זה מחוספס!"</b></div></div>
+`},
+
+/* 6 · ילד שנרתע */
+{d: 14.5, html: `
+  <div class="abs" style="left:110px;top:170px;width:360px;height:380px;padding:30px;text-align:center" data-in="pop .5"><div class="card abs" style="inset:0"></div>
+    <div style="position:relative;width:200px;height:200px;margin:10px auto 6px">${A.kidAvoid}</div>
+    <div class="abs" style="left:18px;bottom:14px;width:96px;height:96px" data-in="pop 5.4"><div style="width:100%;height:100%" data-loop="wiggle 1.6 6">${A.glove}</div></div>
+  </div>
+  <div class="abs" style="right:100px;top:110px;width:640px">
+    <div data-in="up .1"><span class="kick warm">רגישות חושית</span></div>
+    <h2 style="margin:14px 0 24px" data-in="up .4">ילד שנרתע מלגעת?</h2>
+    <div class="tick" data-in="fromR 1.6">${ck()}מתחילים בחפצים מוכרים ונעימים</div>
+    <div class="tick" data-in="fromR 3.2">${ck('#f39a4a')}מראים קודם: המבוגר מכניס יד ראשון</div>
+    <div class="tick" data-in="fromR 4.8">${ck('#a8d8ea')}אפשר לגעת עם כפפה או דרך מגבת</div>
+    <div class="tick" data-in="fromR 6.4">${ck('#e8673c')}מותר לומר "לא עכשיו", ומנסים שוב מחר</div>
+  </div>
+  <div class="abs" style="right:100px;top:560px;width:640px" data-in="up 8.6"><div class="banner" style="font-size:28px">הזמנה, לא הכרחה. <b>כל צעד קטן הוא הצלחה.</b></div></div>
+`},
+
+/* 7 · התאמה לגיל */
+{d: 12.5, html: `
+  <div class="abs" style="left:0;right:0;top:96px;text-align:center"><h2 data-in="up .2">מתאימים לגיל</h2></div>
+  <div class="col card" style="right:95px;--c:var(--sky)" data-in="pop 1"><span class="age">גיל 3</span><h3>להכיר ולהתאים</h3><p>2–3 חפצים מוכרים.<br>מרגישים ומצביעים על התמונה המתאימה.</p></div>
+  <div class="col card" style="right:475px;--c:var(--orange)" data-in="pop 2.8"><span class="age">גיל 4</span><h3>לתאר ולנחש</h3><p>מתארים במילים לפני שמנחשים:<br>"זה קשה ועגול..."</p></div>
+  <div class="col card" style="right:855px;--c:var(--leaf)" data-in="pop 4.6"><span class="age">גיל 5–6</span><h3>לחפש ולמיין</h3><p>"תמצא בקופסה משהו רך".<br>ממיינים חפצים לפי תכונה.</p></div>
+`},
+
+/* 8 · סיום */
+{d: 9, chrome: false, html: `
+  <div class="title-bg"></div>
+  <div class="abs" style="left:0;right:0;top:140px;text-align:center">
+    <p class="lead" data-in="up .3" style="font-size:34px">רוצים להמשיך במסע?</p>
+    <h1 style="font-size:70px;margin-top:6px" data-in="up .7">הקורס המלא מחכה לכם</h1>
+    <p class="lead" data-in="up 1.2" style="font-size:31px">פרק לכל חוש · פעילויות מוכנות · ערכת הדפסה נלווית</p>
+    <div style="display:flex;gap:20px;justify-content:center;margin-top:30px">
+      <span class="mini" style="width:78px;height:78px" data-in="pop 1.8">${A.eye}</span><span class="mini" style="width:78px;height:78px" data-in="pop 2">${A.ear}</span><span class="mini" style="width:78px;height:78px" data-in="pop 2.2">${A.hand}</span><span class="mini" style="width:78px;height:78px" data-in="pop 2.4">${A.nose}</span><span class="mini" style="width:78px;height:78px" data-in="pop 2.6">${A.mouth}</span>
+    </div>
+    <p style="margin-top:30px;font:500 27px Rubik;color:var(--sage)" data-in="fade 3.2">האקדמיה של קשת בגן · <span dir="ltr">keshetbagan.online</span></p>
+  </div>
+  <div class="duo" style="left:50px;bottom:-10px;width:230px" data-in="fromL .5"><div data-loop="bob 2.4"><img src="../../img/duo-walk.webp" alt=""></div></div>
+`}
+]};
+</script>
+<script src="engine.js"></script>
+</body>
+</html>

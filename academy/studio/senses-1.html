@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>מסע חמשת החושים · פרק 1</title>
+<link rel="stylesheet" href="studio.css">
+<style>
+.title-bg{position:absolute;inset:0;background:url(../../img/hero.jpg) center/cover}
+.duo{position:absolute;width:250px}
+.duo img{width:100%;display:block}
+.sense{position:absolute;width:150px;text-align:center}
+.sense .c{width:150px;height:150px;filter:drop-shadow(0 10px 18px #6b553a26)}
+.sense b{display:block;font:400 38px "Varela Round",Rubik,sans-serif;color:var(--sage);margin-top:10px}
+.sense small{display:block;font-size:22px;color:var(--soft);line-height:1.3;margin-top:4px}
+.node{position:absolute;width:96px;height:96px}
+.panel{position:absolute;width:300px;height:280px;top:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.panel .lbl{font:400 36px "Varela Round",sans-serif;color:var(--sage)}
+.kidcard{position:absolute;top:180px;width:330px;height:340px;padding:24px 24px;text-align:center}
+.kidcard .face{width:150px;height:150px;margin:0 auto 6px}
+.kidcard h3{font-size:31px;color:var(--sage);margin-bottom:6px}
+.kidcard p{font-size:23px;color:var(--soft);line-height:1.35}
+.stop{position:absolute;width:110px;height:110px}
+.stop b{position:absolute;top:116px;left:50%;transform:translateX(-50%);font:400 27px "Varela Round",sans-serif;color:var(--sage);white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script src="art.js"></script>
+<script>
+const A = ART;
+const tw = (x, y, s, d, c) => `<span class="abs" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px"><span style="display:block;width:100%;height:100%" data-loop="twinkle 2.4 ${d}">${A.star(c)}</span></span>`;
+window.EPISODE = {num: 1, course: 'מסע חמשת החושים', scenes: [
+
+/* 1 · פתיחה */
+{d: 6.5, chrome: false, html: `
+  <div class="title-bg" data-in="zoom 0 2"></div>
+  <div class="abs" style="left:0;right:0;top:150px;text-align:center">
+    <div data-in="pop .3"><span class="kick">🎓 האקדמיה של קשת בגן</span></div>
+    <h1 style="margin-top:26px" data-in="up .7">מסע חמשת החושים</h1>
+    <p class="lead" style="margin-top:8px;font-size:36px" data-in="up 1.2">פרק 1 · <span class="hl">למה דווקא חושים?</span></p>
+    <div style="display:flex;gap:22px;justify-content:center;margin-top:34px">
+      <span class="mini" data-in="pop 1.7">${A.eye}</span><span class="mini" data-in="pop 1.9">${A.ear}</span><span class="mini" data-in="pop 2.1">${A.hand}</span><span class="mini" data-in="pop 2.3">${A.nose}</span><span class="mini" data-in="pop 2.5">${A.mouth}</span>
+    </div>
+    <div style="margin-top:30px" data-in="pop 3"><span class="kick warm">טעימה חינם</span></div>
+  </div>
+  <div class="duo" style="left:60px;bottom:-10px" data-in="fromL .6 1.1"><div data-loop="walk 1.1"><img src="../../img/duo-walk.webp" alt=""></div></div>
+`},
+
+/* 2 · איך ילדים לומדים */
+{d: 9.5, html: `
+  <div class="abs" style="left:110px;top:170px;width:360px;height:360px">
+    <div class="abs card" style="inset:0;border-radius:50%;background:#fff" data-in="pop .2"></div>
+    <div class="abs" style="inset:40px" data-in="pop .5"><div style="width:100%;height:100%" data-loop="bob 3">${A.kidHappy}</div></div>
+    ${tw(10, 20, 34, 0, '#f9c846')}${tw(310, 60, 26, .8, '#e8673c')}${tw(320, 290, 30, 1.4, '#8dbb5a')}
+  </div>
+  <div class="abs" style="right:110px;top:150px;width:640px">
+    <div data-in="up .2"><span class="kick sun">נתחיל בשאלה</span></div>
+    <h2 style="margin:22px 0 18px" data-in="up .6">איך ילדים בגיל הגן<br>לומדים את העולם?</h2>
+    <p class="lead" data-in="up 2">קודם כול דרך <b class="hl">הגוף והחושים</b>, ורק אחר כך דרך הסברים ומילים.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:26px">
+      <span class="chip" style="--c:var(--coral)" data-in="pop 4"><i></i>נוגעים</span>
+      <span class="chip" style="--c:var(--leaf)" data-in="pop 4.4"><i></i>מריחים</span>
+      <span class="chip" style="--c:var(--lilac)" data-in="pop 4.8"><i></i>טועמים</span>
+      <span class="chip" style="--c:var(--orange)" data-in="pop 5.2"><i></i>מקשיבים</span>
+      <span class="chip" style="--c:var(--sky)" data-in="pop 5.6"><i></i>מתבוננים</span>
+    </div>
+  </div>
+`},
+
+/* 3 · חמשת החושים */
+{d: 14.5, html: `
+  <div class="abs" style="left:0;right:0;top:96px;text-align:center"><h2 data-in="up .2">חמשת החושים</h2></div>
+  <div class="sense" style="right:110px;top:220px" data-in="pop 1"><div class="c">${A.eye}</div><b>ראייה</b><small>צבעים, צורות<br>ואור</small></div>
+  <div class="sense" style="right:340px;top:220px" data-in="pop 2.5"><div class="c">${A.ear}</div><b>שמיעה</b><small>צלילים, קצב<br>ושקט</small></div>
+  <div class="sense" style="right:565px;top:220px" data-in="pop 4"><div class="c">${A.hand}</div><b>מישוש</b><small>מרקם, חום<br>ולחץ</small></div>
+  <div class="sense" style="right:790px;top:220px" data-in="pop 5.5"><div class="c">${A.nose}</div><b>ריח</b><small>מחובר לזיכרון<br>ולרגש</small></div>
+  <div class="sense" style="right:1020px;top:220px" data-in="pop 7"><div class="c">${A.mouth}</div><b>טעם</b><small>מתוק, חמוץ,<br>מלוח ומר</small></div>
+  <div class="abs" style="left:170px;right:170px;top:568px" data-in="up 9.3"><div class="banner" style="font-size:28px">ועוד שני חושים "נסתרים" שנכיר בקורס: <b>שיווי משקל</b> ו<b>תחושת הגוף</b></div></div>
+`},
+
+/* 4 · חוויה בונה מוח */
+{d: 12.5, html: `
+  <div class="abs" style="left:90px;top:150px;width:470px;height:470px">
+    <svg class="abs" style="inset:0" viewBox="0 0 470 470"><g fill="none" stroke="#f39a4a" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round">
+      <path d="M235 235L235 50" data-in="draw 1.2 1"/><path d="M235 235L410 170" data-in="draw 1.5 1"/><path d="M235 235L345 400" data-in="draw 1.8 1"/><path d="M235 235L125 400" data-in="draw 2.1 1"/><path d="M235 235L60 170" data-in="draw 2.4 1"/>
+      <path d="M235 50L410 170L345 400L125 400L60 170Z" stroke="#8dbb5a" data-in="draw 3.2 2.2"/></g></svg>
+    <div class="abs" style="left:135px;top:150px;width:200px;height:170px" data-in="pop .3"><div style="width:100%;height:100%" data-loop="pulse 2.6">${A.brain}</div></div>
+    <div class="node" style="left:187px;top:2px" data-in="pop 1.1">${A.eye}</div>
+    <div class="node" style="left:362px;top:122px" data-in="pop 1.4">${A.ear}</div>
+    <div class="node" style="left:297px;top:352px" data-in="pop 1.7">${A.hand}</div>
+    <div class="node" style="left:77px;top:352px" data-in="pop 2">${A.nose}</div>
+    <div class="node" style="left:12px;top:122px" data-in="pop 2.3">${A.mouth}</div>
+  </div>
+  <div class="abs" style="right:100px;top:150px;width:600px">
+    <h2 data-in="up .3">חוויה חושית<br><span class="hl">בונה את המוח</span></h2>
+    <p class="lead" style="margin:18px 0 26px" data-in="up 1.6">כל חוויה עשירה יוצרת חיבורים חדשים, ומחזקת יכולות שילוו את הילד לאורך כל החיים:</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;width:560px">
+      <span class="chip" style="--c:var(--coral)" data-in="pop 4.4"><i></i>שפה ואוצר מילים</span>
+      <span class="chip" style="--c:var(--sky)" data-in="pop 5.2"><i></i>קשב וריכוז</span>
+      <span class="chip" style="--c:var(--leaf)" data-in="pop 6"><i></i>ויסות רגשי</span>
+      <span class="chip" style="--c:var(--sun)" data-in="pop 6.8"><i></i>מוטוריקה עדינה</span>
+    </div>
+  </div>
+`},
+
+/* 5 · קודם חוויה, אחר כך מילים */
+{d: 12.5, html: `
+  <div class="abs" style="left:0;right:0;top:92px;text-align:center">
+    <div data-in="up .1"><span class="kick">עיקרון מנחה</span></div>
+    <h2 style="margin-top:14px" data-in="up .4">קודם <span class="hl">חוויה</span>, אחר כך מילים</h2>
+  </div>
+  <div class="panel card" style="right:110px" data-in="pop 1.4">
+    <div style="width:150px;height:150px;position:relative">
+      <div class="abs" style="inset:0">${A.hand}</div>
+      <div class="abs" style="width:90px;height:90px;left:-30px;top:-20px" data-loop="sway 2.4">${A.feather}</div>
+    </div><div class="lbl">1. חווים</div></div>
+  <div class="abs" style="right:425px;top:372px;width:70px;height:36px" data-in="fade 2.6">${A.arrow()}</div>
+  <div class="panel card" style="right:490px" data-in="pop 3.2">
+    <div style="width:150px;height:150px">${A.kidThink}</div><div class="lbl">2. מרגישים</div></div>
+  <div class="abs" style="right:805px;top:372px;width:70px;height:36px" data-in="fade 4.4">${A.arrow()}</div>
+  <div class="panel card" style="right:870px" data-in="pop 5">
+    <div style="position:relative;width:200px;height:150px;display:grid;place-items:center">
+      <div class="bubble" style="position:static;font-size:52px;padding:14px 38px;background:#fff0e6" data-in="pop 5.8">רך!</div>
+    </div><div class="lbl">3. נותנים שם</div></div>
+  <p class="lead abs" style="left:120px;right:120px;top:556px;text-align:center" data-in="up 7.2">נותנים לילד לחוות בעצמו, ורק אז עוזרים לו למצוא את המילה:<br><b style="color:var(--sage)">"הרגשת? זה רך ונעים."</b></p>
+`},
+
+/* 6 · מפה חושית אישית */
+{d: 14, html: `
+  <div class="abs" style="left:0;right:0;top:92px;text-align:center"><h2 data-in="up .2">לכל ילד יש <span class="hl">מפה חושית</span> משלו</h2></div>
+  <div class="kidcard card" style="right:95px" data-in="pop 1.2"><div class="face">${A.kidSeeker}</div><h3>מחפש גירויים</h3><p>אוהב רעש, תנועה ומגע.<br>תמיד רוצה עוד.</p></div>
+  <div class="kidcard card" style="right:475px" data-in="pop 2.8"><div class="face">${A.kidAvoid}</div><h3>נרתע מגירויים</h3><p>רגיש לרעש, למרקמים<br>או לאור חזק.</p></div>
+  <div class="kidcard card" style="right:855px" data-in="pop 4.4"><div class="face">${A.kidCurious}</div><h3>סקרן וזהיר</h3><p>מתבונן קודם,<br>וצריך זמן להתקרב.</p></div>
+  <div class="abs" style="left:130px;right:130px;top:560px" data-in="up 7.4"><div class="banner">כל הדרכים האלה תקינות. התפקיד שלנו: <b>להזמין, לא להכריח.</b></div></div>
+`},
+
+/* 7 · מה במסע */
+{d: 13, html: `
+  <div class="abs" style="right:100px;top:120px;width:470px">
+    <h2 data-in="up .2">מה מחכה לכם<br><span class="hl">במסע?</span></h2>
+    <div style="margin-top:28px">
+      <div class="tick" data-in="fromR 5"><span style="width:40px;height:40px;flex:none">${A.check()}</span>פרק קצר ומעשי לכל חוש</div>
+      <div class="tick" data-in="fromR 5.8"><span style="width:40px;height:40px;flex:none">${A.check('#f39a4a')}</span>פעילויות מוכנות לגן ולבית</div>
+      <div class="tick" data-in="fromR 6.6"><span style="width:40px;height:40px;flex:none">${A.check('#a8d8ea')}</span>דפי עבודה להדפסה</div>
+      <div class="tick" data-in="fromR 7.4"><span style="width:40px;height:40px;flex:none">${A.check('#e8673c')}</span>זיהוי ותמיכה בילד רגיש</div>
+    </div>
+  </div>
+  <div class="abs" style="left:60px;top:110px;width:620px;height:520px">
+    <svg class="abs" style="inset:0" viewBox="0 0 620 520"><path d="M540 470C420 470 470 360 340 360S170 430 110 340 200 220 300 230 520 220 500 130 330 40 160 70" fill="none" stroke="#c9975e" stroke-width="6" stroke-dasharray="3 16" stroke-linecap="round" data-in="draw .4 3.4"/></svg>
+    <div class="stop" style="left:485px;top:410px" data-in="pop .8">${A.eye}<b>ראייה</b></div>
+    <div class="stop" style="left:285px;top:300px" data-in="pop 1.5">${A.ear}<b>שמיעה</b></div>
+    <div class="stop" style="left:55px;top:280px" data-in="pop 2.2">${A.hand}<b>מישוש</b></div>
+    <div class="stop" style="left:400px;top:150px" data-in="pop 2.9">${A.nose}<b>ריח</b></div>
+    <div class="stop" style="left:110px;top:12px" data-in="pop 3.6">${A.mouth}<b>טעם</b></div>
+  </div>
+`},
+
+/* 8 · סיום */
+{d: 8.5, chrome: false, html: `
+  <div class="title-bg"></div>
+  <div class="abs" style="left:0;right:0;top:150px;text-align:center">
+    <p class="lead" data-in="up .3" style="font-size:34px">בפרק הבא</p>
+    <h1 style="font-size:74px;margin-top:6px" data-in="up .7">קופסת המסתורין</h1>
+    <p class="lead" data-in="up 1.2" style="font-size:34px">פעילות מישוש ראשונה, מוכנה להפעלה מחר בבוקר</p>
+    <div style="width:240px;height:192px;margin:20px auto 0" data-in="pop 1.8"><div style="width:100%;height:100%" data-loop="wiggle 1.6 2.6">${A.box(2)}</div></div>
+    <p style="margin-top:14px;font:500 26px Rubik;color:var(--sage)" data-in="fade 3">האקדמיה של קשת בגן · <span dir="ltr">keshetbagan.online</span></p>
+  </div>
+  <div class="duo" style="right:50px;bottom:-10px;width:230px" data-in="fromR .5"><div data-loop="bob 2.4"><img src="../../img/duo-walk.webp" alt="" style="transform:scaleX(-1)"></div></div>
+`}
+]};
+</script>
+<script src="engine.js"></script>
+</body>
+</html>

@@ -8,7 +8,7 @@
   const home = location.origin + location.pathname.replace(/[^/]*$/, '');
   const ROLES = ['גננת', 'סייעת', 'הורה', 'אחר'];
   // ההסכמות שסומנו בטופס ההרשמה נשמרות עם החשבון, כך שהן תקפות גם אם הקישור נפתח במכשיר אחר
-  const meta = c => c && c.terms ? { kb_terms: new Date().toISOString(), kb_mkt: !!c.mkt, kb_role: ROLES.includes(c.role) ? c.role : 'אחר' } : {};
+  const meta = c => c && c.terms ? { kb_terms: new Date().toISOString(), kb_mkt: !!c.mkt, kb_role: ROLES.includes(c.role) ? c.role : 'אחר', ...(c.interest ? { kb_interest: String(c.interest).slice(0, 80) } : {}) } : {};
   const api = {
     enabled, sb, TERMS_V: 'v2',
     async user() { if (!sb) return null; const { data } = await sb.auth.getUser(); return data.user || null; },

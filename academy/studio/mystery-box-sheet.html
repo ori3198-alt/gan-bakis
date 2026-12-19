@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>קופסת המסתורין · דף פעילות</title>
+<link rel="stylesheet" href="studio.css">
+<style>
+@page{size:A4;margin:0}
+html,body{background:#fff;display:block;height:auto;overflow:visible}
+body{font-size:17px;line-height:1.6}
+.pg{width:210mm;height:297mm;padding:14mm 14mm 12mm;position:relative;overflow:hidden;page-break-after:always;background:#fffdf9}
+.pg:last-child{page-break-after:auto}
+.top{display:flex;align-items:center;justify-content:space-between;border-bottom:2px dashed #e4d6c2;padding-bottom:8px;margin-bottom:12px}
+.top .b{display:flex;align-items:center;gap:6px;font:500 13px Rubik;color:var(--sage)}
+.top .b svg{width:28px;height:23px}
+.top span{font-size:12.5px;color:var(--soft)}
+h1{font-size:40px}h2{font-size:22px;margin:0 0 6px}
+.sub{font-size:16px;color:var(--soft);margin:2px 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 0 0 1.5px #efe3d2}
+.box ol,.box ul{margin:0;padding-inline-start:20px}
+.box li{margin-bottom:3px}
+.hero{display:grid;grid-template-columns:1fr 150px;gap:14px;align-items:center;margin-bottom:12px}
+.mat{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.mat span{display:flex;align-items:center;gap:6px;background:var(--paper);border-radius:99px;padding:3px 10px 3px 6px;font-size:13.5px;box-shadow:0 0 0 1px #efe3d2}
+.mat i{width:24px;height:24px;display:inline-block}
+.ages{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.ages div{border-radius:16px;padding:14px 14px;background:var(--c)}
+.ages b{font:19px "Varela Round";color:var(--sage);display:block}
+.tip{margin-top:12px;background:var(--sage);color:#fff;border-radius:16px;padding:10px 16px;font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px dashed #cdbfae;border-radius:6px;margin-top:6px}
+.cards div{height:62mm;border:1px dashed #cdbfae;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.cards .o{width:30mm;height:30mm}
+.cards b{font:32px "Varela Round";color:var(--coral)}
+.cards small{font-size:14px;color:var(--soft)}
+table{width:100%;border-collapse:collapse;margin-top:6px;font-size:13.5px}
+th,td{border:1.5px solid #e4d6c2;padding:0 8px;height:9mm;text-align:start}
+th{background:var(--paper);font-weight:500}
+.foot{position:absolute;bottom:8mm;left:14mm;right:14mm;text-align:center;font-size:11.5px;color:var(--soft)}
+</style>
+</head>
+<body>
+<script src="art.js"></script>
+<script>
+const A=ART;
+const logo=`<svg viewBox="0 0 48 40"><g fill="none" stroke-linecap="round" stroke-width="4"><path d="M7 30a17 17 0 0134 0" stroke="#e8673c"/><path d="M12 30a12 12 0 0124 0" stroke="#f9c846"/><path d="M17 30a7 7 0 0114 0" stroke="#8dbb5a"/></g></svg>`;
+const head=t=>`<div class="top"><div class="b">${logo}האקדמיה של קשת בגן</div><span>${t}</span></div>`;
+const foot=`<div class="foot">© קשת בגן · keshetbagan.online · לשימוש אישי ובגן בלבד</div>`;
+const items=[[A.feather,'רך','נוצה'],[A.stone,'חלק','אבן'],[A.pinecone,'מחוספס','אצטרובל'],[A.sponge,'נמעך','ספוג'],[A.brush,'דוקרני','מברשת'],[A.yarn,'נעים','כדור צמר']];
+document.write(`
+<section class="pg">${head('מסע חמשת החושים · פרק 2')}
+  <div class="hero"><div><h1>קופסת המסתורין</h1><p class="sub">פעילות מישוש לגילאי 3–6 · הכנה: 5 דקות · משך: 10–15 דקות</p>
+    <div class="box"><h2>מה צריך?</h2>קופסת נעליים עם מכסה, גרב ישנה, מספריים, ו-5–6 חפצים במרקמים שונים:
+    <div class="mat">${items.map(x=>`<span><i>${x[0]}</i>${x[2]}</span>`).join('')}</div></div></div>
+    <div style="width:150px;height:120px">${A.box(2)}</div></div>
+  <div class="grid">
+    <div class="box"><h2>הכנה</h2><ol><li>גוזרים בצד הקופסה חור בגודל כף יד.</li><li>חותכים את קצה הגרב ומותחים אותה על החור, כמו שרוול: היד נכנסת, העיניים לא מציצות.</li><li>מכניסים חפץ אחד בכל פעם, בלי שהילדים רואים.</li></ol></div>
+    <div class="box"><h2>איך משחקים?</h2><ol><li>הילד מכניס יד ומרגיש, בלי להציץ.</li><li>מתאר במילים: רך? קשה? חלק? מחוספס? קר?</li><li>מנחש מה זה, ורק אז מוציאים ובודקים יחד.</li></ol></div>
+    <div class="box"><h2>ילד שנרתע מלגעת?</h2><ul><li>מתחילים בחפצים מוכרים ונעימים.</li><li>המבוגר מכניס יד ראשון ומספר מה הרגיש.</li><li>אפשר לגעת עם כפפה או דרך מגבת.</li><li>מותר לומר "לא עכשיו", ומנסים שוב מחר.</li></ul></div>
+    <div class="box"><h2>שאלות שמרחיבות שפה</h2><ul><li>"איך זה מרגיש על כף היד?"</li><li>"זה מזכיר לך משהו?"</li><li>"מה עוד רך כמו זה בגן?"</li><li>"איזה חפץ הכי נעים לך? למה?"</li></ul></div>
+  </div>
+  <div class="ages">
+    <div style="--c:#dff0f7"><b>גיל 3</b>2–3 חפצים מוכרים. מרגישים ומצביעים על הכרטיסייה המתאימה.</div>
+    <div style="--c:#fde7c7"><b>גיל 4</b>מתארים במילים לפני שמנחשים: "זה קשה ועגול..."</div>
+    <div style="--c:#dcefd0"><b>גיל 5–6</b>"תמצא בקופסה משהו רך". ממיינים חפצים לפי תכונה.</div>
+  </div>
+  <div class="tip">💡 חוזרים על המילה בקול ובהתלהבות: "וואו, זה מחוספס!" כך המילה נקשרת לתחושה.</div>
+  ${foot}
+</section>
+<section class="pg">${head('כרטיסיות מילים · לגזור לאורך הקו המקווקו')}
+  <h2 style="font-size:26px">מילים של מגע</h2><p class="sub" style="margin-bottom:4px">מדפיסים, גוזרים, ומשתמשים בכרטיסיות כדי להתאים חפץ למילה.</p>
+  <div class="cards">${items.map(x=>`<div><span class="o">${x[0]}</span><b>${x[1]}</b><small>${x[2]}</small></div>`).join('')}</div>
+  <h2 style="margin-top:14px">מה הרגשתי? דף מעקב</h2>
+  <table><tr><th style="width:28%">שם הילד/ה</th><th>החפץ</th><th>המילה שבחר/ה</th><th style="width:16%">ניחש/ה? ✓</th></tr>${'<tr><td></td><td></td><td></td><td></td></tr>'.repeat(8)}</table>
+  ${foot}
+</section>`);
+</script>
+</body>
+</html>

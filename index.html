@@ -653,6 +653,112 @@ html.a-fc :focus-visible{outline:4px solid #f9c846!important;outline-offset:3px;
 .acct .docs{font-size:14px}
 #form .chk{display:flex!important;flex-direction:row!important;gap:8px;margin:0;align-items:flex-start;font-size:13.5px;font-weight:400;line-height:1.5;text-align:start}
 #form .chk input{width:18px!important;height:18px!important;min-height:0!important;flex:none;margin:3px 0 0!important;padding:0;accent-color:var(--sage)}
+/* academy: האקדמיה של קשת בגן */
+.navacad{color:var(--sage)!important;font-weight:500}
+.actease{background:linear-gradient(135deg,#eef6e6,#e3f1f6 70%);position:relative;overflow:hidden}
+.actw{display:grid;grid-template-columns:1fr 1.05fr;gap:34px;align-items:center}
+.actease h2{margin:12px 0 8px}.actease h2 span{color:var(--coral)}
+.actease p{color:var(--soft);font-size:18px;margin:0 0 18px;max-width:32em}
+.ackick{display:inline-flex;align-items:center;gap:6px;background:var(--sage);color:#fff;font-weight:500;border-radius:999px;padding:6px 16px;font-size:15px}
+.ackick.warm{background:var(--coral)}
+.acvid{position:relative;display:block;width:100%;border:0;padding:0;cursor:pointer;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 18px 40px #3f5d4829;aspect-ratio:16/9;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.acvid:hover{transform:translateY(-4px) rotate(-.4deg)}
+.acvid img{width:100%;height:100%;object-fit:cover}
+.acvid .pl{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:#e8673cee;display:grid;place-items:center;box-shadow:0 0 0 0 #e8673c66;animation:pls 2.2s ease-in-out infinite}
+.acvid .pl svg{width:34px;height:34px;fill:#fff;margin-inline-end:-5px}
+.acvid .tg{position:absolute;top:14px;inset-inline-start:14px;background:var(--coral);color:#fff;font:700 14px Rubik,sans-serif;border-radius:999px;padding:5px 13px}
+.acvid .du{position:absolute;bottom:14px;inset-inline-end:14px;background:#33302bcc;color:#fff;font-size:14px;border-radius:8px;padding:3px 9px;direction:ltr}
+.acad{background:linear-gradient(180deg,#fdf6ec,#f3f9ee)}
+.achero{display:grid;grid-template-columns:1fr 1.1fr;gap:42px;align-items:center}
+.achero h1{font-size:clamp(36px,4.6vw,58px);margin:14px 0 12px}
+.achero h1 span{color:var(--coral)}
+.achero .lead{font-size:19px;color:var(--soft);max-width:31em}
+.acbtns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.achero .perks{justify-content:flex-start}
+.tracks{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:clamp(36px,5vw,60px)}
+.track{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:start;background:var(--c);border:2px solid transparent;border-radius:24px;padding:20px 20px 18px;cursor:pointer;font:inherit;color:inherit;transition:transform .25s cubic-bezier(.3,1.6,.5,1),border-color .2s}
+.track:hover{transform:translateY(-4px)}
+.track[aria-pressed=true]{border-color:var(--sage)}
+.track .te{font-size:34px;line-height:1}
+.track b{font:21px "Varela Round",Rubik,sans-serif;color:var(--sage)}
+.track small{font-size:15px;color:var(--soft);line-height:1.4}
+.track .ct{margin-top:auto;padding-top:6px;font-size:13px;font-weight:500;color:var(--sage)}
+/* featured course */
+.acfeat{background:#fff}
+.cwrap{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start}
+.chead{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:8px}
+.chead .lv{font-size:14px;color:var(--soft);background:var(--beige);border-radius:999px;padding:4px 12px}
+.cinfo h2{margin:6px 0 8px}
+.cinfo>p{color:var(--soft);font-size:18px;max-width:36em}
+.eps{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
+.ep{display:grid;grid-template-columns:150px 1fr auto;gap:16px;align-items:center;background:var(--paper);border-radius:22px;padding:10px;box-shadow:0 6px 18px #3a4a2a10;cursor:pointer;border:0;font:inherit;color:inherit;text-align:start;width:100%;transition:transform .2s}
+.ep:hover{transform:translateX(-4px)}
+.ep .th{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--beige)}
+.ep .th img{width:100%;height:100%;object-fit:cover}
+.ep .th i{position:absolute;inset:0;margin:auto;width:38px;height:38px;border-radius:50%;background:#e8673cee;display:grid;place-items:center}
+.ep .th i svg{width:16px;height:16px;fill:#fff;margin-inline-end:-2px}
+.ep b{display:block;font:19px "Varela Round",Rubik,sans-serif;color:var(--ink)}
+.ep small{color:var(--soft);font-size:14.5px}
+.ep .st{font-size:13px;font-weight:700;border-radius:999px;padding:5px 12px;white-space:nowrap;background:#fff0e6;color:var(--coral);margin-inline-end:6px}
+.ep .st.done{background:#e6f2dc;color:var(--sage)}
+.eprog{margin-top:16px;display:flex;align-items:center;gap:12px;font-size:14px;color:var(--soft)}
+.eprog .bar{flex:1;height:8px;border-radius:9px;background:var(--beige);overflow:hidden}
+.eprog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sun),var(--orange));border-radius:9px;transition:width .6s}
+.extra{display:flex;align-items:center;gap:14px;margin-top:14px;background:#f3f9ee;border-radius:20px;padding:14px 16px}
+.extra .te{font-size:30px}.extra b{display:block;font-weight:500}.extra small{color:var(--soft);font-size:14.5px}
+.extra .btn{margin-inline-start:auto;min-height:42px;padding:0 18px;font-size:15px;flex:none}
+.full{background:linear-gradient(160deg,#fff8ee,#fdeede);border-radius:30px;padding:26px 24px 24px;box-shadow:0 14px 36px #6b553a1c;position:sticky;top:96px}
+.full h3{font:26px "Varela Round",Rubik,sans-serif;color:var(--sage);margin:10px 0 4px}
+.full>p{color:var(--soft);font-size:15.5px;margin:0 0 12px}
+.mods{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
+.mods li{display:flex;align-items:center;gap:10px;background:#fffc;border-radius:14px;padding:9px 12px;font-size:15.5px}
+.mods li .n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff;background:var(--c)}
+.mods li .lk{margin-inline-start:auto;opacity:.45;font-size:14px}
+.mods li.bonus{background:#fff4d6}
+.price{display:flex;align-items:baseline;gap:10px;margin:4px 0 12px}
+.price b{font:700 34px Rubik,sans-serif;color:var(--coral)}.price s{color:var(--soft)}.price small{color:var(--soft);font-size:14px}
+.full .btn{width:100%}
+/* courses grid */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.cc{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 8px 24px #3a4a2a14;display:flex;flex-direction:column;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.cc:hover{transform:translateY(-6px)}
+.cc .cv{position:relative;aspect-ratio:16/10;display:grid;place-items:center;background:var(--c);overflow:hidden}
+.cc .cv img{width:100%;height:100%;object-fit:cover}
+.cc .cv .em{font-size:64px;filter:drop-shadow(0 6px 8px #0002)}
+.cc .cv .bd{position:absolute;top:12px;inset-inline-start:12px;font:700 13px Rubik,sans-serif;border-radius:999px;padding:4px 11px;background:#fff;color:var(--sage)}
+.cc .cv .bd.fr{background:var(--coral);color:#fff}
+.cc .bdy{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cc .tr{font-size:13px;font-weight:500;color:var(--coral)}
+.cc h3{margin:0;font-size:19px}
+.cc p{margin:0;font-size:15px;color:var(--soft);line-height:1.45}
+.cc .mt{font-size:13.5px;color:var(--soft);display:flex;gap:12px;margin-top:4px}
+.cc .ac{margin-top:auto;padding-top:10px}
+.cc .ac .btn{width:100%;min-height:44px;font-size:15.5px}
+.cempty{grid-column:1/-1;text-align:center;color:var(--soft)}
+@media (prefers-reduced-motion:no-preference){.cc .cv .em{animation:bob 3s ease-in-out infinite}}
+/* video player + waitlist dialogs */
+.acm{position:fixed;inset:0;z-index:75;background:#211c16d9;display:grid;place-items:center;padding:16px}
+.acm[hidden]{display:none}
+.acbox{background:var(--bg);border-radius:28px;width:min(980px,100%);max-height:94vh;overflow:auto;position:relative;animation:min .3s both}
+.acbox video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:28px 28px 0 0}
+.acbox .x{position:absolute;top:12px;left:12px;z-index:2;background:#fffe}
+.acbd{padding:18px 24px 22px;display:grid;grid-template-columns:1fr auto;gap:8px 20px;align-items:start}
+.acbd h3{font:24px "Varela Round",Rubik,sans-serif;color:var(--sage);margin:0}
+.acbd p{margin:0;color:var(--soft);font-size:15.5px}
+.acbd ul{margin:6px 0 0;padding-inline-start:20px;color:var(--ink);font-size:15px}
+.acbd .nx{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.acbd .nx .btn{min-height:44px;font-size:15.5px;white-space:nowrap}
+.wlbox{background:var(--bg);border-radius:28px;width:min(460px,100%);padding:26px 24px 22px;position:relative;animation:min .3s both;text-align:center}
+.wlbox .x{position:absolute;top:12px;left:12px}
+.wlbox h3{font:25px "Varela Round",Rubik,sans-serif;color:var(--sage);margin:6px 0}
+.wlbox p{color:var(--soft);font-size:15.5px;margin:0 0 14px}
+.wlbox form{display:grid;gap:10px;text-align:start}
+.wlbox input[type=email],.wlbox input[type=text]{width:100%;min-height:48px;border:1.5px solid #e4d6c2;border-radius:14px;padding:0 14px;font:inherit;background:#fff}
+.wlbox .chk{display:flex;gap:8px;font-size:14px;color:var(--soft);align-items:flex-start}
+.wlbox .chk input{width:18px;height:18px;flex:none;margin:3px 0 0;accent-color:var(--sage)}
+.wlbox #wlok{min-height:20px;font-size:15px;margin:0;text-align:center}
+@media(max-width:900px){.actw,.achero,.cwrap{grid-template-columns:1fr}.tracks{grid-template-columns:1fr 1fr}.full{position:static}.achero .acvid{order:-1}}
+@media(max-width:600px){.ep{grid-template-columns:110px 1fr}.ep .st{grid-column:2;justify-self:start;margin:0}.acbd{grid-template-columns:1fr}.track{padding:16px 14px}.track b{font-size:18px}.extra{flex-wrap:wrap}.extra .btn{margin:0;width:100%}}
 </style>
 </head>
 <body>
@@ -669,7 +775,7 @@ html.a-fc :focus-visible{outline:4px solid #f9c846!important;outline-offset:3px;
       קשת בגן
     </a>
     <nav aria-label="ראשי">
-      <a href="#top">דף הבית</a><a href="#kits">ערכות נושא</a><a href="#freebies" class="navfree">חינם 🎁</a><a href="#story">טיול בערכות</a><a href="#year">לוח השנה</a><a href="#club">המועדון</a><a href="#about">עליי</a>
+      <a href="#top">דף הבית</a><a href="#kits">ערכות נושא</a><a href="#freebies" class="navfree">חינם 🎁</a><a href="#academy" class="navacad">האקדמיה 🎓</a><a href="#story">טיול בערכות</a><a href="#year">לוח השנה</a><a href="#club">המועדון</a><a href="#about">עליי</a>
     </nav>
     <div class="icons">
       <button type="button" aria-label="חיפוש" id="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
@@ -718,6 +824,18 @@ html.a-fc :focus-visible{outline:4px solid #f9c846!important;outline-offset:3px;
       <img src="img/free/color-animals.jpg?v=3" alt="" class="fp1" loading="lazy"><img src="img/free/maze-easy.jpg?v=3" alt="" class="fp2" loading="lazy"><img src="img/free/memory-game.jpg?v=3" alt="" class="fp3" loading="lazy"><img src="img/free/match-shadows.jpg?v=3" alt="" class="fp4" loading="lazy">
       <span class="ftstar s1" aria-hidden="true">✦</span><span class="ftstar s2" aria-hidden="true">✦</span><span class="ftstar s3" aria-hidden="true">✦</span>
     </a>
+  </div>
+</section>
+
+<section class="band actease" data-page="home" aria-labelledby="atH">
+  <div class="wrap actw">
+    <div>
+      <span class="ackick">🎓 חדש באתר</span>
+      <h2 id="atH">האקדמיה של קשת בגן<br><span>קורסים קצרים באנימציה</span></h2>
+      <p>סדנאות יצירה, התפתחות ורגישות והעשרה מקצועית, בסרטונים קצרים של דקה וחצי. מתחילים במסע חמשת החושים, והפרקים הראשונים בחינם.</p>
+      <div class="acbtns"><button type="button" class="btn warm" data-play="senses-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg> לצפייה בפרק הראשון</button><a class="btn alt" href="#academy">לאקדמיה ←</a></div>
+    </div>
+    <button type="button" class="acvid" data-play="senses-1" aria-label="צפייה בפרק 1: למה דווקא חושים?"><img src="academy/img/senses-1.jpg?v=1" alt="" loading="lazy"><span class="tg">טעימה חינם</span><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="du">1:31</span></button>
   </div>
 </section>
 
@@ -830,6 +948,67 @@ html.a-fc :focus-visible{outline:4px solid #f9c846!important;outline-offset:3px;
   </div>
 </section>
 
+<section class="band acad" id="academy" data-page="academy" aria-labelledby="acH">
+  <div class="wrap">
+    <div class="achero">
+      <div>
+        <span class="ackick">🎓 האקדמיה של קשת בגן</span>
+        <h1 id="acH">ללמוד בקצב שלך,<br><span>ליישם בגן כבר מחר</span></h1>
+        <p class="lead">קורסים קצרים באנימציה, סדנאות יצירה, התפתחות ורגישות והעשרה מקצועית, לגננות, לסייעות ולהורים. כל פרק קצר וממוקד, ומתחילים בטעימה חינם.</p>
+        <div class="acbtns"><button type="button" class="btn warm" data-play="senses-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg> לצפייה בפרק הראשון, חינם</button><a class="btn alt" href="#senses">למסע חמשת החושים</a></div>
+        <ul class="perks">
+          <li><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M10 9l5 2.5-5 2.5z"/></svg>פרקים של דקה וחצי</li>
+          <li><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>צפייה מכל מכשיר</li>
+          <li><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>דפי פעילות להורדה</li>
+        </ul>
+      </div>
+      <button type="button" class="acvid" data-play="senses-1" aria-label="צפייה בפרק 1: למה דווקא חושים?"><img src="academy/img/senses-1.jpg?v=1" alt="" loading="lazy"><span class="tg">טעימה חינם</span><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="du">1:31</span></button>
+    </div>
+    <div class="tracks" role="group" aria-label="מסלולי האקדמיה" id="acTracks"></div>
+  </div>
+</section>
+
+<section class="band acfeat" id="senses" data-page="academy" aria-labelledby="snH">
+  <div class="wrap cwrap">
+    <div class="cinfo">
+      <div class="chead"><span class="ackick warm">הקורס הראשון</span><span class="lv">קורסים קצרים · התפתחות ורגישות</span><span class="lv">גילאי 3–6</span></div>
+      <h2 id="snH">מסע חמשת החושים</h2>
+      <p>איך ילדים לומדים דרך הגוף, איך מפעילים כל חוש בגן ובבית, ואיך מזהים ותומכים בילד שרגיש לגירויים. שני פרקים ראשונים פתוחים לכולם, בלי הרשמה.</p>
+      <ul class="eps" id="acEps"></ul>
+      <div class="eprog" aria-live="polite"><span id="acProgT">עוד לא התחלתם</span><span class="bar"><i id="acProg"></i></span></div>
+      <div class="extra"><span class="te" aria-hidden="true">🖨️</span><div><b>דף פעילות: קופסת המסתורין</b><small>כרטיסיות מילים, הוראות הכנה ודף מעקב, להדפסה</small></div><a class="btn alt" href="academy/files/mystery-box.pdf" target="_blank" rel="noopener" download>הורדה חינם</a></div>
+    </div>
+    <aside class="full" aria-labelledby="fullH">
+      <span class="ackick">⭐ הקורס המלא</span>
+      <h3 id="fullH">מסע חמשת החושים: הקורס המלא</h3>
+      <p>פרק לכל חוש, עם פעילויות מוכנות, דפי עבודה ותעודת "חוקר/ת חושים" לכל ילד.</p>
+      <ul class="mods" id="acMods"></ul>
+      <div class="price"><b>₪89</b><s>₪149</s><small>מחיר השקה למצטרפים מרשימת ההמתנה</small></div>
+      <button type="button" class="btn warm" data-wl="מסע חמשת החושים: הקורס המלא">עדכנו אותי כשהקורס נפתח</button>
+      <p class="note">המחירים לדוגמה בלבד.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="band" id="acCourses" data-page="academy" aria-labelledby="ccH">
+  <div class="wrap">
+    <div class="ttl"><h2 id="ccH">כל הקורסים והסדנאות</h2><p>קורסים חדשים מצטרפים לאקדמיה כל הזמן. סמנו מה מעניין אתכם, ונעדכן ברגע שהוא עולה.</p></div>
+    <div class="cgrid" id="acGrid"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" data-page="academy">
+  <div class="wrap">
+    <div class="ttl"><h2>איך זה עובד?</h2></div>
+    <div class="steps">
+      <div class="step"><div class="n" style="background:var(--sky)">1</div><h3>צופים בטעימה</h3><p>הפרקים הראשונים פתוחים לכולם, בחינם.</p></div>
+      <div class="step"><div class="n" style="background:var(--sun)">2</div><h3>ממשיכים לקורס</h3><p>פרקים קצרים, בקצב שלכם ומכל מכשיר.</p></div>
+      <div class="step"><div class="n" style="background:var(--orange)">3</div><h3>מורידים ערכה</h3><p>דפי פעילות מוכנים להדפסה לכל פרק.</p></div>
+      <div class="step"><div class="n" style="background:var(--leaf)">4</div><h3>מפעילים בגן</h3><p>ורואים את הילדים חוקרים ונהנים.</p></div>
+    </div>
+  </div>
+</section>
+
 <section class="band about" id="about" data-page="home">
   <div class="wrap">
     <div class="arch"><img src="img/duo.jpg?v=3" alt="איור: גננת הולכת יד ביד עם ילד" loading="lazy"></div>
@@ -914,7 +1093,7 @@ html.a-fc :focus-visible{outline:4px solid #f9c846!important;outline-offset:3px;
         <a href="#" aria-label="וואטסאפ"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15l-1.4 5 5.1-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2z"/></svg></a>
       </div>
     </div>
-    <div><b>האתר</b><a href="#kits">ערכות</a><a href="#freebies">חינם להורדה</a><a href="#club">המועדון</a><a href="#year">לוח השנה</a><a href="#about">עליי</a></div>
+    <div><b>האתר</b><a href="#kits">ערכות</a><a href="#freebies">חינם להורדה</a><a href="#academy">האקדמיה</a><a href="#club">המועדון</a><a href="#year">לוח השנה</a><a href="#about">עליי</a></div>
     <div><b>עזרה</b><a href="#faq">שאלות נפוצות</a><a href="#free">ערכה במתנה</a><a href="terms.html">תקנון ומדיניות החזרות</a><a href="privacy.html">מדיניות פרטיות</a><a href="accessibility.html">הצהרת נגישות</a><a href="#" data-cookies>הגדרות עוגיות</a><a href="#" data-install>הוספת האפליקציה למסך הבית</a></div>
     <div class="small">© 2026 קשת בגן · כל הזכויות שמורות</div>
   </div>
@@ -966,9 +1145,32 @@ html.a-fc :focus-visible{outline:4px solid #f9c846!important;outline-offset:3px;
     <div class="wmsg" id="wmsg" role="status"></div>
   </div>
 </div>
+<div class="acm" id="acPlayer" hidden role="dialog" aria-modal="true" aria-labelledby="acpH">
+  <div class="acbox">
+    <button type="button" class="x" id="acpX" aria-label="סגירת הנגן"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <video id="acpV" controls playsinline preload="metadata"></video>
+    <div class="acbd"><div><h3 id="acpH"></h3><p id="acpD"></p><ul id="acpL"></ul></div><div class="nx" id="acpN"></div></div>
+  </div>
+</div>
+<div class="acm" id="acWl" hidden role="dialog" aria-modal="true" aria-labelledby="wlH">
+  <div class="wlbox">
+    <button type="button" class="x" id="wlX" aria-label="סגירה"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <span class="ackick">🔔 רשימת המתנה</span>
+    <h3 id="wlH"></h3>
+    <p>השאירו מייל, ונודיע לכם ברגע שהקורס עולה, עם מחיר השקה למצטרפים מוקדמים.</p>
+    <form id="wlF" novalidate>
+      <input type="text" id="wlN" autocomplete="given-name" placeholder="שם פרטי" aria-label="שם פרטי">
+      <input type="email" id="wlE" autocomplete="email" placeholder="אימייל" aria-label="אימייל" dir="ltr" required>
+      <label class="chk"><input type="checkbox" id="wlT"><span>קראתי ואני מסכים/ה ל<a href="terms.html" target="_blank">תקנון</a> ול<a href="privacy.html" target="_blank">מדיניות הפרטיות</a>, ומאשר/ת לקבל עדכונים במייל</span></label>
+      <button class="btn warm" type="submit">עדכנו אותי</button>
+      <p id="wlok" role="status"></p>
+    </form>
+  </div>
+</div>
 <nav class="mnav" aria-label="ניווט מהיר">
   <a href="#top"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>בית</a>
   <a href="#kits"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>ערכות</a>
+  <a href="#academy"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></svg>אקדמיה</a>
   <button type="button" data-msrch><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>חיפוש</button>
   <a href="#freebies"><svg viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0"/></svg>חינם</a>
   <button type="button" data-macct><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>אישי</button>
@@ -1468,11 +1670,80 @@ form.addEventListener('submit',async e=>{e.preventDefault();const n=form.fname.v
 }
 
 
+/* academy: האקדמיה של קשת בגן – קטלוג, נגן, התקדמות ורשימת המתנה */
+{
+const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
+const TR=[
+ {id:'short',t:'קורסים קצרים',d:'פרקים של דקה וחצי, נושא אחד בכל פעם',e:'🎬',c:'#dff0f7'},
+ {id:'art',t:'סדנאות יצירה',d:'יצירה צעד אחר צעד, מחומרים שיש בכל גן',e:'🎨',c:'#fde7c7'},
+ {id:'dev',t:'התפתחות ורגישות',d:'להבין מה עובר על הילד, ואיך לתמוך בו',e:'🌱',c:'#dcefd0'},
+ {id:'pro',t:'העשרה מקצועית',d:'כלים מהשטח לגננות, לסייעות ולצוות',e:'⭐',c:'#efe4f6'}];
+const EPS=[
+ {id:'senses-1',n:1,t:'למה דווקא חושים?',dur:'1:31',d:'ילדים בגיל הגן לומדים קודם כול דרך הגוף. נכיר את חמשת החושים, נבין למה חוויה חושית בונה את המוח, ונלמד עיקרון אחד שמשנה הכול: קודם חוויה, אחר כך מילים.',take:['חמשת החושים, ועוד שניים "נסתרים"','איך חוויה חושית מחזקת שפה, קשב וויסות רגשי','לכל ילד מפה חושית משלו: להזמין, לא להכריח']},
+ {id:'senses-2',n:2,t:'קופסת המסתורין: פעילות מישוש ראשונה',dur:'1:34',d:'פעילות שמכינים בחמש דקות מקופסת נעליים וגרב ישנה. כולל מילים של מגע, התאמה לכל גיל, ומה עושים כשילד נרתע מלגעת.',take:['הכנת הקופסה צעד אחר צעד','מילים של מגע: רך, חלק, מחוספס ועוד','התאמה לגיל 3, לגיל 4 ולגילאי 5–6'],file:'academy/files/mystery-box.pdf'}];
+const MODS=[['#a8d8ea','ראייה: משחקי אור, צבע וצל'],['#f39a4a','שמיעה: תזמורת הגן ומשחקי הקשבה'],['#e8673c','מישוש: שולחן חושים ובצק מרקמים'],['#8dbb5a','ריח: צנצנות הריחות וזיכרון'],['#cdb8e6','טעם: מעבדת טעמים בטוחה (כולל אלרגיות)'],['#f9c846','החושים הנסתרים: שיווי משקל ותחושת גוף'],['#3f5d48','הילד הרגיש חושית: לזהות, להתאים, לתמוך']];
+const CO=[
+ {id:'senses',tr:['short','dev'],t:'מסע חמשת החושים',d:'פרק לכל חוש, פעילויות מוכנות ותמיכה בילד רגיש.',m:['2 פרקים חינם','גילאי 3–6'],img:'academy/img/senses-1.jpg?v=1',open:true},
+ {id:'recycle',tr:['art'],t:'יוצרים מהמחזור',d:'גלילים, פקקים וקופסאות הופכים ליצירות שהילדים גאים בהן.',m:['סדנה','גילאי 3–6'],e:'♻️',c:'#dcefd0'},
+ {id:'water',tr:['art','short'],t:'צבעי מים לקטנטנים',d:'טכניקות פשוטות שמצליחות כבר מגיל 3, בלי בלגן.',m:['סדנה','גילאי 3–6'],e:'🖌️',c:'#dff0f7'},
+ {id:'regulate',tr:['dev'],t:'ויסות רגשי בגן',d:'כלים לרגעים הסוערים: כעס, תסכול ופרידה בבוקר.',m:['קורס','לצוות ולהורים'],e:'🌈',c:'#fde7c7'},
+ {id:'sensitive',tr:['dev','pro'],t:'הילד הרגיש חושית',d:'איך מזהים, ואיך מתאימים את הגן לילד שנרתע מרעש ומגע.',m:['קורס','לצוות'],e:'🤲',c:'#fcd9cc'},
+ {id:'circle',tr:['pro','short'],t:'מפגש בוקר שעובד',d:'מבנה, שירים ומעברים שמחזיקים את הקשב של כולם.',m:['קורס קצר','לגננות'],e:'☀️',c:'#fff1c4'},
+ {id:'parents',tr:['pro'],t:'שיחה עם הורים',d:'איך פותחים שיחה רגישה, ומה עושים כשקשה.',m:['העשרה','לגננות'],e:'💬',c:'#efe4f6'},
+ {id:'fingers',tr:['short','art'],t:'משחקי אצבעות ושירים',d:'שירים קצרים עם תנועה, לחיזוק המוטוריקה העדינה.',m:['קורס קצר','גילאי 2–5'],e:'🖐️',c:'#e6f2dc'}];
+const K='kb-acad',W='kb-acad-wl';
+const ld=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}};
+const st=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let tr='all';
+function drawTracks(){$('acTracks').innerHTML=TR.map(x=>`<button type="button" class="track" style="--c:${x.c}" data-tr="${x.id}" aria-pressed="${tr===x.id}"><span class="te" aria-hidden="true">${x.e}</span><b>${x.t}</b><small>${x.d}</small><span class="ct">${CO.filter(c=>c.tr.includes(x.id)).length} קורסים וסדנאות ←</span></button>`).join('')}
+function drawEps(){const s=ld(K);
+ $('acEps').innerHTML=EPS.map(e=>`<li><button type="button" class="ep" data-play="${e.id}"><span class="th"><img src="academy/img/${e.id}.jpg?v=1" alt="" loading="lazy"><i>${PLAY}</i></span><span><b>פרק ${e.n}: ${e.t}</b><small>${e.dur} דק׳ · אנימציה</small></span><span class="st${s.includes(e.id)?' done':''}">${s.includes(e.id)?'✓ נצפה':'חינם'}</span></button></li>`).join('');
+ const n=EPS.filter(e=>s.includes(e.id)).length;$('acProg').style.width=(n/EPS.length*100)+'%';
+ $('acProgT').textContent=n===0?'עוד לא התחלתם':n<EPS.length?`צפיתם ב-${n} מתוך ${EPS.length} פרקי הטעימה`:'סיימתם את פרקי הטעימה 🎉'}
+function drawGrid(){const wl=ld(W),L=CO.filter(c=>tr==='all'||c.tr.includes(tr));
+ $('acGrid').innerHTML=L.map(c=>{const t=TR.find(x=>x.id===c.tr[0]).t,on=wl.includes(c.t);
+  return `<article class="cc"><div class="cv" style="--c:${c.c||'#fde7c7'}">${c.img?`<img src="${c.img}" alt="" loading="lazy">`:`<span class="em" aria-hidden="true">${c.e}</span>`}<span class="bd${c.open?' fr':''}">${c.open?'פרקים חינם':'בקרוב'}</span></div>
+  <div class="bdy"><span class="tr">${t}</span><h3>${c.t}</h3><p>${c.d}</p><div class="mt">${c.m.map(x=>`<span>${x}</span>`).join('<span aria-hidden="true">·</span>')}</div>
+  <div class="ac">${c.open?`<a class="btn warm" href="#senses">לצפייה בפרקים ←</a>`:`<button type="button" class="btn alt" data-wl="${esc(c.t)}" ${on?'aria-pressed="true"':''}>${on?'✓ ברשימת ההמתנה':'🔔 עדכנו אותי'}</button>`}</div></div></article>`}).join('')||'<p class="cempty">בקרוב יעלו כאן קורסים חדשים.</p>'}
+$('acMods').innerHTML=MODS.map((m,i)=>`<li><span class="n" style="--c:${m[0]}">${i+1}</span>${m[1]}<span class="lk" aria-label="נעול">🔒</span></li>`).join('')+`<li class="bonus"><span class="n" style="--c:var(--coral)">🎁</span>ערכת הדפסה: כרטיסיות, דפי עבודה ותעודה</li>`;
+$('acTracks').addEventListener('click',e=>{const b=e.target.closest('[data-tr]');if(!b)return;tr=tr===b.dataset.tr?'all':b.dataset.tr;drawTracks();drawGrid();$('acCourses').scrollIntoView({behavior:'smooth'})});
+
+/* נגן הווידאו */
+const P=$('acPlayer'),V=$('acpV');let back=null,cur=null;
+function play(id){const i=EPS.findIndex(e=>e.id===id),e=EPS[i];if(!e)return;cur=e;back=back||document.activeElement;
+ V.poster=`academy/img/${id}.jpg?v=1`;V.src=`academy/video/${id}.mp4?v=1`;
+ $('acpH').textContent=`פרק ${e.n}: ${e.t}`;$('acpD').textContent=e.d;$('acpL').innerHTML=e.take.map(x=>`<li>${x}</li>`).join('');
+ const nx=EPS[i+1];$('acpN').innerHTML=(nx?`<button type="button" class="btn warm" data-play="${nx.id}">לפרק ${nx.n} ←</button>`:`<button type="button" class="btn warm" data-wl="מסע חמשת החושים: הקורס המלא">לקורס המלא ←</button>`)+(e.file?`<a class="btn alt" href="${e.file}" target="_blank" rel="noopener" download>🖨️ דף הפעילות</a>`:'');
+ P.hidden=false;document.body.style.overflow='hidden';$('acpX').focus();V.play().catch(()=>{})}
+function closeP(){if(P.hidden)return;V.pause();V.removeAttribute('src');V.load();P.hidden=true;document.body.style.overflow='';if(back&&back.focus)back.focus();back=null}
+V.addEventListener('timeupdate',()=>{if(cur&&V.duration&&V.currentTime/V.duration>.85){const s=ld(K);if(!s.includes(cur.id)){s.push(cur.id);st(K,s);drawEps()}}});
+$('acpX').addEventListener('click',closeP);P.addEventListener('click',e=>{if(e.target===P)closeP()});
+
+/* רשימת המתנה: נרשמים עם הסכמה, ומקבלים קישור אישור למייל */
+const WL=$('acWl'),WF=$('wlF'),wok=$('wlok');let wname='',wback=null;
+function openWl(n){wname=n;wback=document.activeElement;if(!P.hidden)closeP();$('wlH').textContent=n;wok.textContent='';WL.hidden=false;document.body.style.overflow='hidden';$('wlN').focus()}
+function closeWl(){if(WL.hidden)return;WL.hidden=true;document.body.style.overflow='';if(wback&&wback.focus)wback.focus()}
+$('wlX').addEventListener('click',closeWl);WL.addEventListener('click',e=>{if(e.target===WL)closeWl()});
+WF.addEventListener('submit',async e=>{e.preventDefault();const n=$('wlN').value.trim(),m=$('wlE').value.trim();
+ if(!okMail(m)){wok.textContent='נא למלא כתובת מייל תקינה.';return}
+ if(!$('wlT').checked){wok.textContent='כדי להצטרף צריך לאשר את התקנון ומדיניות הפרטיות.';return}
+ const wl=ld(W);if(!wl.includes(wname)){wl.push(wname);st(W,wl)}drawGrid();
+ if(!(window.kbAuth&&kbAuth.enabled)){wok.textContent='משהו השתבש, נסו שוב בעוד רגע.';return}
+ const btn=WF.querySelector('button[type=submit]');btn.disabled=true;
+ const {error}=await kbAuth.magic(m,{terms:true,mkt:true,role:'אחר',interest:wname});btn.disabled=false;
+ wok.textContent=error?'לא הצלחנו לשלוח, נסו שוב בעוד דקה.':`תודה${n?' '+n:''}! 📬 שלחנו קישור אישור למייל. לחיצה עליו שומרת לכם מקום ברשימה.`});
+
+document.addEventListener('click',e=>{const p=e.target.closest('[data-play]');if(p){e.preventDefault();play(p.dataset.play);return}
+ const w=e.target.closest('[data-wl]');if(w){e.preventDefault();openWl(w.dataset.wl)}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeP();closeWl()}});
+drawTracks();drawEps();drawGrid();
 }
 
+}
 
 /* views: the home page is short; each area opens as its own screen */
-const VIEWS=['home','story','kits','freebies','club','year','free','faq'];
+const VIEWS=['home','story','kits','freebies','academy','club','year','free','faq'];
 const viewOf=h=>{h=(h||'').replace(/^#/,'');if(!h||h==='top')return 'home';if(VIEWS.includes(h))return h;const el=document.getElementById(h),pg=el&&el.closest('[data-page]');return pg?pg.dataset.page.split(' ')[0]:'home'};
 let curView=null;
 function showView(v,h,keep){const changed=v!==curView;curView=v;document.body.dataset.view=v;
