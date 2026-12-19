@@ -397,7 +397,7 @@ body.cart-open{overflow:hidden}
 /* hero extras */
 .hi{display:inline-flex;align-items:center;gap:10px;background:var(--paper);border-radius:999px;padding:5px 16px 5px 6px;box-shadow:0 4px 14px #6b553a1a;margin-bottom:18px;font-size:16px}
 .hi .av{width:40px;height:40px;border-radius:50%;background:var(--sky);overflow:hidden;display:block}
-.hi .av svg{display:none}.hi .av{background:var(--sky) url(img/duo-walk.webp?v=1) 22% 4%/330% auto no-repeat}
+.hi .av svg{display:none}.hi .av{background:#fdf1e3 url(img/teacher-front.svg?v=1) 50% 9.5%/215% auto no-repeat}
 .perks{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin:22px 0 0;padding:0;list-style:none;font-size:15px;color:#4d463e}
 .perks li{display:flex;align-items:center;gap:7px}
 .perks svg{width:22px;height:22px;fill:none;stroke:var(--sage);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -959,17 +959,49 @@ html.a-na .mqr{animation:none!important}
 #chat .cf button{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:var(--coral);color:#fff;font-size:18px;cursor:pointer;transform:scaleX(-1)}
 @media(max-width:600px){#chatb{width:62px;height:62px}#tbub{right:86px;bottom:24px}body.scrolled #tbub{bottom:88px}}
 @media(prefers-reduced-motion:reduce){#chatb,.tdot::after,#chatb.talk .tfc img{animation:none}}
-/* idea of the week */
-.tipw{padding-block:20px 60px}
-.tpc{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;background:linear-gradient(120deg,#fff,#eef7e6);border-radius:30px;padding:26px 30px 0;box-shadow:0 12px 34px #6b553a1c;overflow:hidden}
-.tpe{width:84px;height:84px;border-radius:26px;background:#fff;display:grid;place-items:center;font-size:44px;box-shadow:0 8px 20px #6b553a1f;align-self:start;animation:bob 3s ease-in-out infinite}
-.tpk{display:inline-block;background:var(--sun);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700}
-.tpc h2{margin:8px 0 6px;font-size:clamp(26px,3vw,36px)}.tpc p{color:var(--soft);max-width:44em}
-.tpm{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tpm span{background:#fff;border-radius:999px;padding:3px 12px;font-size:13.5px;color:var(--sage)}
-.tpa{display:flex;gap:10px;flex-wrap:wrap;padding-bottom:26px}
-.tpt{height:220px;align-self:end}
-.tpn{text-align:center;color:var(--soft);font-size:14.5px;margin:12px 0 0}
-@media(max-width:800px){.tpc{grid-template-columns:1fr;text-align:center;padding:22px 18px 0}.tpe{margin:auto}.tpm,.tpa{justify-content:center}.tpt{height:150px;margin:auto}}
+/* idea of the week: a stage */
+.tipw{padding-block:34px 50px;background:radial-gradient(circle at 85% 10%,#fff3c9 0,transparent 45%),radial-gradient(circle at 10% 90%,#e3f1d6 0,transparent 45%)}
+.tph{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.tpk{display:inline-flex;align-items:center;gap:6px;background:var(--sun);border-radius:999px;padding:7px 16px;font-size:16px;font-weight:800;box-shadow:0 6px 14px #f9c84666;animation:wig 5s ease-in-out infinite}
+.tpcd{background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;color:var(--sage);box-shadow:0 4px 12px #6b553a14}
+.tpc{position:relative;display:grid;grid-template-columns:250px 1fr;gap:10px 34px;background:linear-gradient(135deg,#fffdf7,#fff4e2 60%,#f1f8e8);border:3px solid #fff;border-radius:36px;padding:30px 34px 30px 30px;box-shadow:0 18px 46px #6b553a24;overflow:hidden}
+.tpc::before{content:"";position:absolute;inset:auto auto -60px -60px;width:220px;height:220px;border-radius:50%;background:#f9c84633}
+.tpc::after{content:"✦ ✧ ✦";position:absolute;top:16px;left:26px;color:#f2b52a;font-size:22px;letter-spacing:8px;animation:twk 2.4s ease-in-out infinite}
+@keyframes twk{50%{opacity:.35;transform:scale(.9)}}
+.tpst{position:relative;align-self:end;display:flex;flex-direction:column;align-items:center;margin-bottom:-30px}
+.tpsb{position:relative;background:#fff;border-radius:22px 22px 22px 6px;padding:12px 16px;font-size:15px;line-height:1.45;text-align:center;box-shadow:0 8px 22px #6b553a22;margin-bottom:10px;animation:vin .8s .3s cubic-bezier(.3,1.4,.5,1) both}
+.tpsb b{color:var(--coral);font-size:17px}
+.tpsb::after{content:"";position:absolute;bottom:-10px;right:40%;border:10px solid transparent;border-top-color:#fff;border-bottom:0}
+.tpt{height:300px;position:relative;z-index:1;animation:tsway 4s ease-in-out infinite;transform-origin:50% 100%}
+.tpg{position:absolute;bottom:26px;width:170px;height:26px;border-radius:50%;background:#8dbb5a44}
+.tpbody{position:relative;z-index:1}
+.tptl{display:flex;gap:16px;align-items:center}
+.tpe{flex:none;width:78px;height:78px;border-radius:24px;background:#fff;display:grid;place-items:center;font-size:42px;box-shadow:0 8px 20px #6b553a1f;animation:bob 3s ease-in-out infinite}
+.tpc h2{margin:0 0 8px;font-size:clamp(28px,3.4vw,42px);line-height:1.1}
+.tpm{display:flex;gap:8px;flex-wrap:wrap}.tpm span{background:#fff;border-radius:999px;padding:4px 12px;font-size:13.5px;color:var(--sage);box-shadow:0 2px 8px #6b553a10}
+.tpx{color:var(--ink,#3b3326);font-size:17.5px;line-height:1.65;margin:16px 0;max-width:42em}
+.tpcols{display:grid;grid-template-columns:1fr 1.25fr;gap:14px;margin-bottom:18px}
+.tpbox{background:#fff;border-radius:22px;padding:16px 18px;box-shadow:0 6px 18px #6b553a12}
+.tpbox h3{margin:0 0 10px;font-size:18px}.tpbox small{color:var(--soft);font-size:12.5px}
+.tpmat{list-style:none;margin:0 0 6px;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+.tpmat button{border:2px dashed #d9cbb3;background:#fffaf2;border-radius:999px;padding:5px 12px;font:600 14px Rubik,sans-serif;color:var(--sage);cursor:pointer;transition:.2s}
+.tpmat button[aria-pressed="true"]{border:2px solid #8dbb5a;background:#eef7e3;text-decoration:line-through;text-decoration-color:#8dbb5a99}
+.tpmat button[aria-pressed="true"]::before{content:"✓ ";color:#5b8f2e}
+.tpsteps{list-style:none;margin:0;padding:0;counter-reset:st;display:grid;gap:8px}
+.tpsteps li{counter-increment:st;display:flex;gap:10px;align-items:center;font-size:15px}
+.tpsteps li::before{content:counter(st);flex:none;width:28px;height:28px;border-radius:50%;background:var(--coral);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+.tpa{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tpdone{background:var(--leaf,#8dbb5a)!important;box-shadow:0 8px 18px #8dbb5a55}
+.tpdone.on{background:#5b8f2e!important}
+.tpwa{display:inline-flex;align-items:center;gap:6px;background:#25d366;color:#fff;border-radius:999px;padding:10px 16px;font-weight:700;text-decoration:none;box-shadow:0 6px 14px #25d36655}
+.tplink{border:0;background:none;color:var(--coral);font:700 15px Rubik,sans-serif;cursor:pointer;padding:8px 4px}
+.tpconf{position:absolute;inset:0;pointer-events:none;z-index:3}
+.tpconf i{position:absolute;top:-14px;left:var(--x);width:9px;height:14px;border-radius:2px;background:var(--c);opacity:0}
+.tpconf.go i{animation:cf 1.6s var(--d) ease-in forwards}
+@keyframes cf{0%{opacity:1;transform:translateY(0) rotate(var(--r))}100%{opacity:0;transform:translateY(520px) rotate(calc(var(--r) + 540deg))}}
+@media(max-width:860px){.tpc{grid-template-columns:1fr;padding:24px 18px}.tpst{order:2;flex-direction:row;align-items:flex-end;justify-content:center;gap:4px;margin:6px 0 -24px}.tpt{height:190px}.tpsb{font-size:14px;margin-bottom:60px}.tpsb::after{right:auto;left:-8px;bottom:14px;border:10px solid transparent;border-right-color:#fff;border-left:0}.tpg{bottom:22px}
+ .tpcols{grid-template-columns:1fr}.tpe{width:62px;height:62px;font-size:34px}.tpx{font-size:16px}.tpa .btn,.tpwa{flex:1 1 100%;justify-content:center;text-align:center}.tplink{margin:auto}}
+@media(prefers-reduced-motion:reduce){.tpk,.tpt,.tpe,.tpc::after{animation:none}}
 
 /* home v3: free first, calmer page */
 .hero .hduo{display:none!important}
@@ -992,16 +1024,25 @@ html.a-na .mqr{animation:none!important}
 @media(prefers-reduced-motion:reduce){.trduo img{animation:none}}
 
 /* teacher stands at the side (full figure, no circle) */
-#chatb{width:auto;height:190px;aspect-ratio:292/640;background:none!important;border-radius:0;box-shadow:none;outline:none;bottom:0;right:12px;padding:0;overflow:visible;animation:none;filter:drop-shadow(0 8px 10px #3a4a2a33);transform-origin:50% 100%;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+#chatb{width:auto;height:200px;aspect-ratio:200/460;background:none!important;border-radius:0;box-shadow:none;outline:none;bottom:0;right:12px;padding:0;overflow:visible;animation:none;filter:drop-shadow(0 8px 10px #3a4a2a33);transform-origin:50% 100%;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
 #chatb::before,#chatb.ping::before{content:none}
 #chatb:hover{transform:scale(1.06) rotate(-2deg)}
 #chatb:focus-visible{outline:3px solid var(--orange);outline-offset:4px;border-radius:12px}
 .tstand{position:absolute;inset:0;display:block;transform-origin:50% 100%;animation:tsway 3.6s ease-in-out infinite}
-.tstand img{width:100%;height:100%;display:block}
-.tstand .tblink{width:6.8%;height:3.4%;left:79.4%;top:24.5%}
+.tstand svg{width:100%;height:100%;display:block;overflow:visible}
+.tfc svg{width:100%;height:100%;display:block;background:#fdf1e3}
+.tlids{transform:scaleY(0);transform-box:fill-box;transform-origin:50% 40%}
+.tlids.on{animation:tlid .2s ease-in-out}
+@keyframes tlid{0%,100%{transform:scaleY(0)}45%,55%{transform:scaleY(1)}}
+.twave{transform-box:view-box;transform-origin:138px 186px}
+.twave.on{animation:twv 1.6s ease-in-out}
+@keyframes twv{0%,100%{transform:rotate(0)}15%,45%,75%{transform:rotate(-12deg)}30%,60%{transform:rotate(8deg)}}
+.tmouth{transform-box:fill-box;transform-origin:50% 0}
+#chatb.talk .tmouth,.tfc.talk .tmouth{animation:tmo .35s ease-in-out infinite}
+@keyframes tmo{50%{transform:scaleY(.55)}}
 @keyframes tsway{0%,100%{transform:rotate(0)}50%{transform:rotate(-2deg) translateY(-3px)}}
 #chatb.talk .tstand{animation:tsway .7s ease-in-out infinite}
-.ttag{position:absolute;bottom:52%;right:78%;white-space:nowrap;background:var(--coral);color:#fff;font:700 13px Rubik,sans-serif;padding:5px 11px;border-radius:999px 999px 4px 999px;box-shadow:0 4px 12px #e8673c55;animation:wig 4s ease-in-out infinite}
+.ttag{position:absolute;bottom:56%;right:84%;white-space:nowrap;background:var(--coral);color:#fff;font:700 13px Rubik,sans-serif;padding:5px 11px;border-radius:999px 999px 4px 999px;box-shadow:0 4px 12px #e8673c55;animation:wig 4s ease-in-out infinite}
 .ttag .tlive{background:#b6f5c8}
 #chatb.ping .ttag{animation:pls 1.6s ease-in-out 3,wig 4s ease-in-out infinite}
 #tbub{right:96px;bottom:150px;border-radius:20px 20px 4px 20px}
@@ -1081,6 +1122,9 @@ html.a-na .mqr{animation:none!important}
   </div>
 </section>
 <div class="cats" id="cats" role="group" aria-label="קטגוריות" data-page="none"></div>
+<section class="band tipw" data-page="home" aria-labelledby="tpH">
+  <div class="wrap tpw" id="tpw"></div>
+</section>
 <section class="band vid" data-page="home" aria-labelledby="vdH">
   <div class="wrap vdw">
     <div class="vdt">
@@ -1091,9 +1135,9 @@ html.a-na .mqr{animation:none!important}
     </div>
     <div class="vp" id="vp" role="region" aria-label="סרטון הסבר על קשת בגן">
       <div class="vst">
-        <div class="vs s0"><img class="vbg" src="img/hero.jpg?v=3" alt=""><img class="vt" src="img/teacher.webp?v=1" alt=""><div class="vbub">שלום! ברוכים הבאים<br><b>לקשת בגן</b> 🌈</div></div>
+        <div class="vs s0"><img class="vbg" src="img/hero.jpg?v=3" alt=""><img class="vt" src="img/teacher-front.svg?v=1" alt=""><div class="vbub">שלום! ברוכים הבאים<br><b>לקשת בגן</b> 🌈</div></div>
         <div class="vs s1"><div class="vcv"><img src="img/kits/hanukkah.jpg?v=11" alt=""><img src="img/kits/tubishvat.jpg?v=11" alt=""><img src="img/kits/abc2.jpg?v=11" alt=""></div><div class="vchips"><span>🎉 חגים</span><span>🍂 עונות</span><span>🔤 אותיות</span><span>🔢 מספרים</span><span>🏷️ שלטים</span></div></div>
-        <div class="vs s2"><div class="vgrid"><span><i>📋</i>מפגשים מוכנים</span><span><i>✏️</i>דפי עבודה</span><span><i>🎲</i>משחקים</span><span><i>🏅</i>תעודות</span></div><img class="vt sm" src="img/teacher.webp?v=1" alt=""></div>
+        <div class="vs s2"><div class="vgrid"><span><i>📋</i>מפגשים מוכנים</span><span><i>✏️</i>דפי עבודה</span><span><i>🎲</i>משחקים</span><span><i>🏅</i>תעודות</span></div><img class="vt sm" src="img/teacher-front.svg?v=1" alt=""></div>
         <div class="vs s3"><div class="vfree"><img src="img/free/color-animals.jpg?v=3" alt=""><img src="img/free/maze-easy.jpg?v=3" alt=""><img src="img/free/memory-game.jpg?v=3" alt=""></div><div class="vstamp">חינם!</div></div>
         <div class="vs s4"><div class="vtl"><span>🍎</span><span>🌿</span><span>🍂</span><span class="on">🕎<b>📍 החודש</b></span><span>🌳</span><span>🎭</span></div></div>
         <div class="vs s5"><div class="vsteps"><span><i>👆</i>בוחרים</span><span><i>🖨️</i>מדפיסים</span><span><i>🎨</i>מפעילים!</span></div><div class="vend"><a class="btn warm" href="#kits">לכל הערכות ←</a><a class="btn alt" href="#freebies">🎁 דפים חינמיים</a></div></div>
@@ -1120,9 +1164,6 @@ html.a-na .mqr{animation:none!important}
     <div class="mnt"><span class="mbadge" id="mnB">דצמבר</span><h2 id="mnH">מה מכינים <em>החודש</em> בגן?</h2><p>הערכות שמתאימות בדיוק לתקופה הזו, מוכנות להדפסה כבר היום.</p></div>
     <div class="mnc" id="mnC"></div>
   </div>
-</section>
-<section class="band tipw" data-page="home" aria-labelledby="tpH">
-  <div class="wrap tpw" id="tpw"></div>
 </section>
 
 
@@ -1767,10 +1808,10 @@ $('cartb').addEventListener('click',openCart);
  bar.innerHTML=D.map((d,n)=>`<button type="button" aria-label="פרק ${n+1}: ${d[3]}"><i></i></button>`).join('');
  if(ch)ch.innerHTML=D.map((d,n)=>`<li><button type="button" data-vs="${n}"><i>${d[2]}</i>${d[3]}</button></li>`).join('');
  const segs=[...bar.children];let t=0,cur=-1,playing=false,last=0,voice=null,talk=false;
- const pickV=()=>{const vs=(window.speechSynthesis?.getVoices()||[]).filter(v=>/^(he|iw)/i.test(v.lang));voice=vs.find(v=>/carmit|hila|female|נקבה/i.test(v.name))||vs.find(v=>!/asaf|male|avri/i.test(v.name))||vs[0]||null};if(window.speechSynthesis){pickV();speechSynthesis.onvoiceschanged=pickV}
+ const pickV=()=>{const vs=(window.speechSynthesis?.getVoices()||[]).filter(v=>/^(he|iw)/i.test(v.lang));const fem=v=>/carmit|hila|female|נקבה|x-heb/i.test(v.name+' '+(v.voiceURI||''))&&!/asaf|avri|\bmale|זכר/i.test(v.name);voice=vs.find(v=>fem(v)&&/natural|online|enhanced|premium/i.test(v.name))||vs.find(fem)||null};if(window.speechSynthesis){pickV();speechSynthesis.onvoiceschanged=pickV}
  const mus=new Audio('audio/video-music.mp3');mus.preload='none';const MV=.24,duck=on=>{mus.volume=on?MV*.45:MV};mus.volume=MV;let vo=null;
  const stopVoice=()=>{if(vo){vo.onended=null;vo.pause();vo=null}window.speechSynthesis?.cancel();duck(false)};
- const tts=n=>{if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(D[n][1]);u.lang='he-IL';if(voice)u.voice=voice;u.rate=1;u.pitch=1.12;u.onend=()=>duck(false);duck(true);speechSynthesis.speak(u)};
+ const tts=n=>{if(!window.speechSynthesis||!voice)return;/* only a woman's voice; otherwise captions + music */const u=new SpeechSynthesisUtterance(D[n][1]);u.lang='he-IL';u.voice=voice;u.rate=.94;u.pitch=1.04;u.volume=.95;u.onend=()=>duck(false);duck(true);speechSynthesis.speak(u)};
  const speak=n=>{stopVoice();if(!talk)return;const a=new Audio(`audio/vo-${n+1}.mp3`);vo=a;let fell=false;const fb=()=>{if(fell||vo!==a)return;fell=true;vo=null;tts(n)};a.onerror=fb;a.onended=()=>duck(false);duck(true);a.play().catch(fb)};
  const music=on=>{if(on&&talk){if(Math.abs(mus.currentTime-t)>.4)try{mus.currentTime=t}catch(e){}mus.play().catch(()=>{})}else mus.pause()};
  const show=n=>{if(n===cur)return;cur=n;S.forEach((s,i)=>{s.classList.remove('on');if(i===n){void s.offsetWidth;s.classList.add('on')}});cap.textContent=D[n][1];ch?.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===n));if(playing)speak(n)};
@@ -1977,21 +2018,22 @@ addEventListener('DOMContentLoaded',()=>{const A=window.kbAuth;if(!A||!A.enabled
  spin.onclick=async()=>{if(busy)return;busy=true;spin.disabled=true;msg.textContent='מסובבים…';
   const {data,error}=await A.sb.rpc('spin_wheel');const r=data&&data[0];
   if(error||!r){msg.textContent='משהו השתבש, נסי שוב בעוד רגע';busy=false;spin.disabled=false;return}
-  if(r.status==='wait'){msg.innerHTML=`כבר סובבת 💛 הסיבוב הבא שלך: <b>${new Date(r.next_at).toLocaleDateString('he-IL')}</b>`;busy=false;return}
+  if(r.status==='wait'){try{localStorage.setItem(NK,new Date(r.next_at).getTime())}catch(e){}msg.innerHTML=`כבר סובבת 💛 הסיבוב הבא שלך: <b>${new Date(r.next_at).toLocaleDateString('he-IL')}</b>`;busy=false;return}
   if(r.status==='marketing'||r.status==='login'||r.status==='profile'){busy=false;await state();return}
   if(r.status==='closed'){msg.textContent='הגלגל סגור כרגע. נעדכן כשייפתח שוב!';busy=false;return}
   const n=cfg.prizes.length,a=360/n,jit=(Math.random()-.5)*a*.6;rot+=360*6+((360-(r.idx*a+a/2)-rot%360)+360)%360+jit;
   svg.style.transform=`rotate(${rot}deg)`;
-  setTimeout(()=>{conf();busy=false;
+  try{localStorage.setItem(NK,Date.now()+(cfg.every_days||30)*864e5)}catch(e){}setTimeout(()=>{conf();busy=false;
    msg.innerHTML=`<div class="wwin">🎉 זכית ב<b>${esc(r.prize)}</b>!${r.code?`<b class="code">${esc(r.code)}</b><small>קוד אישי לשימוש אחד · בתוקף עד ${new Date(r.expires_at).toLocaleDateString('he-IL')}</small><br><button type="button" class="btn warm" data-wuse="${esc(r.code)}">לשימוש בסל</button><button type="button" class="btn alt" data-wcp="${esc(r.code)}">העתקה</button>`:''}</div>`},matchMedia('(prefers-reduced-motion: reduce)').matches?50:5400)};
  msg.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
   if(t.hasAttribute('data-wl')){close();openAcct()}
   else if(t.hasAttribute('data-wm')){t.disabled=true;try{await A.setMarketing(true);await state()}catch(x){t.disabled=false}}
   else if(t.dataset.wcp){navigator.clipboard?.writeText(t.dataset.wcp);t.textContent='הועתק ✓'}
   else if(t.dataset.wuse){close();$('coupon').value=t.dataset.wuse;openCart();say('הקוד הוכנס לסל. מוסיפים ערכות ולוחצים "הפעלה" 🎁')}});
- const AK2='kb-wheel-seen',autoOpen=()=>{let last=0;try{last=+localStorage.getItem(AK2)||0}catch(e){}if(Date.now()-last<2*864e5)return;
+ const NK='kb-wheel-next',autoOpen=()=>{let next=0,seen=0;try{next=+localStorage.getItem(NK)||0;seen=sessionStorage.getItem('kb-wheel-sess')}catch(e){}
+  if(seen||Date.now()<next)return;
   setTimeout(()=>{const busyUI=document.querySelector('#pvw:not([hidden]),#sbox:not([hidden]),#inst.on')||document.body.matches('.cart-open,.acct-open');if(busyUI||!mod.hidden)return;
-   try{localStorage.setItem(AK2,Date.now())}catch(e){}open()},2500)};
+   try{sessionStorage.setItem('kb-wheel-sess',1)}catch(e){}open()},1200)};
  fab.onclick=open;$('wx').onclick=close;mod.addEventListener('click',e=>{if(e.target===mod)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!mod.hidden)close()});
  document.addEventListener('click',e=>{if(e.target.closest('[data-wheel]')){e.preventDefault();if(cfg)open()}});
  A.sb.from('site_settings').select('value').eq('key','wheel').maybeSingle().then(({data})=>{if(data&&data.value&&data.value.enabled&&(data.value.prizes||[]).length){cfg=data.value;fab.hidden=false;document.body.classList.add('wheel-on');autoOpen()}});
@@ -2034,10 +2076,10 @@ showView(viewOf(location.hash),location.hash);
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 
-<button id="chatb" type="button" data-chat aria-label="פתיחת העוזרת האישית: הגננת של קשת בגן"><span class="tstand" aria-hidden="true"><img src="img/teacher.webp?v=1" alt=""><i class="tblink"></i></span><span class="ttag" aria-hidden="true"><i class="tlive"></i> שאלו אותי</span></button>
+<button id="chatb" type="button" data-chat aria-label="פתיחת העוזרת האישית: הגננת של קשת בגן"><span class="tstand" aria-hidden="true"><svg viewBox="0 0 200 460"><ellipse cx="100" cy="452" rx="56" ry="7" fill="#2e4a1c" opacity=".15"/> <path d="M78 360h17v66H80z" fill="#f4c19c"/><path d="M105 360h17l-2 66h-15z" fill="#f9d3b4"/> <path d="M70 424c0-5 6-8 14-8h12c3 0 5 3 5 7v10c0 4-3 6-7 6H74c-5 0-6-4-4-15z" fill="#fff" stroke="#ddd5ca" stroke-width="1.5"/> <path d="M104 416h12c8 0 14 3 14 8 2 11 1 15-4 15h-20c-4 0-6-2-6-6v-10c0-4 1-7 4-7z" fill="#fff" stroke="#ddd5ca" stroke-width="1.5"/> <path d="M80 427l3 7M87 427l3 7M112 427l-3 7M119 427l-3 7" stroke="#33302b" stroke-width="2.2" stroke-linecap="round"/> <path d="M64 182c-12 14-18 52-20 92" stroke="#e6d3b6" stroke-width="22" stroke-linecap="round" fill="none"/> <path d="M64 182c-12 14-18 52-20 92" stroke="#fbefe0" stroke-width="19" stroke-linecap="round" fill="none"/> <circle cx="44" cy="284" r="10" fill="#f4c19c"/> <path d="M58 186c4-14 20-22 42-22s38 8 42 22l2 40H56z" fill="#fbefe0" stroke="#e6d3b6" stroke-width="1.5"/> <path d="M88 166q12 12 24 0" fill="none" stroke="#e6d3b6" stroke-width="2"/> <path d="M72 206h56l24 162c-30 12-74 12-104 0z" fill="#2f50a6"/> <path d="M100 206h28l24 162c-14 6-30 8-46 9z" fill="#28469a"/> <path d="M76 206v-34h8v34zM116 206v-34h8v34z" fill="#2f50a6"/> <circle cx="80" cy="207" r="4" fill="#f2b52a"/><circle cx="120" cy="207" r="4" fill="#f2b52a"/> <g stroke-linecap="round" stroke-width="5"><path d="M89 252v-16" stroke="#f2b52a"/><path d="M96 252v-19" stroke="#e8673c"/><path d="M103 252v-15" stroke="#a8d8ea"/><path d="M110 252v-18" stroke="#8dbb5a"/></g> <rect x="82" y="246" width="36" height="28" rx="7" fill="#4566bd"/> <path d="M82 252h36" stroke="#3a59ad" stroke-width="2"/> <rect x="118" y="300" width="22" height="22" rx="6" fill="#4566bd" transform="rotate(-6 129 311)"/> <g class="twave"> <path d="M138 186c12-8 22-28 28-54" stroke="#e6d3b6" stroke-width="22" stroke-linecap="round" fill="none"/> <path d="M138 186c12-8 22-28 28-54" stroke="#fbefe0" stroke-width="19" stroke-linecap="round" fill="none"/> <g fill="#f9d3b4"><ellipse cx="169" cy="118" rx="11" ry="12"/><rect x="160" y="98" width="5.5" height="16" rx="2.7"/><rect x="166" y="95" width="5.5" height="18" rx="2.7"/><rect x="172" y="97" width="5.5" height="17" rx="2.7"/><rect x="177.5" y="104" width="5" height="14" rx="2.5" transform="rotate(25 180 111)"/></g> </g> <path d="M91 148h18v20c-6 4-12 4-18 0z" fill="#efb790"/> <path d="M54 112c-4-40 18-64 46-64s50 24 46 64c-2 18-4 32-10 40l-6-36H70l-6 36c-6-8-8-22-10-40z" fill="#7a4a22"/> <circle cx="100" cy="44" r="21" fill="#6b3f1c"/><path d="M86 40q14-12 28 0" stroke="#8a5a2e" stroke-width="3.5" fill="none" stroke-linecap="round"/> <circle cx="61" cy="118" r="8" fill="#efb790"/><circle cx="139" cy="118" r="8" fill="#efb790"/> <circle cx="61" cy="131" r="4.6" fill="none" stroke="#f2b52a" stroke-width="2.4"/><circle cx="139" cy="131" r="4.6" fill="none" stroke="#f2b52a" stroke-width="2.4"/> <ellipse cx="100" cy="114" rx="39" ry="41" fill="#f9d3b4"/> <path d="M60 108c0-30 18-48 42-48 26 0 40 18 40 44-8-14-22-22-40-22-6 10-18 18-34 20-4 1-6 3-8 6z" fill="#8a5a2e"/> <path d="M140 100c6 14 6 30-2 42" stroke="#7a4a22" stroke-width="5" fill="none" stroke-linecap="round"/> <path d="M62 104c-4 14-2 28 4 36" stroke="#7a4a22" stroke-width="5" fill="none" stroke-linecap="round"/> <path d="M77 101q8-5 15 0M108 101q7-5 15 0" stroke="#6b3f1c" stroke-width="2.4" fill="none" stroke-linecap="round"/> <g class="eyes"><ellipse cx="85" cy="117" rx="5.2" ry="6.6" fill="#2b2420"/><ellipse cx="115" cy="117" rx="5.2" ry="6.6" fill="#2b2420"/> <circle cx="86.8" cy="114.6" r="1.9" fill="#fff"/><circle cx="116.8" cy="114.6" r="1.9" fill="#fff"/></g> <g class="tlids" fill="#f9d3b4"><ellipse cx="85" cy="117" rx="6.6" ry="8"/><ellipse cx="115" cy="117" rx="6.6" ry="8"/><path d="M79 119q6 4 12 0M109 119q6 4 12 0" stroke="#2b2420" stroke-width="2" fill="none" stroke-linecap="round"/></g> <ellipse cx="74" cy="131" rx="7.5" ry="4.8" fill="#f2a68a" opacity=".6"/><ellipse cx="126" cy="131" rx="7.5" ry="4.8" fill="#f2a68a" opacity=".6"/> <path d="M98 125q2 3 4 0" stroke="#d99a7a" stroke-width="2" fill="none" stroke-linecap="round"/> <path class="tmouth" d="M89 136q11 11 22 0q-11 4-22 0z" fill="#c75a45" stroke="#2b2420" stroke-width="2.2" stroke-linejoin="round"/></svg></span><span class="ttag" aria-hidden="true"><i class="tlive"></i> שאלו אותי</span></button>
 <div id="tbub" hidden><button type="button" class="tbx" aria-label="סגירה">×</button><span id="tbubt"></span></div>
 <div id="chat" role="dialog" aria-label="העוזרת האישית של קשת בגן">
-  <div class="ch"><span class="av"><span class="tfc" aria-hidden="true"><img src="img/teacher-face.webp?v=1" alt=""><i class="tblink"></i></span></span><div><b>הגננת של קשת בגן</b><small><i class="tlive"></i> העוזרת האישית שלך · מחוברת</small></div><button type="button" id="chatx" aria-label="סגירה">×</button></div>
+  <div class="ch"><span class="av"><span class="tfc" aria-hidden="true"><svg viewBox="52 50 96 96"><ellipse cx="100" cy="452" rx="56" ry="7" fill="#2e4a1c" opacity=".15"/> <path d="M78 360h17v66H80z" fill="#f4c19c"/><path d="M105 360h17l-2 66h-15z" fill="#f9d3b4"/> <path d="M70 424c0-5 6-8 14-8h12c3 0 5 3 5 7v10c0 4-3 6-7 6H74c-5 0-6-4-4-15z" fill="#fff" stroke="#ddd5ca" stroke-width="1.5"/> <path d="M104 416h12c8 0 14 3 14 8 2 11 1 15-4 15h-20c-4 0-6-2-6-6v-10c0-4 1-7 4-7z" fill="#fff" stroke="#ddd5ca" stroke-width="1.5"/> <path d="M80 427l3 7M87 427l3 7M112 427l-3 7M119 427l-3 7" stroke="#33302b" stroke-width="2.2" stroke-linecap="round"/> <path d="M64 182c-12 14-18 52-20 92" stroke="#e6d3b6" stroke-width="22" stroke-linecap="round" fill="none"/> <path d="M64 182c-12 14-18 52-20 92" stroke="#fbefe0" stroke-width="19" stroke-linecap="round" fill="none"/> <circle cx="44" cy="284" r="10" fill="#f4c19c"/> <path d="M58 186c4-14 20-22 42-22s38 8 42 22l2 40H56z" fill="#fbefe0" stroke="#e6d3b6" stroke-width="1.5"/> <path d="M88 166q12 12 24 0" fill="none" stroke="#e6d3b6" stroke-width="2"/> <path d="M72 206h56l24 162c-30 12-74 12-104 0z" fill="#2f50a6"/> <path d="M100 206h28l24 162c-14 6-30 8-46 9z" fill="#28469a"/> <path d="M76 206v-34h8v34zM116 206v-34h8v34z" fill="#2f50a6"/> <circle cx="80" cy="207" r="4" fill="#f2b52a"/><circle cx="120" cy="207" r="4" fill="#f2b52a"/> <g stroke-linecap="round" stroke-width="5"><path d="M89 252v-16" stroke="#f2b52a"/><path d="M96 252v-19" stroke="#e8673c"/><path d="M103 252v-15" stroke="#a8d8ea"/><path d="M110 252v-18" stroke="#8dbb5a"/></g> <rect x="82" y="246" width="36" height="28" rx="7" fill="#4566bd"/> <path d="M82 252h36" stroke="#3a59ad" stroke-width="2"/> <rect x="118" y="300" width="22" height="22" rx="6" fill="#4566bd" transform="rotate(-6 129 311)"/> <g class="twave"> <path d="M138 186c12-8 22-28 28-54" stroke="#e6d3b6" stroke-width="22" stroke-linecap="round" fill="none"/> <path d="M138 186c12-8 22-28 28-54" stroke="#fbefe0" stroke-width="19" stroke-linecap="round" fill="none"/> <g fill="#f9d3b4"><ellipse cx="169" cy="118" rx="11" ry="12"/><rect x="160" y="98" width="5.5" height="16" rx="2.7"/><rect x="166" y="95" width="5.5" height="18" rx="2.7"/><rect x="172" y="97" width="5.5" height="17" rx="2.7"/><rect x="177.5" y="104" width="5" height="14" rx="2.5" transform="rotate(25 180 111)"/></g> </g> <path d="M91 148h18v20c-6 4-12 4-18 0z" fill="#efb790"/> <path d="M54 112c-4-40 18-64 46-64s50 24 46 64c-2 18-4 32-10 40l-6-36H70l-6 36c-6-8-8-22-10-40z" fill="#7a4a22"/> <circle cx="100" cy="44" r="21" fill="#6b3f1c"/><path d="M86 40q14-12 28 0" stroke="#8a5a2e" stroke-width="3.5" fill="none" stroke-linecap="round"/> <circle cx="61" cy="118" r="8" fill="#efb790"/><circle cx="139" cy="118" r="8" fill="#efb790"/> <circle cx="61" cy="131" r="4.6" fill="none" stroke="#f2b52a" stroke-width="2.4"/><circle cx="139" cy="131" r="4.6" fill="none" stroke="#f2b52a" stroke-width="2.4"/> <ellipse cx="100" cy="114" rx="39" ry="41" fill="#f9d3b4"/> <path d="M60 108c0-30 18-48 42-48 26 0 40 18 40 44-8-14-22-22-40-22-6 10-18 18-34 20-4 1-6 3-8 6z" fill="#8a5a2e"/> <path d="M140 100c6 14 6 30-2 42" stroke="#7a4a22" stroke-width="5" fill="none" stroke-linecap="round"/> <path d="M62 104c-4 14-2 28 4 36" stroke="#7a4a22" stroke-width="5" fill="none" stroke-linecap="round"/> <path d="M77 101q8-5 15 0M108 101q7-5 15 0" stroke="#6b3f1c" stroke-width="2.4" fill="none" stroke-linecap="round"/> <g class="eyes"><ellipse cx="85" cy="117" rx="5.2" ry="6.6" fill="#2b2420"/><ellipse cx="115" cy="117" rx="5.2" ry="6.6" fill="#2b2420"/> <circle cx="86.8" cy="114.6" r="1.9" fill="#fff"/><circle cx="116.8" cy="114.6" r="1.9" fill="#fff"/></g> <g class="tlids" fill="#f9d3b4"><ellipse cx="85" cy="117" rx="6.6" ry="8"/><ellipse cx="115" cy="117" rx="6.6" ry="8"/><path d="M79 119q6 4 12 0M109 119q6 4 12 0" stroke="#2b2420" stroke-width="2" fill="none" stroke-linecap="round"/></g> <ellipse cx="74" cy="131" rx="7.5" ry="4.8" fill="#f2a68a" opacity=".6"/><ellipse cx="126" cy="131" rx="7.5" ry="4.8" fill="#f2a68a" opacity=".6"/> <path d="M98 125q2 3 4 0" stroke="#d99a7a" stroke-width="2" fill="none" stroke-linecap="round"/> <path class="tmouth" d="M89 136q11 11 22 0q-11 4-22 0z" fill="#c75a45" stroke="#2b2420" stroke-width="2.2" stroke-linejoin="round"/></svg></span></span><div><b>הגננת של קשת בגן</b><small><i class="tlive"></i> העוזרת האישית שלך · מחוברת</small></div><button type="button" id="chatx" aria-label="סגירה">×</button></div>
   <div class="cb" id="chatbody" aria-live="polite"></div>
   <div class="qs" id="chatqs"></div>
   <form class="cf" id="chatf" autocomplete="off"><input id="chatin" maxlength="200" placeholder="כתבו לי שאלה… למשל: ערכה לגיל 4" aria-label="שאלה לעוזרת"><button type="submit" aria-label="שליחה">➤</button></form>
@@ -2051,25 +2093,36 @@ const KB=()=>window.KB||{kits:[],FREE:[],MONTHS:[[]]},E=t=>String(t??'').replace
 const HM=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'],M=new Date().getMonth();
 /* ideas of the week: one new idea every week, for the garden and for home */
 const TIPS=[
- ['🍂','ציד עלים בחצר','יוצאים לחצר עם סלסלה, אוספים עלים וממיינים לפי צבע וגודל. בסוף מדביקים על דף ויוצרים "עץ של הגן".','3–6','חוקרים את הטבע'],
- ['🔤','אות השבוע','בוחרים אות, והילדים מחפשים בגן (או בבית) חפצים שמתחילים בה ומניחים אותם על שטיח אחד. סופרים יחד כמה מצאנו.','4–6','אותיות בעברית'],
- ['🔢','ספירה בתנועה','מרימים כרטיס עם מספר, והילדים קופצים, מוחאים כפיים או צועדים בדיוק כמה פעמים. מתרגלים מספרים וגם משחררים אנרגיה.','3–6','לומדים מספרים'],
- ['😊','מד רגשות של בוקר','תולים לוח עם פרצופים (שמח, עצוב, כועס, עייף). כל ילד מצמיד אטב לפרצוף שמתאים לו היום, ומדברים על זה במפגש.','3–6','רגשות'],
- ['🎨','קסם בשקית','שמים שתי טיפות גואש בצבעים שונים בשקית ניילון סגורה היטב. הילדים לוחצים ומגלים איך נולד צבע חדש, בלי לכלוך.','3–5','צבעים וצורות'],
- ['🌱','גינה בצנצנת','מניחים פולי שעועית על צמר גפן רטוב בצנצנת שקופה. כל בוקר מסתכלים ומודדים בכפות ידיים כמה הצמח גדל.','3–6','ט״ו בשבט'],
- ['🧩','מה חסר?','מניחים 5 חפצים על מגש, מכסים במטפחת ומוציאים אחד. מי יגלה מה נעלם? משחק מעולה לזיכרון ולריכוז.','4–6','הכנה לכיתה א׳'],
- ['💛','מחמאה לחבר','יושבים במעגל ומעבירים כדור. מי שמקבל אומר משהו טוב לחבר שלידו. נגמר תמיד בחיוכים.','3–6','ערכת מחמאות'],
- ['⭐','כוכב השבוע','ילד אחד מביא מהבית 3 תמונות או חפצים ומספר עליהם לחברים. כולם שואלים שאלה אחת. מחזק ביטחון ושפה.','3–6','כוכב השבוע'],
- ['🔺','ציד צורות','מסתובבים בגן ומחפשים עיגולים, ריבועים ומשולשים: שעון, חלון, גג. מצלמים או מציירים כל צורה שמצאנו.','3–5','צבעים וצורות'],
- ['📖','סוף אחר לסיפור','קוראים סיפור מוכר ועוצרים רגע לפני הסוף. כל ילד ממציא סוף חדש, ואפשר לצייר אותו.','4–6','אותיות בעברית'],
- ['✂️','פסיפס ראשון','גוזרים פסי נייר צבעוני רחבים לחתיכות קטנות ומדביקים בתוך צורה גדולה. מחזק את שרירי היד לקראת כתיבה.','3–5','הכנה לכיתה א׳']];
+ ['🍂','ציד עלים בחצר','יוצאים לחצר עם סלסלה, אוספים עלים וממיינים לפי צבע וגודל. בסוף מדביקים על דף ויוצרים "עץ של הגן".','3–6','חוקרים את הטבע','סלסלה או שקית|דף גדול|דבק','יוצאים לחצר ואוספים עלים|ממיינים לפי צבע וגודל|מדביקים ויוצרים "עץ של הגן"'],
+ ['🔤','אות השבוע','בוחרים אות, והילדים מחפשים בגן (או בבית) חפצים שמתחילים בה ומניחים אותם על שטיח אחד. סופרים יחד כמה מצאנו.','4–6','אותיות בעברית','כרטיס עם האות|שטיח או סדין','מציגים את האות ומשמיעים את הצליל|כל ילד מחפש חפץ שמתחיל בה|סופרים יחד מה מצאנו'],
+ ['🔢','ספירה בתנועה','מרימים כרטיס עם מספר, והילדים קופצים, מוחאים כפיים או צועדים בדיוק כמה פעמים. מתרגלים מספרים וגם משחררים אנרגיה.','3–6','לומדים מספרים','כרטיסי מספרים 1–10','מרימים כרטיס עם מספר|קופצים או מוחאים כפיים בדיוק כמה פעמים|מחליפים תפקידים: ילד מרים כרטיס'],
+ ['😊','מד רגשות של בוקר','תולים לוח עם פרצופים (שמח, עצוב, כועס, עייף). כל ילד מצמיד אטב לפרצוף שמתאים לו היום, ומדברים על זה במפגש.','3–6','רגשות','לוח עם 4 פרצופים|אטבי כביסה עם שמות','תולים את הלוח בכניסה לגן|כל ילד מצמיד אטב לפרצוף שלו|מדברים על הרגשות במפגש'],
+ ['🎨','קסם בשקית','שמים שתי טיפות גואש בצבעים שונים בשקית ניילון סגורה היטב. הילדים לוחצים ומגלים איך נולד צבע חדש, בלי לכלוך.','3–5','צבעים וצורות','שקיות זיפלוק|גואש ב־2 צבעים|נייר דבק','שמים 2 טיפות צבע בשקית|סוגרים היטב ומדביקים לשולחן|לוחצים ומגלים צבע חדש'],
+ ['🌱','גינה בצנצנת','מניחים פולי שעועית על צמר גפן רטוב בצנצנת שקופה. כל בוקר מסתכלים ומודדים בכפות ידיים כמה הצמח גדל.','3–6','ט״ו בשבט','צנצנת שקופה|צמר גפן|פולי שעועית','מרטיבים צמר גפן ומניחים בצנצנת|שמים פולים ליד הדופן|כל בוקר מסתכלים ומודדים'],
+ ['🧩','מה חסר?','מניחים 5 חפצים על מגש, מכסים במטפחת ומוציאים אחד. מי יגלה מה נעלם? משחק מעולה לזיכרון ולריכוז.','4–6','הכנה לכיתה א׳','מגש|5 חפצים קטנים|מטפחת','מניחים 5 חפצים ומסתכלים יחד|מכסים ומוציאים חפץ אחד|מי מגלה מה נעלם?'],
+ ['💛','מחמאה לחבר','יושבים במעגל ומעבירים כדור. מי שמקבל אומר משהו טוב לחבר שלידו. נגמר תמיד בחיוכים.','3–6','ערכת מחמאות','כדור רך','יושבים במעגל|מעבירים את הכדור לחבר|אומרים לו משהו טוב'],
+ ['⭐','כוכב השבוע','ילד אחד מביא מהבית 3 תמונות או חפצים ומספר עליהם לחברים. כולם שואלים שאלה אחת. מחזק ביטחון ושפה.','3–6','כוכב השבוע','3 תמונות או חפצים מהבית|כיסא מיוחד','בוחרים את כוכב השבוע|הוא מספר על מה שהביא|כל חבר שואל שאלה אחת'],
+ ['🔺','ציד צורות','מסתובבים בגן ומחפשים עיגולים, ריבועים ומשולשים: שעון, חלון, גג. מצלמים או מציירים כל צורה שמצאנו.','3–5','צבעים וצורות','כרטיסי צורות|טלפון לצילום או דף','מכירים עיגול, ריבוע ומשולש|מחפשים את הצורות בגן|מצלמים או מציירים כל צורה'],
+ ['📖','סוף אחר לסיפור','קוראים סיפור מוכר ועוצרים רגע לפני הסוף. כל ילד ממציא סוף חדש, ואפשר לצייר אותו.','4–6','אותיות בעברית','ספר מוכר|דפים וצבעים','קוראים את הסיפור יחד|עוצרים רגע לפני הסוף|כל ילד ממציא ומצייר סוף חדש'],
+ ['✂️','פסיפס ראשון','גוזרים פסי נייר צבעוני רחבים לחתיכות קטנות ומדביקים בתוך צורה גדולה. מחזק את שרירי היד לקראת כתיבה.','3–5','הכנה לכיתה א׳','נייר צבעוני|מספריים בטיחותיים|דבק|דף עם צורה','גוזרים פסים לחתיכות קטנות|מורחים דבק בתוך הצורה|מדביקים ויוצרים פסיפס']];
 const week=Math.floor((Date.now()-Date.UTC(2026,0,4))/6048e5),TIP=TIPS[((week%TIPS.length)+TIPS.length)%TIPS.length];
 const kitByName=n=>KB().kits.findIndex(k=>k.t===n);
-{const W=$('tpw');if(W){const ki=kitByName(TIP[4]),k=KB().kits[ki];
- W.innerHTML=`<div class="tpc"><span class="tpe" aria-hidden="true">${TIP[0]}</span><div><span class="tpk">💡 רעיון השבוע · מתחלף כל שבוע</span><h2 id="tpH">${E(TIP[1])}</h2><p>${E(TIP[2])}</p><div class="tpm"><span>מתאים לגילאי ${TIP[3]}</span><span>בגן ובבית</span></div>
- <div class="tpa">${k?`<button type="button" class="btn" data-tk="${ki}">הערכה שמתאימה: ${E(k.t)} ←</button>`:''}<button type="button" class="btn alt" data-chat-ask="רעיון לפעילות">עוד רעיונות מהגננת 💬</button></div></div>
- <img class="tpt" src="img/teacher.webp?v=1" alt="" loading="lazy"></div><p class="tpn">חוזרים בשבוע הבא? יחכה כאן רעיון חדש 🌈</p>`;
- W.addEventListener('click',e=>{const t=e.target.closest('[data-tk]');if(t){KB().goK(+t.dataset.tk);return}const a=e.target.closest('[data-chat-ask]');if(a){open();ask(a.dataset.chatAsk)}})}}
+{const W=$('tpw');if(W){const ki=kitByName(TIP[4]),k=KB().kits[ki],mats=(TIP[5]||'').split('|').filter(Boolean),steps=(TIP[6]||'').split('|').filter(Boolean);
+ const left=7-new Date().getDay(),DK='kb-tip-done-'+week;let done=false;try{done=localStorage.getItem(DK)}catch(e){}
+ const share=encodeURIComponent(`💡 רעיון לפעילות בגן מקשת בגן: ${TIP[1]}\n${TIP[2]}\nhttps://keshetbagan.online/`);
+ W.innerHTML=`<div class="tph"><span class="tpk">💡 רעיון השבוע מהגננת</span><span class="tpcd">⏳ רעיון חדש בעוד ${left===1?'יום אחד':left+' ימים'}</span></div>
+ <div class="tpc"><div class="tpst" aria-hidden="true"><div class="tpsb">השבוע אני ממליצה על<br><b>${E(TIP[1])}</b> ${TIP[0]}</div><img class="tpt" src="img/teacher-front.svg?v=1" alt="" loading="lazy"><i class="tpg"></i></div>
+ <div class="tpbody"><div class="tptl"><span class="tpe" aria-hidden="true">${TIP[0]}</span><div><h2 id="tpH">${E(TIP[1])}</h2><div class="tpm"><span>👧 גילאי ${TIP[3]}</span><span>⏱️ 15–20 דקות</span><span>🏡 בגן ובבית</span></div></div></div>
+ <p class="tpx">${E(TIP[2])}</p>
+ <div class="tpcols">${mats.length?`<div class="tpbox"><h3>🧺 מה צריך?</h3><ul class="tpmat">${mats.map(m=>`<li><button type="button" aria-pressed="false">${E(m)}</button></li>`).join('')}</ul><small>לחצו על מה שכבר הכנתם ✓</small></div>`:''}
+ ${steps.length?`<div class="tpbox"><h3>👣 איך עושים?</h3><ol class="tpsteps">${steps.map(x=>`<li>${E(x)}</li>`).join('')}</ol></div>`:''}</div>
+ <div class="tpa"><button type="button" class="btn tpdone${done?' on':''}" aria-pressed="${!!done}">${done?'🎉 כל הכבוד! עשינו השבוע':'✋ עשינו את זה!'}</button>${k?`<button type="button" class="btn alt" data-tk="${ki}">הערכה שמתאימה: ${E(k.t)} ←</button>`:''}
+ <a class="tpwa" href="https://wa.me/?text=${share}" target="_blank" rel="noopener">שתפו גננת חברה 💬</a><button type="button" class="tplink" data-chat-ask="רעיון לפעילות">עוד רעיונות מהגננת ←</button></div></div>
+ <div class="tpconf" aria-hidden="true"></div></div>`;
+ const conf=()=>{const c=W.querySelector('.tpconf');c.innerHTML=Array.from({length:28},(_,i)=>`<i style="--x:${Math.random()*100}%;--d:${(Math.random()*.6).toFixed(2)}s;--c:${['#e8673c','#f9c846','#8dbb5a','#a8d8ea','#f2a68a'][i%5]};--r:${Math.random()*360|0}deg"></i>`).join('');c.classList.remove('go');void c.offsetWidth;c.classList.add('go')};
+ W.addEventListener('click',e=>{const t=e.target.closest('[data-tk]');if(t){KB().goK(+t.dataset.tk);return}const a=e.target.closest('[data-chat-ask]');if(a){open();ask(a.dataset.chatAsk);return}
+  const m=e.target.closest('.tpmat button');if(m){m.setAttribute('aria-pressed',m.getAttribute('aria-pressed')!=='true');return}
+  const d=e.target.closest('.tpdone');if(d){const on=!d.classList.contains('on');d.classList.toggle('on',on);d.setAttribute('aria-pressed',on);d.textContent=on?'🎉 כל הכבוד! עשינו השבוע':'✋ עשינו את זה!';try{on?localStorage.setItem(DK,1):localStorage.removeItem(DK)}catch(e){}if(on)conf()}})}}
 
 /* the brain: understands short Hebrew questions and answers from the site's own content */
 const norm=t=>String(t||'').replace(/[\u0591-\u05C7]/g,'').replace(/[״"׳'`\-–—,.()?!]/g,' ').replace(/\s+/g,' ').trim().toLowerCase();
@@ -2125,7 +2178,7 @@ B.addEventListener('click',e=>{const k=e.target.closest('[data-ck]'),a=e.target.
 F.addEventListener('submit',e=>{e.preventDefault();const v=IN.value;IN.value='';ask(v)});
 let started=false;
 const greet=()=>{const h=new Date().getHours(),g=h<12?'בוקר טוב':h<18?'צהריים טובים':'ערב טוב';
- msg(`<div class="chero"><img src="img/teacher.webp?v=1" alt=""><div><b>${g}! 👋</b><br>אני הגננת של קשת בגן, העוזרת האישית שלך.</div></div>`,'me intro');
+ msg(`<div class="chero"><img src="img/teacher-front.svg?v=1" alt="" style="height:120px;width:auto"><div><b>${g}! 👋</b><br>אני הגננת של קשת בגן, העוזרת האישית שלך.</div></div>`,'me intro');
  setTimeout(()=>{msg(E('אפשר לכתוב לי כל שאלה: ערכה לגיל מסוים, נושא, חג, הדפסה או רעיון לפעילות. במה אוכל לעזור?'),'me');chips()},600)};
 const open=()=>{C.classList.add('on');bub.hidden=true;btn.classList.remove('ping');if(!started){started=true;greet()}setTimeout(()=>IN.focus({preventScroll:true}),250)};
 const close=()=>C.classList.remove('on');
@@ -2133,8 +2186,9 @@ window.kbAsk=q=>{open();setTimeout(()=>ask(q),started?50:900)};
 document.querySelectorAll('[data-chat]').forEach(e=>e.addEventListener('click',()=>C.classList.contains('on')&&e===btn?close():open()));
 $('chatx').onclick=close;document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 /* she is alive: blinks, looks around, and says hi with a bubble */
-const blink=()=>{document.querySelectorAll('.tblink').forEach(b=>{b.classList.remove('on');void b.offsetWidth;b.classList.add('on')});setTimeout(blink,2600+Math.random()*3200)};
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(blink,1500);
+const blink=()=>{document.querySelectorAll('.tblink,.tlids').forEach(b=>{b.classList.remove('on');void b.offsetWidth;b.classList.add('on')});setTimeout(blink,2600+Math.random()*3200)};
+const wave=()=>{document.querySelectorAll('.twave').forEach(b=>{b.classList.remove('on');b.getBoundingClientRect();b.classList.add('on')});setTimeout(wave,9000+Math.random()*7000)};
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){setTimeout(blink,1500);setTimeout(wave,2500)}
 const lines=[`היי! מחפשים משהו ל${HM[M]}? שאלו אותי 😊`,'אפשר לשאול אותי איזו ערכה מתאימה לגיל של הילדים 💛',`💡 יש לי רעיון חדש לפעילות השבוע!`];
 let shown=false;try{shown=sessionStorage.getItem('kb-tbub')}catch(e){}
 if(!shown)setTimeout(()=>{if(C.classList.contains('on'))return;$('tbubt').textContent=lines[Math.floor(Math.random()*lines.length)];bub.hidden=false;btn.classList.add('ping');try{sessionStorage.setItem('kb-tbub',1)}catch(e){}setTimeout(()=>bub.hidden=true,12000)},7000);
