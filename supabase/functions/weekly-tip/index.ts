@@ -50,6 +50,12 @@ Deno.serve(async req => {
   if (!KEY) return json({ error: 'not_configured' }, 503);
   const p = await req.json().catch(() => ({}));
   const testTo: string | null = typeof p.test_email === 'string' ? p.test_email : null;
+  // בדיקת מצב מייל ששלחנו (לאבחון): מחזיר את הסטטוס מ-Resend
+  if (typeof p.check_id === 'string' && /^[0-9a-f-]{36}$/i.test(p.check_id)) {
+    const r = await fetch(`https://api.resend.com/emails/${p.check_id}`, { headers: { Authorization: `Bearer ${KEY}` } });
+    const j = await r.json().catch(() => ({}));
+    return json({ status: r.status, last_event: j.last_event, to: j.to, from: j.from, created_at: j.created_at, subject: j.subject });
+  }
 
   // אותו חישוב שבוע כמו באתר (מתחלף ביום ראשון)
   const week = Math.floor((Date.now() - Date.UTC(2026, 0, 4)) / 6048e5);
@@ -78,10 +84,11 @@ Deno.serve(async req => {
       headers: { 'List-Unsubscribe': `<${URL_}/functions/v1/mailer?u=${r.unsub_token}>, <mailto:${REPLY_TO}?subject=unsubscribe>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } };
   });
   const res = await fetch('https://api.resend.com/emails/batch', { method: 'POST', headers: { Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json' }, body: JSON.stringify(batch) });
-  if (!res.ok) { const e = await res.text(); console.error('resend', res.status, e); return json({ error: 'send_failed', status: res.status }, 502); }
+  const rj = await res.clone().json().catch(() => null);
+  if (!res.ok) { const e = await res.text(); console.error('resend', res.status, e); return json({ error: 'send_failed', status: res.status, detail: e.slice(0, 300) }, 502); }
   if (!testTo) {
     await admin.from('weekly_tip_log').insert(R.map(r => ({ week, profile_id: r.id })));
     await admin.rpc('owner_push_service', { p_title: '📬 נשלח רעיון השבוע', p_msg: `"${tip[1]}" נשלח ל-${R.length} נמענות`, p_tags: 'email' });
   }
-  return json({ week, tip: tip[1], sent: R.length, test: !!testTo });
+  return json({ week, tip: tip[1], sent: R.length, test: !!testTo, ids: testTo ? rj : undefined });
 });

@@ -1161,6 +1161,11 @@ header nav a.navsong{background:#efe4fb;border-radius:999px;padding-inline:12px}
 }
 #chatb{width:87px}
 #chat.on{z-index:60}
+
+/* confetti bursts from the button, fast */
+.tpconf i{top:var(--y0)!important;left:var(--x0)!important;width:10px;height:14px;margin:-7px 0 0 -5px}
+.tpconf.go i{animation:cfb 1.2s cubic-bezier(.15,.75,.35,1) var(--d) forwards!important}
+@keyframes cfb{0%{opacity:1;transform:translate(0,0) rotate(0) scale(.6)}35%{opacity:1;transform:translate(calc(var(--tx)*.85),var(--ty)) rotate(220deg) scale(1)}100%{opacity:0;transform:translate(var(--tx),calc(var(--ty) + 230px)) rotate(560deg) scale(.9)}}
 @media(max-width:900px){#chatb{width:54px}}
 </style>
 </head>
@@ -1178,7 +1183,7 @@ header nav a.navsong{background:#efe4fb;border-radius:999px;padding-inline:12px}
       קשת בגן
     </a>
     <nav aria-label="ראשי">
-      <a href="#top">דף הבית</a><a href="#kits">ערכות נושא</a><a href="#freebies" class="navfree">חינם 🎁</a><a href="#tip" class="navtip">💡 רעיון שבועי</a><a href="#songs" class="navsong">🎵 שירים</a><a href="#story">טיול בערכות</a><a href="#year">לוח השנה</a><a href="#club">המועדון</a><a href="#coffee" class="navcof">☕ הפסקת קפה</a><a href="#about">עליי</a>
+      <a href="#top">דף הבית</a><a href="#kits">ערכות נושא</a><a href="#freebies" class="navfree">חינם 🎁</a><a href="#tip">רעיון שבועי</a><a href="#story">טיול בערכות</a><a href="#year">לוח השנה</a><a href="#club">המועדון</a><a href="#coffee" class="navcof">☕ הפסקת קפה</a><a href="#about">עליי</a>
     </nav>
     <div class="icons">
       <button type="button" aria-label="חיפוש" id="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
@@ -2238,10 +2243,11 @@ const kitByName=n=>KB().kits.findIndex(k=>k.t===n);
  <div class="tpa"><button type="button" class="btn tpdone${done?' on':''}" aria-pressed="${!!done}">${done?'🎉 כל הכבוד! עשינו השבוע':'✋ עשינו את זה!'}</button>${k?`<button type="button" class="btn alt" data-tk="${ki}">הערכה שמתאימה: ${E(k.t)} ←</button>`:''}
  <a class="tpwa" href="https://wa.me/?text=${share}" target="_blank" rel="noopener">שתפו גננת חברה 💬</a><button type="button" class="tplink" data-chat-ask="רעיון לפעילות">עוד רעיונות מהגננת ←</button></div></div>
  <div class="tpconf" aria-hidden="true"></div></div>`;
- const conf=()=>{const c=W.querySelector('.tpconf');c.innerHTML=Array.from({length:28},(_,i)=>`<i style="--x:${Math.random()*100}%;--d:${(Math.random()*.6).toFixed(2)}s;--c:${['#e8673c','#f9c846','#8dbb5a','#a8d8ea','#f2a68a'][i%5]};--r:${Math.random()*360|0}deg"></i>`).join('');c.classList.remove('go');void c.offsetWidth;c.classList.add('go')};
+ const conf=btn=>{const c=W.querySelector('.tpconf'),box=c.getBoundingClientRect(),r=(btn||c).getBoundingClientRect(),x0=r.left-box.left+r.width/2,y0=r.top-box.top+r.height/2;
+ c.innerHTML=Array.from({length:40},(_,i)=>{const a=Math.random()*Math.PI*2,v=90+Math.random()*170;return `<i style="--x0:${x0}px;--y0:${y0}px;--tx:${(Math.cos(a)*v).toFixed(0)}px;--ty:${(-Math.abs(Math.sin(a))*v-40).toFixed(0)}px;--d:${(Math.random()*.08).toFixed(2)}s;--c:${['#e8673c','#f9c846','#8dbb5a','#a8d8ea','#f2a68a','#9a87d8'][i%6]}"></i>`}).join('');c.classList.remove('go');void c.offsetWidth;c.classList.add('go');clearTimeout(c._t);c._t=setTimeout(()=>{c.classList.remove('go');c.innerHTML=''},1600)};
  W.addEventListener('click',e=>{const t=e.target.closest('[data-tk]');if(t){KB().goK(+t.dataset.tk);return}const a=e.target.closest('[data-chat-ask]');if(a){open();ask(a.dataset.chatAsk);return}
   const m=e.target.closest('.tpmat button');if(m){m.setAttribute('aria-pressed',m.getAttribute('aria-pressed')!=='true');return}
-  const d=e.target.closest('.tpdone');if(d){const on=!d.classList.contains('on');d.classList.toggle('on',on);d.setAttribute('aria-pressed',on);d.textContent=on?'🎉 כל הכבוד! עשינו השבוע':'✋ עשינו את זה!';try{on?localStorage.setItem(DK,1):localStorage.removeItem(DK)}catch(e){}if(on)conf()}})}}
+  const d=e.target.closest('.tpdone');if(d){const on=!d.classList.contains('on');d.classList.toggle('on',on);d.setAttribute('aria-pressed',on);d.textContent=on?'🎉 כל הכבוד! עשינו השבוע':'✋ עשינו את זה!';try{on?localStorage.setItem(DK,1):localStorage.removeItem(DK)}catch(e){}if(on)conf(d)}})}}
 
 
 /* songs: learning songs to listen to (add a file in audio/ and set src) */
