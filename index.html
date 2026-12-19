@@ -100,44 +100,9 @@ nav a:hover{background:var(--beige)}
 
 .sortw{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:-4px 0 12px;font-size:15px;color:var(--soft)}.sortw select{border:1.5px solid #e4d6c2;border-radius:999px;padding:7px 14px;font:inherit;background:#fff;color:var(--ink);cursor:pointer}
 
-/* prize wheel */
-.wfab{position:fixed;z-index:34;left:18px;bottom:86px;display:flex;align-items:center;gap:0;border:0;background:none;padding:0;cursor:pointer;font:inherit;color:var(--ink);animation:wfin .7s 1s cubic-bezier(.3,1.6,.5,1) both}
-.wfab[hidden]{display:none}
-.wfw{position:relative;z-index:1;width:74px;height:74px;flex:none;border-radius:50%;background:#fff;box-shadow:0 10px 26px #e8673c55,0 0 0 4px #fff;display:grid;place-items:center;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
-.wfr{position:absolute;inset:5px;border-radius:50%;background:conic-gradient(#e8673c 0 45deg,#f9c846 0 90deg,#8dbb5a 0 135deg,#7cc0e0 0 180deg,#b99ad8 0 225deg,#f39a4a 0 270deg,#5fa38a 0 315deg,#f07fa0 0);box-shadow:inset 0 0 0 3px #fff;animation:wsp 9s linear infinite}
-.wfw b{position:relative;width:32px;height:32px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:18px;box-shadow:0 2px 6px #0003}
-.wfw::after{content:"";position:absolute;top:-9px;left:50%;margin-left:-8px;border:8px solid transparent;border-top:13px solid var(--sage);border-bottom:0;filter:drop-shadow(0 1px 1px #0003)}
-.wfl{order:-1;margin-inline-end:-14px;padding:8px 16px 9px 26px;background:#fff;border-radius:999px;box-shadow:0 8px 22px #6b553a2e;text-align:start;line-height:1.15;white-space:nowrap;transform-origin:left center;animation:wfl .6s 1.5s cubic-bezier(.3,1.6,.5,1) both}
-.wfl b{display:block;font:700 15.5px Rubik,sans-serif;color:var(--coral)}.wfl small{font-size:12.5px;color:var(--soft)}
-.wfab:hover .wfw,.wfab:focus-visible .wfw{animation:none;transform:scale(1.08) rotate(-8deg)}
-.wfab:hover .wfr{animation-duration:1.4s}
-@keyframes wsp{to{transform:rotate(360deg)}}
-@keyframes wfin{from{opacity:0;transform:scale(.3) translateY(40px)}}
-@keyframes wfl{from{opacity:0;transform:scaleX(.2)}}
-@keyframes wfj{0%,86%,100%{transform:none}90%{transform:translateY(-10px) rotate(-6deg)}94%{transform:translateY(0) rotate(4deg)}97%{transform:translateY(-4px)}}
-.wfab .wfw{animation:wfj 5s 3s ease-in-out infinite}
-.wmod{position:fixed;inset:0;z-index:70;background:#2b241c99;display:grid;place-items:center;padding:16px}
-.wmod[hidden]{display:none}
-.wbox{background:radial-gradient(circle at 50% 42%,#fff 0 30%,transparent 62%),linear-gradient(170deg,#fff4e0,#fde3d3);border-radius:28px;box-shadow:0 30px 80px #0005;max-width:440px;width:100%;padding:22px 20px 20px;text-align:center;position:relative;animation:min .3s both;max-height:94vh;overflow:auto}
-.wx{position:absolute;top:12px;left:12px}.wbox h2{font:26px "Varela Round",sans-serif;color:var(--sage);margin:4px 0}.wsub{color:var(--soft);margin:0 0 10px;font-size:15px}
-.wwrap{position:relative;width:min(330px,78vw);aspect-ratio:1;margin:8px auto}
-#wsvg{width:100%;height:100%;transition:transform 5.2s cubic-bezier(.15,.7,.1,1);filter:drop-shadow(0 8px 16px #6b553a33)}
-.wptr{position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:34px;height:44px;z-index:2;background:var(--coral);clip-path:polygon(50% 100%,0 34%,8% 14%,28% 2%,50% 0,72% 2%,92% 14%,100% 34%);filter:drop-shadow(0 3px 3px #0004)}
-.wptr::after{content:"";position:absolute;top:9px;left:50%;margin-left:-6px;width:12px;height:12px;border-radius:50%;background:#fff}
-.wspin{position:absolute;inset:0;margin:auto;width:28%;height:28%;border-radius:50%;border:5px solid #fff;background:radial-gradient(circle at 35% 30%,#f7a16d,#e8673c 60%,#c9512a);color:#fff;font:800 18px Rubik,sans-serif;cursor:pointer;box-shadow:0 6px 16px #0004,inset 0 -3px 0 #0002;transition:transform .2s;z-index:2}
-.wspin:not(:disabled){animation:wpul 1.8s ease-in-out infinite}.wspin:not(:disabled):hover{transform:scale(1.07)}
-@keyframes wpul{0%,100%{box-shadow:0 6px 16px #0004,0 0 0 0 #e8673c66}50%{box-shadow:0 6px 16px #0004,0 0 0 12px #e8673c00}}
-.wbulb{animation:wbl 1.2s steps(1) infinite}.wbulb.o{animation-delay:.6s}@keyframes wbl{50%{fill:#fff}}
-.wspin:disabled{opacity:.75;cursor:default}
-.wmsg{min-height:24px;font-size:15.5px}.wmsg .btn{margin:8px 4px 0}
-.wwin{background:#fff;border-radius:18px;padding:14px;margin-top:6px;box-shadow:0 4px 14px #6b553a1a}.wwin b.code{display:block;font-size:28px;letter-spacing:3px;color:var(--coral);direction:ltr;margin:4px 0}
-.wcf{position:fixed;top:40%;left:50%;font-size:26px;pointer-events:none;z-index:80;animation:wcf 1.4s ease-out forwards}
-@keyframes wcf{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
-@media(max-width:900px){.wfab{left:34px;bottom:82px}.wfw{width:60px;height:60px}.wfw b{width:26px;height:26px;font-size:15px}.wfl{padding:6px 12px 7px 20px;animation:wfl .6s 1.5s cubic-bezier(.3,1.6,.5,1) both,wfo .5s 9s forwards}.wfl b{font-size:13.5px}.wfl small{font-size:11.5px}}
-@keyframes wfo{to{opacity:0;transform:scaleX(.2);visibility:hidden}}
-@media(prefers-reduced-motion:reduce){.wfab,.wfab .wfw,.wfr,.wfl,.wspin,.wbulb{animation:none!important}#wsvg{transition-duration:.01s}}
 /* views */
 [data-page][hidden]{display:none!important}
+.navcof{background:#5a3828;color:#fff!important;border-radius:999px;padding:4px 12px!important;font-weight:700}
 .navfree{background:#fff0e6;color:var(--coral)!important;border-radius:999px;padding:4px 12px!important;font-weight:700;animation:wig 6s ease-in-out infinite}
 @keyframes wig{0%,88%,100%{transform:none}91%{transform:rotate(-6deg)}94%{transform:rotate(5deg)}97%{transform:rotate(-3deg)}}
 nav a.on{color:var(--coral)}
@@ -387,6 +352,11 @@ body.cart-open{overflow:hidden}
 .sum div{display:flex;justify-content:space-between}
 .sum .tot{font:24px "Varela Round",sans-serif;color:var(--sage);margin-top:4px}
 .sum .dis{color:var(--coral)}
+.sum .pu{display:flex!important;gap:8px;align-items:center;justify-content:flex-start!important;background:#fff7dc;border-radius:12px;padding:8px 10px;font-size:14px;cursor:pointer}
+.sum .pts{font-size:14px;color:#8a6a10;background:#fff7dc;border-radius:12px;padding:7px 10px}
+.ptc{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#fff4d6,#ffe7ef);border-radius:18px;padding:14px 16px;margin:14px 0 8px}
+.ptn{font:800 34px "Varela Round",sans-serif;color:var(--coral);min-width:44px;text-align:center}.ptc small{display:block;color:var(--soft)}
+.ptbar{height:8px;background:#f2e8da;border-radius:9px;overflow:hidden;margin-bottom:10px}.ptbar i{display:block;height:100%;background:linear-gradient(90deg,#f9c846,#e8673c)}
 .df .btn{width:100%}
 .pay{font-size:13px;color:var(--soft);text-align:center;margin-top:10px}
 #cmsg{font-size:14px;color:var(--sage);margin:10px 0 0;min-height:1em}
@@ -1078,12 +1048,24 @@ html.a-na .mqr{animation:none!important}
 .club .plan.top .btn{background:linear-gradient(135deg,#f39a4a,#e8673c);color:#fff}
 .club .plan.top:hover{transform:translateY(-16px)}
 /* coffee break videos */
-.hcoffee{background:linear-gradient(120deg,#fff4ea,#fdf3ff 55%,#eaf5fd)}
-.hcw{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr);gap:34px;align-items:center}
-.hck{display:inline-block;background:#fff;color:var(--coral);font-weight:800;border-radius:99px;padding:6px 16px;font-size:14px;box-shadow:0 6px 16px #6b553a14}
-.hct h2{margin:12px 0 8px}.hct h2 em{font-style:normal;color:var(--coral)}.hct p{margin:0 0 18px;line-height:1.7}
-.hcall{display:inline-block;background:var(--coral);color:#fff;font-weight:800;border-radius:99px;padding:11px 24px;text-decoration:none;box-shadow:0 8px 20px #e8704a40}
+.hcoffee{position:relative;overflow:hidden;color:#fff4e6;background:radial-gradient(circle at 88% 12%,#a8714d55 0,transparent 40%),radial-gradient(circle at 8% 90%,#f48fb133 0,transparent 35%),linear-gradient(135deg,#3b261c,#5a3828 55%,#73492f)}
+.hcoffee::before,.hcoffee::after{content:"☕";position:absolute;font-size:120px;opacity:.06;pointer-events:none}.hcoffee::before{top:-20px;left:4%;transform:rotate(-18deg)}.hcoffee::after{bottom:-30px;right:40%;transform:rotate(14deg)}
+.hcw{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr);gap:34px;align-items:center}
+.mug{width:96px;height:96px;margin-bottom:10px;animation:mugb 3.5s ease-in-out infinite}.mug svg{width:100%;height:100%;overflow:visible}
+.mug .stm path{animation:stm 2.6s ease-in-out infinite}.mug .stm path:nth-child(2){animation-delay:.5s}.mug .stm path:nth-child(3){animation-delay:1s}
+@keyframes stm{0%{opacity:0;transform:translateY(8px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-14px)}}
+@keyframes mugb{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) translateY(-4px)}}
+.hck{display:inline-block;background:#f9c846;color:#3b261c;font-weight:800;border-radius:99px;padding:6px 16px;font-size:14px;animation:hckg 2.4s ease-in-out infinite}
+@keyframes hckg{0%,100%{box-shadow:0 0 0 0 #f9c84688}50%{box-shadow:0 0 0 10px #f9c84600}}
+.hct h2{margin:12px 0 8px;color:#fff;font-size:clamp(32px,4.4vw,48px)}
+.hct h2 em{font-style:normal;color:#ffb38f}
+.hct p{margin:0 0 18px;line-height:1.7;color:#f2dccb;font-size:17px}
+.hcrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.hcn{color:#f2dccb;font-weight:700;font-size:14px}
+.hcall{display:inline-block;background:var(--coral);color:#fff;font-weight:800;border-radius:99px;padding:13px 28px;text-decoration:none;box-shadow:0 10px 24px #0005;transition:transform .2s}.hcall:hover{transform:translateY(-2px) scale(1.03)}
 .hcg{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.hcg .vc{box-shadow:0 16px 40px #0006;transform:rotate(-1.2deg)}.hcg .vc:nth-child(2){transform:rotate(1.2deg) translateY(14px)}.hcg .vc:hover{transform:translateY(-6px) rotate(0)}
+.hcg .vc .pl{animation:plp 2s ease-in-out infinite}@keyframes plp{0%,100%{box-shadow:0 0 0 0 #ffffffaa}50%{box-shadow:0 0 0 14px #ffffff00}}
+@media(prefers-reduced-motion:reduce){.mug,.mug .stm path,.hck,.hcg .vc .pl{animation:none}}
 .hcg .vc h3{font-size:16px;margin:0}
 @media (max-width:760px){.hcw{grid-template-columns:1fr;gap:20px}.hcg{grid-template-columns:1fr}}
 .coffee{background:linear-gradient(180deg,#eaf5fd,#fdf6ec)}
@@ -1140,7 +1122,7 @@ html.a-na .mqr{animation:none!important}
       קשת בגן
     </a>
     <nav aria-label="ראשי">
-      <a href="#top">דף הבית</a><a href="#kits">ערכות נושא</a><a href="#freebies" class="navfree">חינם 🎁</a><a href="#story">טיול בערכות</a><a href="#year">לוח השנה</a><a href="#club">המועדון</a><a href="#coffee">הפסקת קפה ☕</a><a href="#about">עליי</a>
+      <a href="#top">דף הבית</a><a href="#kits">ערכות נושא</a><a href="#freebies" class="navfree">חינם 🎁</a><a href="#story">טיול בערכות</a><a href="#year">לוח השנה</a><a href="#club">המועדון</a><a href="#coffee" class="navcof">☕ הפסקת קפה</a><a href="#about">עליי</a>
     </nav>
     <div class="icons">
       <button type="button" aria-label="חיפוש" id="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
@@ -1178,9 +1160,9 @@ html.a-na .mqr{animation:none!important}
 <section class="band fteaser" data-page="home" aria-labelledby="ftH">
   <div class="wrap ftw">
     <div class="ftx">
-      <span class="ftb">🎁 חינם לגמרי · בלי כרטיס אשראי</span>
+      <span class="ftb">🎁 חינם לגמרי</span>
       <h2 id="ftH">דפי צביעה, מבוכים ומשחקים<br><span>מורידים ומדפיסים עכשיו</span></h2>
-      <p>13 דפים חינמיים לגן ולבית, לגילאי 3–6. בלי כרטיס אשראי, רק נרשמים ומורידים.</p>
+      <p>13 דפים חינמיים לגן ולבית, לגילאי 3–6. נרשמים בקלות ומורידים.</p>
       <div class="ftcats"><a href="#freebies">🖍️ דפי צביעה</a><a href="#freebies">🌀 מבוכים</a><a href="#freebies">🧩 משחקי התאמה</a><a href="#freebies">🎲 משחקים להדפסה</a></div>
       <a class="btn warm ftgo" href="#freebies">🎁 להורדה בחינם עכשיו <span aria-hidden="true">←</span></a>
     </div>
@@ -1190,6 +1172,13 @@ html.a-na .mqr{animation:none!important}
     </a>
   </div>
 </section>
+<section class="band hcoffee" data-page="home" aria-labelledby="hcH">
+  <div class="wrap hcw">
+    <div class="hct"><div class="mug" aria-hidden="true"><svg viewBox="0 0 120 120"><g class="stm" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"><path d="M42 40c-8-8 8-14 0-24"/><path d="M60 38c-8-8 8-14 0-24"/><path d="M78 40c-8-8 8-14 0-24"/></g><path d="M24 50h64v26a28 28 0 0 1-28 28h-8a28 28 0 0 1-28-28z" fill="#fff"/><path d="M88 58h6a12 12 0 0 1 0 24h-8" fill="none" stroke="#fff" stroke-width="7"/><path d="M30 56h52v20a22 22 0 0 1-22 22h-8a22 22 0 0 1-22-22z" fill="#f48fb1"/><path d="M48 70c0-6 10-6 10 0 0-6 10-6 10 0 0 7-10 12-10 14 0-2-10-7-10-14z" fill="#fff"/><ellipse cx="56" cy="110" rx="40" ry="5" fill="#000" opacity=".2"/></svg></div><span class="hck">✨ חדש באתר · פרק חדש כל חודש</span><h2 id="hcH">הפסקת <em>קפה</em> ☕</h2><p>סרטונים קצרים לגננות: מה המחקר אומר, ורעיונות שאפשר לנסות כבר מחר בבוקר. חלק מהסרטונים חינמיים לכולן, והשאר ברכישה או כלולים במנוי.</p><div class="hcrow"><a class="hcall" href="#coffee">▶ לצפייה בסרטונים</a><span class="hcn"></span></div></div>
+    <div class="hcg" id="hcf"></div>
+  </div>
+</section>
+
 <div class="cats" id="cats" role="group" aria-label="קטגוריות" data-page="none"></div>
 <section class="band tipw" data-page="home" aria-labelledby="tpH">
   <div class="wrap tpw" id="tpw"></div>
@@ -1197,7 +1186,7 @@ html.a-na .mqr{animation:none!important}
 <section class="band vid" data-page="home" aria-labelledby="vdH">
   <div class="wrap vdw">
     <div class="vdt">
-      <span class="vdk">🎬 סרטון קצר · 30 שניות · עם קול 🔊</span>
+      <span class="vdk">🎬 סרטון קצר</span>
       <h2 id="vdH">מה מחכה לך <em>בקשת בגן?</em></h2>
       <p>סיור קצר עם הגננת שלנו: ערכות מוכנות להדפסה, דפים חינמיים, לוח השנה, וכל מה שהופך את ההכנה לגן לפשוטה.</p>
       <ol class="vdch" id="vdch"></ol>
@@ -1326,23 +1315,16 @@ html.a-na .mqr{animation:none!important}
 
 <section class="band freeb" id="freebies" data-page="freebies">
   <div class="wrap">
-    <div class="ttl"><h2>חינם להורדה 🎁</h2><p>דפי צביעה, מבוכים ומשחקים להדפסה – מורידים ומשתמשים מיד, בלי הרשמה ובלי התחייבות. לגננות ולהורים.</p></div>
+    <div class="ttl"><h2>חינם להורדה 🎁</h2><p>דפי צביעה, מבוכים ומשחקים להדפסה – נרשמים בקלות, מורידים ומשתמשים מיד. לגננות ולהורים.</p></div>
     <div class="fcats" role="group" aria-label="סוגי דפים חינמיים" id="fcats"></div>
     <div class="fgrid" id="fgrid"></div>
-  </div>
-</section>
-
-<section class="band hcoffee" data-page="home" aria-labelledby="hcH">
-  <div class="wrap hcw">
-    <div class="hct"><span class="hck">☕ חדש באתר</span><h2 id="hcH">הפסקת <em>קפה</em></h2><p>סרטונים קצרים לגננות: מה המחקר אומר, ורעיונות שאפשר לנסות כבר מחר בבוקר. חלק מהסרטונים חינמיים לכולן, והשאר ברכישה או כלולים במנוי.</p><a class="hcall" href="#coffee">לכל הסרטונים ←</a></div>
-    <div class="hcg" id="hcf"></div>
   </div>
 </section>
 
 <section class="band tripin" data-page="home" aria-labelledby="trH">
   <div class="wrap trw">
     <div class="trduo" aria-hidden="true"><div class="trbub">שלום! בואו לטייל איתנו בגן 👋</div><img src="img/duo-walk.webp?v=1" alt=""></div>
-    <div class="trtx"><span class="trk">🚶‍♀️ טיול בערכות</span><h2 id="trH">יוצאים לטיול קטן <em>עם הגננת והילד</em></h2><p>גוללים, והם הולכים יחד באחו ועוצרים ליד כל ערכה. דרך כיפית להכיר את כל מה שיש באתר.</p><a class="btn warm" href="#story">יוצאים לטיול ←</a></div>
+    <div class="trtx"><span class="trk">🚶‍♀️ טיול בערכות</span><h2 id="trH">יוצאים לטיול קטן <em>עם הגננת והילד</em></h2><p>גוללים למטה, והגננת והילד יוצאים לטייל ועוצרים ליד כל ערכה. דרך כיפית להכיר את כל מה שיש באתר.</p><a class="btn warm" href="#story">יוצאים לטיול ←</a></div>
   </div>
 </section>
 <section class="band about" id="about" data-page="home">
@@ -1494,16 +1476,6 @@ html.a-na .mqr{animation:none!important}
   <div class="db" id="abody"></div>
 </aside>
 
-<button type="button" class="wfab" id="wfab" hidden aria-haspopup="dialog" aria-label="גלגל ההפתעות: כל סיבוב זוכה בהנחה"><span class="wfw" aria-hidden="true"><i class="wfr"></i><b>🎁</b></span><span class="wfl" aria-hidden="true"><b>סובבו וזכו!</b><small>גלגל ההפתעות 🎡</small></span></button>
-<div class="wmod" id="wmod" hidden role="dialog" aria-modal="true" aria-labelledby="wH">
-  <div class="wbox">
-    <button type="button" class="x wx" id="wx" aria-label="סגירה"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    <h2 id="wH">🎡 גלגל ההפתעות</h2>
-    <p class="wsub">כל סיבוב זוכה! מסובבים ומקבלים קוד הנחה אישי לערכות.</p>
-    <div class="wwrap"><div class="wptr" aria-hidden="true"></div><svg id="wsvg" viewBox="-110 -110 220 220" aria-hidden="true"></svg><button type="button" class="wspin" id="wspin">סובבו!</button></div>
-    <div class="wmsg" id="wmsg" role="status"></div>
-  </div>
-</div>
 <nav class="mnav" aria-label="ניווט מהיר">
   <a href="#top"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>בית</a>
   <a href="#kits"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>ערכות</a>
@@ -1537,36 +1509,36 @@ const icons={
 };
 const kits=[
  {o:0.25,t:'ט״ו בשבט',img:'tubishvat',tags:['חגים'],ic:'tree',bg:'#e5f1d6',c:C.leaf,p:39,old:49,pages:15,pv:3,age:'3–6',hot:'חדש',d:'4 מפגשים קצרים לחג (יום הולדת לעץ, בלשי עצים, שבעת המינים ושתילה), משחק זיכרון, משחק לוח, תעודה ודפי עבודה.'},
- {t:'עונות השנה',img:'seasons',tags:['עונות'],ic:'leaf',bg:'#e2f0f7',c:C.sky,p:45,pages:14,pv:3,age:'3–6',d:'ערכת למידה ופעילויות: מיון לפי עונות, לוח מזג אוויר ויצירות לכל עונה.'},
+ {t:'עונות השנה',img:'seasons',tags:['עונות'],ic:'leaf',bg:'#e2f0f7',c:C.sky,p:45,pages:14,pv:3,age:'3–5',d:'ערכת למידה ופעילויות: מיון לפי עונות, לוח מזג אוויר ויצירות לכל עונה.'},
  {t:'אותיות בעברית',img:'letters',tags:['אוריינות'],ic:'abc',bg:'#fdebd5',c:C.coral,p:59,pages:16,pv:3,age:'4–6',d:'משחקים, פעילויות ודפי עבודה: כרטיסיות אותיות, משחקי צלילים והכנה רכה לכיתה א׳.'},
- {t:'רגשות',img:'feelings',tags:['עולם הרגש'],ic:'heart',bg:'#efe6f7',c:C.lilac,p:49,pages:14,pv:3,age:'3–6',d:'הכרת רגשות, שיח וכלים חברתיים: קלפי רגשות, משחקי שיתוף ופינת הרגעה.'},
- {t:'חוקרים את הטבע',img:'nature',tags:['טבע ומדע'],ic:'sun',bg:'#e5f1d6',c:C.leaf,p:45,pages:14,pv:3,age:'3–6',d:'4 מפגשי חקר קצרים (התרמיל של החוקר, מי גר מתחת לאבן, מקשיבים לטבע, צף או שוקע), משחק זיכרון, משחק לוח, תעודה ודפי תצפית.'},
- {t:'צבעים וצורות',img:'shapes',tags:['צבעים'],ic:'mask',bg:'#fdf1c8',c:C.sun,p:39,pages:14,pv:3,age:'3–6',d:'4 מפגשים קצרים (ציד צבעים, קסם ערבוב הצבעים, בלשי צורות ובונים עם צורות), משחק זיכרון, משחק לוח, תעודה, צורות לגזירה ודפי עבודה.'}
- ,{t:'דפי ספרות להדפסה',img:'digits',sub:'ספרות 0–10 לצביעה, ספירה ועקיבה',ga:'digits',tags:['מספרים'],bg:'#e2f0f7',c:C.sky,p:29,pages:12,pv:3,age:'3–6',d:'דף לכל ספרה מ-0 עד 10: ספרה גדולה לעקיבה באצבע, ציורים לספירה ולצביעה, שורת עקיבה בעיפרון ושורה לכתיבה לבד. בצבע ובשחור-לבן.'}
+ {t:'רגשות',img:'feelings',tags:['עולם הרגש'],ic:'heart',bg:'#efe6f7',c:C.lilac,p:49,pages:14,pv:3,age:'3–5',d:'הכרת רגשות, שיח וכלים חברתיים: קלפי רגשות, משחקי שיתוף ופינת הרגעה.'},
+ {t:'חוקרים את הטבע',img:'nature',tags:['טבע ומדע'],ic:'sun',bg:'#e5f1d6',c:C.leaf,p:45,pages:14,pv:3,age:'4–6',d:'4 מפגשי חקר קצרים (התרמיל של החוקר, מי גר מתחת לאבן, מקשיבים לטבע, צף או שוקע), משחק זיכרון, משחק לוח, תעודה ודפי תצפית.'},
+ {t:'צבעים וצורות',img:'shapes',tags:['צבעים'],ic:'mask',bg:'#fdf1c8',c:C.sun,p:39,pages:14,pv:3,age:'3–4',d:'4 מפגשים קצרים (ציד צבעים, קסם ערבוב הצבעים, בלשי צורות ובונים עם צורות), משחק זיכרון, משחק לוח, תעודה, צורות לגזירה ודפי עבודה.'}
+ ,{t:'דפי ספרות להדפסה',img:'digits',sub:'ספרות 0–10 לצביעה, ספירה ועקיבה',ga:'digits',tags:['מספרים'],bg:'#e2f0f7',c:C.sky,p:29,pages:12,pv:3,age:'4–6',d:'דף לכל ספרה מ-0 עד 10: ספרה גדולה לעקיבה באצבע, ציורים לספירה ולצביעה, שורת עקיבה בעיפרון ושורה לכתיבה לבד. בצבע ובשחור-לבן.'}
  ,{t:'שלטי שירותים ודלתות',img:'wc',sub:'שירותי בנים, שירותי בנות, כיור, כניסה ועוד',ga:'wc',tags:['שלטים'],bg:'#fdebd5',c:C.orange,p:35,pages:14,pv:3,age:'לצוות',d:'13 שלטים מאוירים וברורים לכל דלת: כניסה, יציאה, שירותי בנים ובנות, שוטפים ידיים, מטבח, חצר ועוד, ופוסטר ״איך שוטפים ידיים?״.'}
  ,{t:'שלטי אלרגיות ובטיחות',img:'allergy',sub:'אגוזים, בוטנים, חלב, גלוטן ועוד',ga:'allergy',tags:['שלטים'],bg:'#fbe3dc',c:C.coral,p:25,pages:12,pv:3,age:'לצוות',d:'שלט ״גן נקי מבוטנים ואגוזים״, פוסטר אלרגנים, כרטיסי אלרגיה, כרטיס אלרגיה אישי למילוי עם ההורים, מספרי חירום ושלטי בטיחות.'}
- ,{t:'פתק למגירה',img:'note',sub:'ברכה אישית לפתיחת השנה',ga:'note',tags:['התארגנות'],bg:'#fdf1c8',c:C.sun,p:19,pages:4,pv:3,age:'3–6',d:'פתק חם שמחכה לכל ילד במגירה ביום הראשון בגן: 6 עיצובים, 4 פתקים בכל עמוד, עם מקום לשם הילד ולחתימת הצוות. בצבע, ובשחור-לבן לצביעה.'}
+ ,{t:'פתק למגירה',img:'note',sub:'ברכה אישית לפתיחת השנה',ga:'note',tags:['התארגנות'],bg:'#fdf1c8',c:C.sun,p:19,pages:4,pv:3,age:'לצוות',d:'פתק חם שמחכה לכל ילד במגירה ביום הראשון בגן: 6 עיצובים, 4 פתקים בכל עמוד, עם מקום לשם הילד ולחתימת הצוות. בצבע, ובשחור-לבן לצביעה.'}
  ,{t:'תוויות שם למגירות',img:'drawer',sub:'לכל ילד מגירה עם שם ותמונה',ga:'drawer',tags:['שלטים'],bg:'#e5f1d6',c:C.leaf,p:25,pages:9,pv:3,age:'לצוות',d:'24 סמלים מאוירים: תוויות למגירות ולקולבים, מדבקות קטנות לכוסות ולמגבות, ותוויות עם מקום לתמונה. כותבים את השם בטוש.'}
- ,{t:'לומדים צבעים',img:'colors',sub:'כרטיסיות להדפסה, למשחק ולמיון',ga:'colors',tags:['צבעים'],bg:'#efe6f7',c:C.lilac,p:22,pages:8,pv:3,age:'2–5',d:'9 כרטיסי צבע גדולים (אדום, כתום, צהוב, ירוק, כחול, סגול, ורוד, חום ולבן), כל אחד עם שם ושלושה חפצים בצבע שלו, כרטיסי צבע קטנים למשחק זיכרון, ולוח מיון ״צלחות הצבעים״. בצבע ובשחור-לבן לצביעה.'},
- {t:'כרטיסיות הצבעים שלי',img:'mycolors',ga:'colors',sub:'כרטיסיות אישיות לכל ילד וילדה',tags:['צבעים'],bg:'#fdebd5',c:C.orange,p:22,pages:9,pv:3,age:'2–5',d:'10 כרטיסיות צבע אישיות (אדום, כתום, צהוב, ירוק, כחול, סגול, ורוד, חום, שחור ולבן): כל ילד וילדה צובעים, מדביקים ומציירים דברים בכל צבע, ובסוף מחברים לספרון צבעים אישי עם כריכה, דף ״הצבע האהוב עליי״ ותעודת אלוף/ת הצבעים. בצבע ובשחור-לבן.'}
+ ,{t:'לומדים צבעים',img:'colors',sub:'כרטיסיות להדפסה, למשחק ולמיון',ga:'colors',tags:['צבעים'],bg:'#efe6f7',c:C.lilac,p:22,pages:8,pv:3,age:'3–4',d:'9 כרטיסי צבע גדולים (אדום, כתום, צהוב, ירוק, כחול, סגול, ורוד, חום ולבן), כל אחד עם שם ושלושה חפצים בצבע שלו, כרטיסי צבע קטנים למשחק זיכרון, ולוח מיון ״צלחות הצבעים״. בצבע ובשחור-לבן לצביעה.'},
+ {t:'כרטיסיות הצבעים שלי',img:'mycolors',ga:'colors',sub:'כרטיסיות אישיות לכל ילד וילדה',tags:['צבעים'],bg:'#fdebd5',c:C.orange,p:22,pages:9,pv:3,age:'3–5',d:'10 כרטיסיות צבע אישיות (אדום, כתום, צהוב, ירוק, כחול, סגול, ורוד, חום, שחור ולבן): כל ילד וילדה צובעים, מדביקים ומציירים דברים בכל צבע, ובסוף מחברים לספרון צבעים אישי עם כריכה, דף ״הצבע האהוב עליי״ ותעודת אלוף/ת הצבעים. בצבע ובשחור-לבן.'}
  ,{t:'לוח ימי הולדת',img:'cake',sub:'12 חודשים, בלונים ושמות הילדים',ga:'cake',tags:['שלטים'],bg:'#fbe3dc',c:C.coral,p:35,pages:12,pv:3,age:'לצוות',d:'לוח קיר עם 12 חודשים ומקום לשמות, שלט ״היום יום ההולדת של...״, כתר לגזירה, כרטיס ברכה ושלט ״כיסא יום ההולדת״.'}
- ,{t:'סט אותיות מנוקד',img:'nikud',sub:'א׳–ת׳ עם ניקוד, לקיר ולמשחק',ga:'nikud',tags:['אוריינות'],bg:'#e2f0f7',c:C.sky,p:39,pages:23,pv:3,age:'4–6',d:'22 אותיות, אות בכל עמוד: איור, מילה מנוקדת וחמש הברות לקריאה (בָ, בֶ, בִ, בוֹ, בוּ). לקיר הגן ולמשחקי צלילים, לגדולים שמתחילים לקרוא. בגרסת השחור-לבן האות חלולה לצביעה.'}
+ ,{t:'סט אותיות מנוקד',img:'nikud',sub:'א׳–ת׳ עם ניקוד, לקיר ולמשחק',ga:'nikud',tags:['אוריינות'],bg:'#e2f0f7',c:C.sky,p:39,pages:23,pv:3,age:'5–6',d:'22 אותיות, אות בכל עמוד: איור, מילה מנוקדת וחמש הברות לקריאה (בָ, בֶ, בִ, בוֹ, בוּ). לקיר הגן ולמשחקי צלילים, לגדולים שמתחילים לקרוא. בגרסת השחור-לבן האות חלולה לצביעה.'}
  ,{t:'סט אותיות',img:'abc2',sub:'א׳–ת׳ גדולות להדפסה',ga:'abc2',tags:['אוריינות'],bg:'#fdebd5',c:C.orange,p:35,pages:23,pv:3,age:'4–6',d:'22 אותיות גדולות, אות אחת בכל עמוד, עם איור ומילה לכל אות (א – אבטיח, ב – בלון...). לקיר הגן, לפינת הספרייה ולמשחקי התאמה. בגרסת השחור-לבן האות חלולה לצביעה.'}
- ,{t:'אמא ואבא של שבת',img:'shabbat',sub:'מקום לתמונות, נרות שבת וחלה',ga:'shabbat',tags:['שלטים'],bg:'#fdf1c8',c:C.sun,p:29,pages:8,pv:3,age:'לצוות',d:'שלט כותרת, מסגרות לתמונה של אמא ואבא של שבת, שלט ״שבת שלום״, טבלת תורות, כרטיסי תפקידים ותעודה.'}
- ,{t:'לומדים מספרים',img:'folder',sub:'1–20 עם כמויות ומשחקי ספירה',ga:'folder',tags:['מספרים'],bg:'#e5f1d6',c:C.leaf,p:35,pages:11,pv:3,age:'4–6',d:'20 כרטיסי מספר עם מסגרת נקודות לספירה, ציר מספרים 1–20 לתלייה, דפי עבודה (כמה יש? עד 10 ועד 20, מה חסר?) ומשחק לוח ״מי מגיע ראשון ל-20״. בצבע ובשחור-לבן.'}
+ ,{t:'אמא ואבא של שבת',img:'shabbat',sub:'מקום לתמונות, נרות שבת וחלה',ga:'shabbat',tags:['שלטים'],bg:'#fdf1c8',c:C.sun,p:29,pages:8,pv:3,age:'3–6',d:'שלט כותרת, מסגרות לתמונה של אמא ואבא של שבת, שלט ״שבת שלום״, טבלת תורות, כרטיסי תפקידים ותעודה.'}
+ ,{t:'לומדים מספרים',img:'folder',sub:'1–20 עם כמויות ומשחקי ספירה',ga:'folder',tags:['מספרים'],bg:'#e5f1d6',c:C.leaf,p:35,pages:11,pv:3,age:'3–5',d:'20 כרטיסי מספר עם מסגרת נקודות לספירה, ציר מספרים 1–20 לתלייה, דפי עבודה (כמה יש? עד 10 ועד 20, מה חסר?) ומשחק לוח ״מי מגיע ראשון ל-20״. בצבע ובשחור-לבן.'}
  ,{t:'טפסים לאסיפת הורים',img:'clip',sub:'כל הגיליונות במקום אחד',ga:'clip',tags:['התארגנות'],bg:'#efe6f7',c:C.lilac,p:39,pages:12,pv:3,age:'לצוות',d:'הזמנה לאסיפה, דף נוכחות, סדר היום בגן, נעים להכיר, פרטי קשר וחירום, אישורי צילום וטיולים, מי אוסף אותי, רשימת ציוד, כרטיס אלרגיה אישי, הורים מתנדבים ודף משוב.'}
  ,{t:'הכנה לכיתה א׳',img:'bag',sub:'אותיות, ספרות, מוטוריקה וקשב',ga:'bag',tags:['אוריינות','מספרים'],bg:'#fdebd5',c:C.orange,p:59,pages:14,pv:3,age:'5–6',hot:'מומלץ',d:'תוכנית מדורגת לבוגרי הגן, מהקל לקשה: עקיבה אחרי קווים וצורות, כתיבת השם, צלילים ואותיות, ספירה, ״איפה יש יותר?״, חיבור עם ציורים, מצאו את הזהה, מה לא שייך, דפוסים, מבוך, ותעודת ״מוכן/ה לכיתה א׳!״. בצבע ובשחור-לבן.'}
- ,{t:'בוקר טוב – הגעתי לגן!',img:'arrive',sub:'כל ילד מעביר את התמונה שלו בבוקר',ga:'arrive',tags:['שלטים'],bg:'#e2f0f7',c:C.sky,p:29,pages:8,pv:3,age:'3–6',d:'שלטי ״עוד בבית״ ו״הגעתי לגן!״, 24 כרטיסי ילדים לתמונה ולשם, פוסטר ״איך אני מרגיש/ה הבוקר?״ ושלט ״כמה ילדים בגן היום?״.'}
+ ,{t:'בוקר טוב – הגעתי לגן!',img:'arrive',sub:'כל ילד מעביר את התמונה שלו בבוקר',ga:'arrive',tags:['שלטים'],bg:'#e2f0f7',c:C.sky,p:29,pages:8,pv:3,age:'4–6',d:'שלטי ״עוד בבית״ ו״הגעתי לגן!״, 24 כרטיסי ילדים לתמונה ולשם, פוסטר ״איך אני מרגיש/ה הבוקר?״ ושלט ״כמה ילדים בגן היום?״.'}
  ,{t:'שלטים לפינות הגן',img:'corner',sub:'בובות, ספרייה, פינת חי, פינת טבע ועוד',ga:'corner',tags:['שלטים'],bg:'#e5f1d6',c:C.leaf,p:35,pages:18,pv:3,age:'לצוות',d:'16 שלטים מאוירים לפינות: בובות, ספרייה, מטבחון, יצירה, קוביות, מדע, מוזיקה, פינת חי, פינת טבע, חדר מנוחה, פינת בישול ועוד, וכרטיסי ״כמה ילדים בפינה?״.'}
  ,{t:'ראש השנה',img:'rosh',sub:'תפוח בדבש, שופר וברכות לשנה טובה',ga:'rosh',o:.1,tags:['חגים'],bg:'#fbe3dc',c:C.coral,p:39,pages:15,pv:3,age:'3–6',d:'4 מפגשים קצרים (דבש ותפוח, קול השופר, ברכות לשנה טובה, רימון מלא טוב), משחק זיכרון, משחק לוח, בינגו שנה טובה ונספחים: כרטיס ברכה, רימון המעשים הטובים, כרטיסי שופר ודף צביעה. בצבע ובשחור-לבן.'}
  ,{t:'חנוכה',img:'hanukkah',sub:'חנוכיות, סביבונים ושירי החג',ga:'menorah',o:.2,tags:['חגים'],bg:'#e2f0f7',c:C.sky,p:39,pages:13,pv:3,age:'3–6',d:'4 מפגשים קצרים (הנס של פך השמן, סביבון סוב סוב, מדליקים נרות, מטבח החנוכה), משחק זיכרון, משחק לוח, משחק ספירת נרות ונספחים: סביבון להרכבה, חנוכייה מנייר, מקשטים סופגניות ודף צביעה. בצבע ובשחור-לבן.'}
  ,{t:'פורים',img:'purim',sub:'מסכות, תחפושות ומשלוחי מנות',ga:'purim',o:.3,tags:['חגים'],bg:'#efe6f7',c:C.lilac,p:45,pages:14,pv:3,age:'3–6',d:'4 מפגשים קצרים (מי מסתתר מאחורי המסכה, הסיפור של אסתר, רעשנים ושמחה, משלוח מנות), משחק זיכרון, משחק לוח, משחק חידות ״מי אני?״ ונספחים: מסכות לגזירה, תוויות למשלוח מנות, כתר, דף ספירה ודף צביעה. בצבע ובשחור-לבן.'}
  ,{t:'פסח',img:'pesach',sub:'מסע ממצרים, מצות וסדר לילדים',ga:'pesach',o:.4,tags:['חגים'],bg:'#fdf1c8',c:C.sun,p:45,pages:13,pv:3,age:'4–6',d:'4 מפגשים קצרים (יוצאים ממצרים, צפרדעים בכל מקום, בודקים חמץ, ליל הסדר), משחק זיכרון, משחק הלוח ״יוצאים ממצרים״, משחק קערת הסדר ונספחים: הגדה קטנה ״מה נשתנה״, שקית לאפיקומן, דף ספירה ודף צביעה. בצבע ובשחור-לבן.'}
- ,{t:'שבועות',img:'shavuot',sub:'ביכורים, חיטה וחג הלבן',ga:'shavuot',o:.5,tags:['חגים'],bg:'#e5f1d6',c:C.leaf,p:39,pages:13,pv:3,age:'3–6',d:'4 מפגשים קצרים (סלסלת ביכורים, מהחיטה ללחם, חג הלבן: מה עשוי מחלב, זרים ותהלוכה), משחק זיכרון, משחק לוח, משחק מיון מוצרי חלב ונספחים: סלסלת ביכורים מנייר, זר פרחים לראש, קלפי שלבים ודף צביעה. בצבע ובשחור-לבן.'}
+ ,{t:'שבועות',img:'shavuot',sub:'ביכורים, חיטה וחג הלבן',ga:'shavuot',o:.5,tags:['חגים'],bg:'#e5f1d6',c:C.leaf,p:39,pages:13,pv:3,age:'3–5',d:'4 מפגשים קצרים (סלסלת ביכורים, מהחיטה ללחם, חג הלבן: מה עשוי מחלב, זרים ותהלוכה), משחק זיכרון, משחק לוח, משחק מיון מוצרי חלב ונספחים: סלסלת ביכורים מנייר, זר פרחים לראש, קלפי שלבים ודף צביעה. בצבע ובשחור-לבן.'}
  ,{t:'מארז חגי השנה',img:'bundle',sub:'כל החגים בקובץ אחד, במחיר מיוחד',ga:'bundle',o:.05,tags:['חגים'],bg:'#fdebd5',c:C.orange,p:149,old:245,pages:142,pv:3,age:'3–6',hot:'משתלם',d:'כל עשר ערכות החגים בקובץ אחד, לפי סדר השנה: ראש השנה, יום כיפור, סוכות, חנוכה, ט״ו בשבט, פורים, פסח, יום העצמאות, ל״ג בעומר ושבועות. 40 מפגשים קצרים, משחקים, יצירה ודפי צביעה. בצבע ובשחור-לבן.'}
- ,{t:'יום כיפור',img:'kippur',sub:'סליחה, חברות ויום של שקט',ga:'kippur',o:.12,tags:['חגים'],bg:'#e2f0f7',c:C.sky,p:35,pages:14,pv:3,age:'3–6',d:'4 מפגשים קצרים (סליחה: המילה הקסומה, יונה בבטן הדג, יום לבן ושקט, לב נקי), משחק זיכרון, משחק הלוח "המסע של יונה", משחק "מה עושים כש...?" ונספחים: כרטיסי סליחה לחבר, יונה מנייר, כרטיסי הרגעה ודף צביעה. בצבע ובשחור-לבן.'}
+ ,{t:'יום כיפור',img:'kippur',sub:'סליחה, חברות ויום של שקט',ga:'kippur',o:.12,tags:['חגים'],bg:'#e2f0f7',c:C.sky,p:35,pages:14,pv:3,age:'4–6',d:'4 מפגשים קצרים (סליחה: המילה הקסומה, יונה בבטן הדג, יום לבן ושקט, לב נקי), משחק זיכרון, משחק הלוח "המסע של יונה", משחק "מה עושים כש...?" ונספחים: כרטיסי סליחה לחבר, יונה מנייר, כרטיסי הרגעה ודף צביעה. בצבע ובשחור-לבן.'}
  ,{t:'סוכות',img:'sukkot',sub:'בונים סוכה, ארבעת המינים וקישוטים',ga:'sukkah',o:.14,tags:['חגים'],bg:'#e5f1d6',c:C.leaf,p:39,pages:15,pv:3,age:'3–6',d:'4 מפגשים קצרים (בונים סוכה, ארבעת המינים, מקשטים את הסוכה, אורחים בסוכה ושמחת תורה), משחק זיכרון, משחק לוח, בינגו סוכות ונספחים: קישוטים לגזירה, דגל לשמחת תורה, דף התאמה, דף ספירה ודף צביעה. בצבע ובשחור-לבן.'}
- ,{t:'יום העצמאות',img:'flag',sub:'דגלים, ירושלים וחגיגה כחול-לבן',ga:'flag',o:.45,tags:['חגים'],bg:'#e2f0f7',c:C.navy,p:39,pages:14,pv:3,age:'3–6',d:'4 מפגשים קצרים (הדגל שלנו, יום הולדת למדינה, מטיילים בארץ, מסיבה כחול-לבן), משחק זיכרון, משחק לוח, בינגו כחול-לבן ונספחים: שרשרת דגלים, כרטיסי מקומות בארץ, דף ספירה ודף צביעה. בצבע ובשחור-לבן.'}
+ ,{t:'יום העצמאות',img:'flag',sub:'דגלים, ירושלים וחגיגה כחול-לבן',ga:'flag',o:.45,tags:['חגים'],bg:'#e2f0f7',c:C.navy,p:39,pages:14,pv:3,age:'4–6',d:'4 מפגשים קצרים (הדגל שלנו, יום הולדת למדינה, מטיילים בארץ, מסיבה כחול-לבן), משחק זיכרון, משחק לוח, בינגו כחול-לבן ונספחים: שרשרת דגלים, כרטיסי מקומות בארץ, דף ספירה ודף צביעה. בצבע ובשחור-לבן.'}
  ,{t:'ל״ג בעומר',img:'lag',sub:'מדורה, חצים וקשתות בענן',ga:'fire',o:.47,tags:['חגים'],bg:'#fdebd5',c:C.orange,p:29,pages:14,pv:3,age:'3–6',d:'4 מפגשים קצרים (מדורה בטוחה, קשת וחץ, קשת בענן, פיקניק ביער), משחק זיכרון, משחק לוח, משחק קליעה למטרה ונספחים: מדורה מנייר, פוסטר כללי בטיחות ליד המדורה, קשת בענן לצביעה, דף ספירה ודף צביעה. בצבע ובשחור-לבן.'}
  ,{t:'ערכת המחמאות',img:'compl',sub:'מילים טובות שמחזקות כל ילד',ga:'compl',tags:['עולם הרגש'],bg:'#fbe3dc',c:C.coral,p:29,pages:6,pv:3,age:'3–6',d:'24 כרטיסי מחמאה מאוירים על מעשים טובים ומאמץ, משחק המעגל ״מחמאה לחבר״, ופתקי ״כל הכבוד״ לשליחה הביתה. בצבע ובשחור-לבן.'}
  ,{t:'כוכב השבוע',img:'star',sub:'לוח, תעודה ומשימות לילד המיוחד',ga:'star',tags:['עולם הרגש','שלטים'],bg:'#fdf1c8',c:C.sun,p:29,pages:7,pv:3,age:'3–6',d:'לוח ״כוכב השבוע״ לקיר עם מקום לתמונה, דף ״הכירו אותי״ להורים, כתר לגזירה, 8 כרטיסי משימות לכוכב, דף ״מה אנחנו אוהבים בך?״ ותעודת כוכב השבוע. בצבע ובשחור-לבן.'}
@@ -1655,27 +1627,30 @@ const drawG=()=>{const list=kits.map((k,i)=>({k,i})).sort((a,b)=>srt==='lo'?a.k.
 const save=()=>{try{localStorage.setItem('ganbakis-cart',JSON.stringify([...cart]))}catch(e){}};
 const toggle=i=>{cpn=null;cart.has(i)?cart.delete(i):cart.add(i);save();const c=$('cnt');c.textContent=cart.size;c.classList.remove('b');void c.offsetWidth;c.classList.add('b');drawG();drawCards();drawCart();say(cart.has(i)?`"${nameOf(i)}" ${typeof i==='string'?'נוסף':'נוספה'} לסל · לצפייה בסל`:(typeof i==='string'?'הפריט הוסר מהסל':'הערכה הוסרה מהסל'));if(isV(i))drawVids();if(isF(i))drawFree()};
 const FREE=[
- {id:'color-animals',t:'דפי צביעה – חיות',cat:'דפי צביעה',age:'3–6',em:'🦁',bg:'#fdebd5',ready:1},
- {id:'color-vehicles',t:'דפי צביעה – כלי תחבורה',cat:'דפי צביעה',age:'3–6',em:'🚒',bg:'#e2f0f7',ready:1},
- {id:'color-fruits',t:'דפי צביעה – פירות',cat:'דפי צביעה',age:'3–6',em:'🍓',bg:'#fbe3dc',ready:1},
- {id:'color-seasons',t:'דפי צביעה – עונות השנה',cat:'דפי צביעה',age:'3–6',em:'🍂',bg:'#fdf1c8',ready:1},
+ {id:'color-animals',t:'דפי צביעה – חיות',cat:'דפי צביעה',age:'3–5',em:'🦁',bg:'#fdebd5',ready:1},
+ {id:'color-vehicles',t:'דפי צביעה – כלי תחבורה',cat:'דפי צביעה',age:'3–5',em:'🚒',bg:'#e2f0f7',ready:1},
+ {id:'color-fruits',t:'דפי צביעה – פירות',cat:'דפי צביעה',age:'3–4',em:'🍓',bg:'#fbe3dc',ready:1},
+ {id:'color-seasons',t:'דפי צביעה – עונות השנה',cat:'דפי צביעה',age:'4–6',em:'🍂',bg:'#fdf1c8',ready:1},
  {id:'color-holiday',t:'דף צביעה לחג הקרוב',cat:'דפי צביעה',age:'3–6',em:'🕎',bg:'#efe6f7',ready:1},
- {id:'match-shadows',t:'מצאו את הצל',cat:'משחקי התאמה',age:'3–5',em:'🌗',bg:'#e5f1d6',ready:1},
+ {id:'match-shadows',t:'מצאו את הצל',cat:'משחקי התאמה',age:'3–4',em:'🌗',bg:'#e5f1d6',ready:1},
  {id:'match-pairs',t:'מצאו את הזוגות',cat:'משחקי התאמה',age:'3–5',em:'🧦',bg:'#fdebd5',ready:1},
  {id:'maze-easy',t:'מבוך קל – הארנב והגזר',cat:'מבוכים',age:'3–4',em:'🐰',bg:'#e2f0f7',ready:1},
  {id:'maze-medium',t:'מבוך – הדבורה והפרח',cat:'מבוכים',age:'5–6',em:'🐝',bg:'#fdf1c8',ready:1},
  {id:'odd-one-out',t:'מה לא שייך?',cat:'משחקי חשיבה',age:'4–6',em:'🔍',bg:'#fbe3dc',ready:1},
  {id:'patterns',t:'המשיכו את הסדרה',cat:'משחקי חשיבה',age:'4–6',em:'🔴',bg:'#e5f1d6',ready:1},
- {id:'cut-puzzle',t:'פאזל גזור והדבק',cat:'גזור והדבק',age:'4–6',em:'✂️',bg:'#efe6f7',ready:1},
- {id:'memory-game',t:'משחק זיכרון להדפסה',cat:'משחקים להדפסה',age:'3–6',em:'🃏',bg:'#e2f0f7',ready:1},
+ {id:'cut-puzzle',t:'פאזל גזור והדבק',cat:'גזור והדבק',age:'5–6',em:'✂️',bg:'#efe6f7',ready:1},
+ {id:'memory-game',t:'משחק זיכרון להדפסה',cat:'משחקים להדפסה',age:'4–6',em:'🃏',bg:'#e2f0f7',ready:1},
 ];
 // הסל מחזיק מספרים (ערכות בתשלום) ומחרוזות 'f:<id>' (תכנים חינמיים)
 const isF=k=>typeof k==='string'&&k[0]==='f',fItem=k=>FREE.find(f=>'f:'+f.id===k),isV=k=>typeof k==='string'&&k[0]==='v',vItem=k=>VIDS.find(v=>'v:'+v.id===k&&v.p),priceOf=k=>isV(k)?vItem(k).p:kits[k].p;
 for(const k of [...cart])if(isF(k)?!fItem(k):isV(k)?!vItem(k):!kits[k])cart.delete(k);
 const nameOf=k=>isF(k)?fItem(k).t:isV(k)?vItem(k).t:kits[k].t;
-const totals=()=>{const ids=[...cart],paid=ids.filter(k=>!isF(k)),sub=paid.reduce((a,i)=>a+priceOf(i),0),dis=paid.filter(k=>!isV(k)).length>=BUNDLE?Math.round(sub*OFF):0;return {ids,paid,sub,dis,tot:Math.max(0,sub-dis-(cpn?cpn.d:0))}};
+const totals=()=>{const ids=[...cart],paid=ids.filter(k=>!isF(k)),sub=paid.reduce((a,i)=>a+priceOf(i),0),dis=paid.filter(k=>!isV(k)).length>=BUNDLE?Math.round(sub*OFF):0,after=Math.max(0,sub-dis-(cpn?cpn.d:0)),pd=ptsOff(after);return {ids,paid,sub,dis,pd,tot:after-pd}};
 let cpn=null;const BUNDLE=3,OFF=.15;
-const drawCart=()=>{const {ids,paid,sub,dis,tot}=totals(),kp=paid.filter(k=>!isV(k)).length,left=Math.max(0,BUNDLE-kp);
+// נקודות צבירה: ₪1 = נקודה, 100 נקודות = ₪5, מימוש עד חצי מהקנייה
+const PT={unit:100,val:5,max:.5};const PTS={bal:0,use:false,on:false};
+const ptsOff=after=>PTS.use&&PTS.on?Math.max(0,Math.min(Math.floor(PTS.bal/PT.unit),Math.floor(after*PT.max/PT.val)))*PT.val:0;
+const drawCart=()=>{const {ids,paid,sub,dis,pd,tot}=totals(),kp=paid.filter(k=>!isV(k)).length,left=Math.max(0,BUNDLE-kp);
  $('cnt').textContent=ids.length;
  $('cfoot').style.display=ids.length?'':'none';
  const sug=kits.map((k,i)=>({k,i})).filter(({i})=>!cart.has(i)).slice(0,1);
@@ -1684,9 +1659,17 @@ const drawCart=()=>{const {ids,paid,sub,dis,tot}=totals(),kp=paid.filter(k=>!isV
   (sug.length?`<div class="sug"><h3>אולי תאהבי גם</h3>${sug.map(({k,i})=>`<div class="ci"><div class="th" style="background:${k.bg}">${pic(k)}</div><div><h3>${k.t}</h3><div class="m">₪${k.p}</div></div><button class="addb" type="button" data-a="${i}" aria-label="הוספה לסל: ${k.t}">${plus}</button></div>`).join('')}</div>`:'')+
   '<p class="note">המחירים והנחת החבילה לדוגמה.</p>'
   :`<div class="cempty"><svg viewBox="0 0 100 80"><path d="M10 14h12l8 40h48l8-30H26" fill="none" stroke="#c9b9a2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38" cy="68" r="6" fill="#c9b9a2"/><circle cx="72" cy="68" r="6" fill="#c9b9a2"/></svg><p>הסל עדיין ריק.<br>בואי נמלא אותו בערכות!</p><a class="btn" href="#kits" id="cgo">לכל הערכות</a></div>`;
- $('csum').innerHTML=`<div><span>סכום ביניים</span><span>₪${sub}</span></div>${dis?`<div class="dis"><span>הנחת חבילה (15%)</span><span dir="ltr">−₪${dis}</span></div>`:''}${cpn?`<div class="dis"><span>קופון ${esc(cpn.code)}</span><span dir="ltr">−₪${cpn.d}</span></div>`:''}<div class="tot"><span>סה״כ לתשלום</span><span>${tot?'₪'+tot:'חינם 🎁'}</span></div><div style="font-size:13px;color:var(--soft)"><span>${tot?'כולל מע״מ · הקבצים נשלחים למייל מיד אחרי התשלום':'בלי תשלום ובלי פרטי אשראי: מקבלים את הקבצים מיד'}</span></div>`;
+ $('csum').innerHTML=`<div><span>סכום ביניים</span><span>₪${sub}</span></div>${dis?`<div class="dis"><span>הנחת חבילה (15%)</span><span dir="ltr">−₪${dis}</span></div>`:''}${cpn?`<div class="dis"><span>קופון ${esc(cpn.code)}</span><span dir="ltr">−₪${cpn.d}</span></div>`:''}${PTS.on&&PTS.bal>=PT.unit&&paid.length?`<label class="pu"><input type="checkbox" id="cpts"${PTS.use?' checked':''}> להשתמש בנקודות שלי (יש לך ${PTS.bal})</label>`:''}${pd?`<div class="dis"><span>🌟 הנחת נקודות</span><span dir="ltr">−₪${pd}</span></div>`:''}<div class="tot"><span>סה״כ לתשלום</span><span>${tot?'₪'+tot:'חינם 🎁'}</span></div>${tot?`<div class="pts"><span>🌟 ${PTS.on?`בקנייה הזו תצברי <b>${Math.floor(tot)}</b> נקודות`:`מתחברות וצוברות <b>${Math.floor(tot)}</b> נקודות על הקנייה הזו`}</span></div>`:''}<div style="font-size:13px;color:var(--soft)"><span>${tot?'כולל מע״מ · הקבצים נשלחים למייל מיד אחרי התשלום':'בלי תשלום ובלי פרטי אשראי: מקבלים את הקבצים מיד'}</span></div>`;
  $('checkout').textContent=tot?'מעבר לתשלום מאובטח':'קבלת הקבצים בחינם 🎁';$('cfoot').querySelector('.pay').hidden=!tot;
  $('cmsg').textContent=''};
+const loadPts=async()=>{const A=window.kbAuth;let b=0,on=false;try{if(A&&A.enabled&&await A.user()){const {data}=await A.sb.rpc('my_points');b=+data||0;on=true}}catch(e){}PTS.bal=b;PTS.on=on;if(!on||b<PT.unit)PTS.use=false;drawCart()};
+addEventListener('load',()=>{loadPts();window.kbAuth?.onChange?.(loadPts)});
+$('csum').addEventListener('change',e=>{if(e.target.id==='cpts'){PTS.use=e.target.checked;drawCart()}});
+const drawPts=async ra=>{const w=$('awins');if(!w)return;const how='<p class="note">על כל ₪1 שמשלמים מקבלים נקודה, וכל 100 נקודות שוות ₪5 הנחה בקנייה הבאה (עד חצי מסכום הקנייה). הנקודות נצברות אחרי שהתשלום עובר.</p>';
+ if(!ra||!window.kbAuth||!kbAuth.sb){w.innerHTML='<div class="ptc"><span class="ptn">🌟</span><div><b>נקודות צבירה</b><small>מתחברות וצוברות נקודות על כל קנייה</small></div></div>'+how;return}
+ let bal=0,rows=[];try{const [a,b]=await Promise.all([kbAuth.sb.rpc('my_points'),kbAuth.sb.from('points_ledger').select('delta,reason,created_at').order('created_at',{ascending:false}).limit(5)]);bal=+a.data||0;rows=b.data||[]}catch(e){}
+ const val=Math.floor(bal/PT.unit)*PT.val;
+ w.innerHTML=`<div class="ptc"><span class="ptn">${bal}</span><div><b>🌟 הנקודות שלי</b><small>${val?`שוות ₪${val} הנחה בקנייה הבאה`:`עוד ${PT.unit-bal%PT.unit} נקודות ל־₪${PT.val} הנחה`}</small></div></div><div class="ptbar"><i style="width:${bal%PT.unit}%"></i></div>`+rows.map(r=>`<div class="li"><span class="ph" style="display:grid;place-items:center">${r.delta>0?'🌟':'🛒'}</span><div><b>${esc(r.reason||'נקודות')}</b><small>${new Date(r.created_at).toLocaleDateString('he-IL')}</small></div><b dir="ltr">${r.delta>0?'+':''}${r.delta}</b></div>`).join('')+how};
 const openCart=()=>{drawCart();document.body.classList.add('cart-open');$('drawer').setAttribute('aria-hidden','false');$('cclose').focus()};
 const closeCart=()=>{document.body.classList.remove('cart-open');$('drawer').setAttribute('aria-hidden','true')};
 /* favorites + personal area */
@@ -1737,7 +1720,7 @@ const drawAcct=(ra)=>{if(!ra&&window.kbAuth&&kbAuth.enabled)return drawRemote();
  </section>
  <section class="asec" data-s="set" role="tabpanel" hidden>
   <h3>✉️ דיוור</h3><label class="chk sw"><input type="checkbox" id="amkt2" ${a.mkt?'checked':''}> לקבל במייל ערכות חדשות, קופונים והטבות</label>
-  <p class="note">הקופונים, ההטבות וגלגל ההפתעות נשלחים רק למי שמאשרת דיוור.</p>
+  <p class="note">הקופונים וההטבות נשלחים רק למי שמאשרת דיוור.</p>
   <h3>📱 אפליקציה</h3><div class="li"><img src="img/icons/icon-192.png" alt=""><div><b>קשת בגן על המסך</b><small>פותחים בלחיצה, כמו אפליקציה</small></div><button type="button" data-install>הוספה</button></div>
   <h3>📄 מסמכים</h3><p class="docs"><a href="terms.html" target="_blank">תקנון</a> · <a href="privacy.html" target="_blank">פרטיות</a> · <a href="accessibility.html" target="_blank">נגישות</a></p>
   <button class="lnk" type="button" id="aout">עריכת פרטים / יציאה</button>
@@ -1745,7 +1728,7 @@ const drawAcct=(ra)=>{if(!ra&&window.kbAuth&&kbAuth.enabled)return drawRemote();
  const tab=t=>{B.querySelectorAll('[data-sec]').forEach(x=>x.setAttribute('aria-selected',x.dataset.sec===t));B.querySelectorAll('.asec').forEach(x=>x.hidden=x.dataset.s!==t);sv('kb-atab',t)};
  B.querySelectorAll('[data-sec]').forEach(x=>x.onclick=()=>tab(x.dataset.sec));B.querySelectorAll('[data-tab]').forEach(x=>x.onclick=()=>tab(x.dataset.tab));
  tab(ld('kb-atab','home'));
- if(ra&&kbAuth.sb)kbAuth.sb.from('wheel_spins').select('prize,coupon_code,created_at').order('created_at',{ascending:false}).limit(3).then(({data})=>{const w=$('awins');if(w&&data&&data.length)w.innerHTML='<h3>🎡 הזכיות שלי</h3>'+data.map(x=>`<div class="li"><span class="ph" style="display:grid;place-items:center;font-size:24px;background:#fde7da">🎁</span><div><b>${esc(x.prize)}</b><small dir="ltr">${esc(x.coupon_code||'')}</small></div><button type="button" data-copy="${esc(x.coupon_code||'')}">העתקה</button></div>`).join('')});
+ drawPts(ra);
  $('amkt2').onchange=async e=>{const on=e.target.checked;if(ra){try{await kbAuth.setMarketing(on)}catch(x){e.target.checked=!on;say('לא הצלחנו לשמור, נסו שוב');return}}else{const x=ld(AK,{});x.mkt=on?new Date().toISOString():null;sv(AK,x)}say(on?'נרשמת לעדכונים 💛':'הוסרת מרשימת העדכונים')};
  if(ra){$('aout').textContent='התנתקות';$('aout').onclick=async()=>{await kbAuth.signOut();drawAcct()};if(ra.admin)$('aout').insertAdjacentHTML('beforebegin','<a class="btn" href="admin.html" style="margin-top:16px;display:inline-block">🛠️ ממשק מנהל</a> ')}
  if(!ra)$('aout').onclick=()=>{try{localStorage.removeItem(AK)}catch(e){}drawAcct()}};
@@ -1758,7 +1741,7 @@ const drawRemote=async()=>{const B=$('abody');B.innerHTML='<p class="empty">רג
   <div class="first"><b>✨ נרשמים בפעם הראשונה?</b>
   <div class="rr"><span>אני…</span>${ROLES.map((r,i)=>`<label><input type="radio" name="arole" value="${r}"${i===0?' checked':''}> ${r}</label>`).join('')}</div>
   <label class="chk"><input type="checkbox" id="aterms"><span>קראתי ואני מסכים/ה ל<a href="terms.html" target="_blank">תקנון</a> ול<a href="privacy.html" target="_blank">מדיניות הפרטיות</a></span></label>
-  <label class="chk"><input type="checkbox" id="amkt"><span>אשמח לקבל במייל ערכות חדשות, קופונים והטבות (לא חובה, אפשר לבטל בכל רגע)</span></label><p class="mnote">💡 הקופונים, ההטבות וגלגל ההפתעות נשלחים רק למי שמאשרת דיוור. בלי אישור לא תקבלי אותם (ואפשר להצטרף או לבטל בכל רגע).</p></div>
+  <label class="chk"><input type="checkbox" id="amkt"><span>אשמח לקבל במייל ערכות חדשות, קופונים והטבות (לא חובה, אפשר לבטל בכל רגע)</span></label><p class="mnote">💡 הקופונים וההטבות נשלחים רק למי שמאשרת דיוור. בלי אישור לא תקבלי אותם (ואפשר להצטרף או לבטל בכל רגע).</p></div>
   <button class="gbtn" type="button" id="ag">${GSVG} המשך עם Google</button>
   <div class="or">או עם מייל</div>
   <div class="tabs"><button type="button" class="on" data-t="m">קישור כניסה למייל</button><button type="button" data-t="p">מייל וסיסמה</button></div>
@@ -1791,7 +1774,7 @@ const drawRemote=async()=>{const B=$('abody');B.innerHTML='<p class="empty">רג
   <form id="aprof"><div><label for="an">שם פרטי</label><input id="an" required autocomplete="given-name" maxlength="40" value="${esc(nm.split(' ')[0])}"></div>
   <div><label for="ar">אני…</label><select id="ar">${ROLES.map(r=>`<option${pr&&pr.role===r?' selected':''}>${r}</option>`).join('')}</select></div>
   <label class="chk"><input type="checkbox" id="aterms"><span>קראתי ואני מסכים/ה ל<a href="terms.html" target="_blank">תקנון</a> ול<a href="privacy.html" target="_blank">מדיניות הפרטיות</a></span></label>
-  <label class="chk"><input type="checkbox" id="amkt"${pr&&pr.marketing_at?' checked':''}><span>אשמח לקבל במייל ערכות חדשות, קופונים והטבות (לא חובה, אפשר לבטל בכל רגע)</span></label><p class="mnote">💡 הקופונים, ההטבות וגלגל ההפתעות נשלחים רק למי שמאשרת דיוור. בלי אישור לא תקבלי אותם (ואפשר להצטרף או לבטל בכל רגע).</p>
+  <label class="chk"><input type="checkbox" id="amkt"${pr&&pr.marketing_at?' checked':''}><span>אשמח לקבל במייל ערכות חדשות, קופונים והטבות (לא חובה, אפשר לבטל בכל רגע)</span></label><p class="mnote">💡 הקופונים וההטבות נשלחים רק למי שמאשרת דיוור. בלי אישור לא תקבלי אותם (ואפשר להצטרף או לבטל בכל רגע).</p>
   <p class="aerr" id="aerr" role="alert"></p><button class="btn warm" type="submit">שמירה וכניסה</button>
   <button class="lnk" type="button" id="acancel">התנתקות</button></form>`;
   $('acancel').onclick=async()=>{await kbAuth.signOut();drawRemote()};
@@ -1989,7 +1972,7 @@ $('plans').innerHTML=plans.map(p=>`<div class="plan${p.top?' top':''}">${p.top?'
  const lab=v=>v.free?'<span class="vfr0">חינם</span>':`<span class="vpay">🔒 ₪${v.p} · כלול במנוי</span>`;
  const card=(v,i,full)=>v.soon?`<div class="vc soon"><div class="vth">⏳<span class="ep">${v.ep}</span></div><div class="vb"><h3>${v.t}</h3><p>${v.d}</p><span class="tg" style="background:#fdf1c7;color:#8a6a10">${v.tg}</span></div></div>`
   :`<button type="button" class="vc" data-v="${i}"><div class="vth"><img src="videos/${v.id}.jpg" alt="" loading="lazy"><span class="pl"></span><span class="du">${v.du}</span><span class="ep">${v.ep}</span>${lab(v)}</div><div class="vb"><h3>${v.t}</h3>${full?`<p>${v.d}</p><span class="tg">${v.tg}</span>`:''}</div></button>`;
- window.drawVids=()=>{$('cfg').innerHTML=VIDS.map((v,i)=>card(v,i,1)).join('');$('hcf').innerHTML=VIDS.map((v,i)=>v.soon?'':card(v,i,0)).join('')};drawVids();
+ window.drawVids=()=>{const hn=document.querySelector('.hcn');if(hn)hn.textContent=`🎬 ${VIDS.filter(v=>!v.soon).length} פרקים · ${VIDS.filter(v=>v.free).length} בחינם`;$('cfg').innerHTML=VIDS.map((v,i)=>card(v,i,1)).join('');$('hcf').innerHTML=VIDS.map((v,i)=>v.soon?'':card(v,i,0)).join('')};drawVids();
  const PW=$('vpw');let curV=null;
  const wall=()=>{const v=curV,inC=cart.has('v:'+v.id);VV.pause();$('vpwt').textContent=v.t;$('vpwb').innerHTML=`<button type="button" class="vbuy" data-vbuy>${inC?'✓ בסל · לתשלום':'רכישת הסרטון ב־₪'+v.p}</button><a class="vjoin" href="#club">או הצטרפות למועדון, וכל הסרטונים כלולים</a>`;PW.hidden=false};
  VV.addEventListener('timeupdate',()=>{if(curV&&!curV.free&&VV.currentTime>=PREV)wall()});
@@ -2037,7 +2020,8 @@ $('qa').innerHTML=qa.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></
  const av=src.cloneNode(true);av.setAttribute('viewBox','84 28 76 76');av.querySelectorAll('.bob2,ellipse').forEach(e=>e.remove());$('av')?.append(av);}
 // story: each stop is a different kit
 const story=$('story'),stage=story.querySelector('.stage'),meadow=story.querySelector('.meadow'),wash=story.querySelector('.wash'),world=story.querySelector('.world'),duo=story.querySelector('.duo'),cardsEl=$('cards'),stopEl=$('stop'),hint=story.querySelector('.hint');
-const CATS=[['חגים','מארז חגי השנה','כל חגי השנה – מראש השנה ועד שבועות'],['עונות','עונות השנה','סתיו, חורף, אביב וקיץ בגן'],['טבע ומדע','חוקרים את הטבע','תצפית, גילוי ולמידה בחצר'],['אוריינות','אותיות בעברית','אותיות, צלילים והכנה לכיתה א׳'],['מספרים','דפי ספרות להדפסה','ספרות, כמויות ומשחקי ספירה'],['צבעים','צבעים וצורות','מיון, התאמה ויצירה'],['עולם הרגש','רגשות','הכרת רגשות, שיח וחברות'],['שלטים','שלטי שירותים ודלתות','שלטים ולוחות מעוצבים לכל פינה בגן'],['התארגנות','טפסים לאסיפת הורים','פתיחת שנה ואסיפות הורים בקלות']]
+const CNAME={'טבע ומדע':'טבע ומדע','אוריינות':'אותיות וקריאה','התארגנות':'התארגנות לגן'},CBTN={'חגים':'לכל ערכות החגים','עונות':'לכל ערכות העונות','טבע ומדע':'לכל ערכות הטבע והמדע','אוריינות':'לכל ערכות האותיות','מספרים':'לכל ערכות המספרים','צבעים':'לכל ערכות הצבעים','עולם הרגש':'לכל ערכות עולם הרגש','שלטים':'לכל השלטים','התארגנות':'לכל ערכות ההתארגנות'},cn=c=>CNAME[c]||c;
+const CATS=[['חגים','מארז חגי השנה','כל חגי השנה, מראש השנה ועד שבועות'],['עונות','עונות השנה','סתיו, חורף, אביב וקיץ בגן'],['טבע ומדע','חוקרים את הטבע','תצפיות, גילויים ולמידה בחצר הגן'],['אוריינות','אותיות בעברית','אותיות, צלילים והכנה לכיתה א׳'],['מספרים','דפי ספרות להדפסה','ספרות, כמויות ומשחקי ספירה'],['צבעים','צבעים וצורות','מיון, התאמה ויצירה'],['עולם הרגש','רגשות','מכירים רגשות, משוחחים ומחזקים חברויות'],['שלטים','שלטי שירותים ודלתות','שלטים ולוחות מעוצבים לכל פינה בגן'],['התארגנות','טפסים לאסיפת הורים','פתיחת שנה ואסיפות הורים, בלי לחץ']]
  .map(([c,main,line])=>({c,line,k:kits.find(k=>k.t===main),list:kits.map((k,i)=>({k,i})).filter(x=>x.k.tags.includes(c))})).filter(x=>x.k&&x.list.length);
 const route=CATS;
 const N=route.length+2,K=N;
@@ -2048,9 +2032,9 @@ const stand=s=>`<svg viewBox="0 0 160 200"><ellipse cx="80" cy="192" rx="66" ry=
 const easel=k=>`<div class="esl"><div class="bd">${pic(k)}</div><svg viewBox="0 0 160 70" class="lg"><path d="M40 0 22 64M120 0l18 64M80 0v62" stroke="${C.wood}" stroke-width="7" stroke-linecap="round"/><ellipse cx="80" cy="66" rx="62" ry="4" fill="#2e4a1c" opacity=".18"/></svg></div>`;
 world.innerHTML=route.map(r=>`<div class="it">${easel(r.k)}</div>`).join('')+`<div class="it last" style="height:min(32vh,44vw)">${pocket}</div>`;
 const items=[...world.children];
-const drawCards=()=>{cardsEl.innerHTML=`<div class="card intro"><div><h3>כל בוקר בגן הוא הרפתקה חדשה</h3><p>גללו למטה ובואו נצא לטיול קטן.</p></div></div>`+
- route.map((r,n)=>`<div class="card kc"><div class="th" style="background:${r.k.bg}">${pic(r.k)}</div><div><span class="tag">עצירה ${n+1} מתוך ${route.length} · ${r.list.length} ${r.list.length>1?'מוצרים':'מוצר'}</span><h3>${r.c}</h3><p>${r.line}</p><div class="mini">${r.list.slice(0,4).map(({k})=>`<span title="${k.t}">${pic(k)}</span>`).join('')}${r.list.length>4?`<b>+${r.list.length-4}</b>`:''}</div><div class="row"><button type="button" class="btn warm" data-cat="${r.c}">לכל ${r.c==='עולם הרגש'?'ערכות עולם הרגש':r.c==='שלטים'?'השלטים':r.c==='התארגנות'?'ערכות ההתארגנות':'ערכות ה'+r.c}</button></div></div></div>`).join('')+
- `<div class="card end"><div><h3>והכול מחכה לך בקשת בגן</h3><p>כל הערכות, השלטים והלוחות – בחנות אחת.</p><div class="row"><a class="btn" href="#kits">לכל הערכות</a></div></div></div>`;
+const drawCards=()=>{cardsEl.innerHTML=`<div class="card intro"><div><h3>כל בוקר בגן הוא הרפתקה חדשה</h3><p>גללו למטה, ונצא יחד לטיול קטן בין הערכות.</p></div></div>`+
+ route.map((r,n)=>`<div class="card kc"><div class="th" style="background:${r.k.bg}">${pic(r.k)}</div><div><span class="tag">תחנה ${n+1} מתוך ${route.length} · ${r.list.length>1?r.list.length+' ערכות':'ערכה אחת'}</span><h3>${cn(r.c)}</h3><p>${r.line}</p><div class="mini">${r.list.slice(0,4).map(({k})=>`<span title="${k.t}">${pic(k)}</span>`).join('')}${r.list.length>4?`<b>+${r.list.length-4}</b>`:''}</div><div class="row"><button type="button" class="btn warm" data-cat="${r.c}">${CBTN[r.c]||'לכל הערכות'}</button></div></div></div>`).join('')+
+ `<div class="card end"><div><h3>וכל זה מחכה לך בקשת בגן</h3><p>כל הערכות, השלטים והלוחות במקום אחד.</p><div class="row"><a class="btn" href="#kits">לכל הערכות</a></div></div></div>`;
  cards=[...cardsEl.children];onScroll()};
 let cards=[];
 cardsEl.addEventListener('click',e=>{const c=e.target.closest('button[data-cat]');if(c){pick(c.dataset.cat);goHash('#kits');return}const b=e.target.closest('button[data-i]');if(b)toggle(+b.dataset.i)});
@@ -2084,7 +2068,7 @@ const drawStory=()=>{
  const stopR=near>0&&near<N-1?route[near-1]:null,kitStop=stopR&&stopR.k;
  wash.style.backgroundColor=kitStop&&dist<.45?kitStop.c+'40':'transparent';
  items.forEach((el,n)=>{const d=Math.abs(p-P[n+1])*(N-1);el.style.transform=`translateX(-50%) scale(${.86+.14*Math.max(0,1-d/.5)})`});
- stopEl.textContent=stopR?`עצירה ${near} · ${stopR.c}`:near===N-1?'הגענו!':'יוצאים לדרך';
+ stopEl.textContent=stopR?`תחנה ${near} · ${cn(stopR.c)}`:near===N-1?'הגענו!':'יוצאים לדרך';
  hint.style.opacity=Math.max(0,1-p*20);
 };
 
@@ -2118,42 +2102,6 @@ form.addEventListener('submit',async e=>{e.preventDefault();const n=form.fname.v
  const c={terms:true,mkt:$('gmkt').checked,role:form.role.value};sv('kb-consent',{...c,at:Date.now()});
  const btn=form.querySelector('button[type=submit]');btn.disabled=true;const {error}=await kbAuth.magic(m,c);btn.disabled=false;
  ok.textContent=error?'לא הצלחנו לשלוח, נסו שוב בעוד דקה.':`תודה ${n}! 📬 שלחנו קישור למייל. לוחצים עליו, ונכנסים לאזור האישי שבו הדף והתכנים החינמיים מחכים לך.`});
-/* prize wheel (the draw and the coupon are made on the server) */
-addEventListener('DOMContentLoaded',()=>{const A=window.kbAuth;if(!A||!A.enabled)return;
- const fab=$('wfab'),mod=$('wmod'),svg=$('wsvg'),spin=$('wspin'),msg=$('wmsg');let cfg=null,rot=0,busy=false;
- const COL=['#e8673c','#f9c846','#8dbb5a','#7cc0e0','#b99ad8','#f39a4a','#5fa38a','#f07fa0'];
- const draw=()=>{const P=cfg.prizes,n=P.length,a=2*Math.PI/n,R=100;svg.setAttribute('viewBox','-112 -112 224 224');
-  svg.innerHTML=P.map((p,i)=>{const a0=i*a-Math.PI/2,a1=a0+a,x0=R*Math.cos(a0),y0=R*Math.sin(a0),x1=R*Math.cos(a1),y1=R*Math.sin(a1),m=a0+a/2,deg=m*180/Math.PI;
-   return `<path d="M0 0L${x0.toFixed(2)} ${y0.toFixed(2)}A${R} ${R} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)}Z" fill="${COL[i%COL.length]}" stroke="#fff" stroke-width="2"/><text transform="rotate(${deg.toFixed(1)}) translate(62 0) rotate(90)" text-anchor="middle" dominant-baseline="middle" font-family="Rubik" font-weight="700" font-size="${n>6?10:12}" fill="#fff">${esc(p.label)}</text>`}).join('')+'<circle r="100" fill="none" stroke="#fff" stroke-width="4"/><circle r="105" fill="none" stroke="#3f5d48" stroke-width="10"/>'+Array.from({length:16},(_,i)=>{const t=i*Math.PI/8;return `<circle class="wbulb${i%2?' o':''}" cx="${(105*Math.cos(t)).toFixed(2)}" cy="${(105*Math.sin(t)).toFixed(2)}" r="2.8" fill="#f9c846"/>`}).join('')};
- const open=async()=>{mod.hidden=false;document.body.style.overflow='hidden';draw();await state()};
- const close=()=>{mod.hidden=true;document.body.style.overflow=''};
- const state=async()=>{spin.disabled=false;msg.innerHTML='';const u=await A.user();
-  if(!u){spin.disabled=true;msg.innerHTML='כדי לסובב צריך להיות מחוברת 💛<br><button type="button" class="btn warm" data-wl>כניסה או הרשמה</button>';return}
-  const pr=await A.profile();if(pr&&!pr.marketing_at){spin.disabled=true;msg.innerHTML='הגלגל מיועד לחברות שמאשרות דיוור (ככה שולחים לך את ההטבות). אפשר לבטל בכל רגע.<br><button type="button" class="btn warm" data-wm>מצטרפת לדיוור ומסובבת 🎉</button>'}};
- const conf=()=>{for(let i=0;i<22;i++){const e=document.createElement('span');e.className='wcf';e.textContent=['🎉','✨','🌈','⭐','🎁'][i%5];e.style.setProperty('--x',(Math.random()*500-250)+'px');e.style.setProperty('--y',(Math.random()*-400-60)+'px');e.style.setProperty('--r',(Math.random()*720-360)+'deg');document.body.appendChild(e);setTimeout(()=>e.remove(),1500)}};
- spin.onclick=async()=>{if(busy)return;busy=true;spin.disabled=true;msg.textContent='מסובבים…';
-  const {data,error}=await A.sb.rpc('spin_wheel');const r=data&&data[0];
-  if(error||!r){msg.textContent='משהו השתבש, נסי שוב בעוד רגע';busy=false;spin.disabled=false;return}
-  if(r.status==='wait'){try{localStorage.setItem(NK,new Date(r.next_at).getTime())}catch(e){}msg.innerHTML=`כבר סובבת 💛 הסיבוב הבא שלך: <b>${new Date(r.next_at).toLocaleDateString('he-IL')}</b>`;busy=false;return}
-  if(r.status==='marketing'||r.status==='login'||r.status==='profile'){busy=false;await state();return}
-  if(r.status==='closed'){msg.textContent='הגלגל סגור כרגע. נעדכן כשייפתח שוב!';busy=false;return}
-  const n=cfg.prizes.length,a=360/n,jit=(Math.random()-.5)*a*.6;rot+=360*6+((360-(r.idx*a+a/2)-rot%360)+360)%360+jit;
-  svg.style.transform=`rotate(${rot}deg)`;
-  try{localStorage.setItem(NK,Date.now()+(cfg.every_days||30)*864e5)}catch(e){}setTimeout(()=>{conf();busy=false;
-   msg.innerHTML=`<div class="wwin">🎉 זכית ב<b>${esc(r.prize)}</b>!${r.code?`<b class="code">${esc(r.code)}</b><small>קוד אישי לשימוש אחד · בתוקף עד ${new Date(r.expires_at).toLocaleDateString('he-IL')}</small><br><button type="button" class="btn warm" data-wuse="${esc(r.code)}">לשימוש בסל</button><button type="button" class="btn alt" data-wcp="${esc(r.code)}">העתקה</button>`:''}</div>`},matchMedia('(prefers-reduced-motion: reduce)').matches?50:5400)};
- msg.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
-  if(t.hasAttribute('data-wl')){close();openAcct()}
-  else if(t.hasAttribute('data-wm')){t.disabled=true;try{await A.setMarketing(true);await state()}catch(x){t.disabled=false}}
-  else if(t.dataset.wcp){navigator.clipboard?.writeText(t.dataset.wcp);t.textContent='הועתק ✓'}
-  else if(t.dataset.wuse){close();$('coupon').value=t.dataset.wuse;openCart();say('הקוד הוכנס לסל. מוסיפים ערכות ולוחצים "הפעלה" 🎁')}});
- const NK='kb-wheel-next',autoOpen=()=>{let next=0,seen=0;try{next=+localStorage.getItem(NK)||0;seen=sessionStorage.getItem('kb-wheel-sess')}catch(e){}
-  if(seen||Date.now()<next)return;
-  setTimeout(()=>{const busyUI=document.querySelector('#pvw:not([hidden]),#sbox:not([hidden]),#inst.on')||document.body.matches('.cart-open,.acct-open');if(busyUI||!mod.hidden)return;
-   try{sessionStorage.setItem('kb-wheel-sess',1)}catch(e){}open()},1200)};
- fab.onclick=open;$('wx').onclick=close;mod.addEventListener('click',e=>{if(e.target===mod)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!mod.hidden)close()});
- document.addEventListener('click',e=>{if(e.target.closest('[data-wheel]')){e.preventDefault();if(cfg)open()}});
- A.sb.from('site_settings').select('value').eq('key','wheel').maybeSingle().then(({data})=>{if(data&&data.value&&data.value.enabled&&(data.value.prizes||[]).length){cfg=data.value;fab.hidden=false;document.body.classList.add('wheel-on');autoOpen()}});
-});
 /* accessibility menu (choices saved on this device) */
 {const H=document.documentElement,K='kb-a11y',P=$('a11y'),B=$('a11yb'),all=[...P.querySelectorAll('[data-a]')];
  const get=()=>{try{return JSON.parse(localStorage.getItem(K))||[]}catch(e){return[]}};
@@ -2260,8 +2208,8 @@ const brain=q=>{const K=KB(),t=norm(q);
  if(has(q,/החודש|עכשיו|חג הקרוב|לוח שנה|תקופה|מה מכינים/)){const L=(K.MONTHS[M]||[]).map(kitByName).filter(i=>i>=0);return {a:`אנחנו ב${HM[M]} 📅 אלה הערכות שהכי מתאימות לתקופה:`,cards:L.slice(0,3),go:['ללוח השנה','#year'],s:['משהו חינמי','יש הנחה?']}}
  const age=ageOf(q);if(age){const L=K.kits.map((k,i)=>({k,i})).filter(x=>x.k.img&&inAge(x.k.age,age)).sort((a,b)=>(b.k.hot?1:0)-(a.k.hot?1:0)).slice(0,3).map(x=>x.i);
   return L.length?{a:`לגיל ${age} הייתי ממליצה על אלה 👇`,cards:L,free:K.FREE.filter(f=>f.ready&&inAge(f.age,age)).slice(0,1),s:['ערכה לחודש הזה','איך מדפיסים?']}:{a:`הערכות שלנו מתאימות לגילאי 3–6. לגיל ${age} שווה להציץ בדפים החינמיים 💛`,go:['לדפים החינמיים','#freebies']}}
- if(has(q,/מחיר|עולה|הנחה|קופון|מבצע|זול|יקר/))return {a:`מחירי הערכות מתחילים מ-₪${Math.min(...K.kits.map(k=>k.p))}. קונים ${K.BUNDLE||3} ערכות או יותר? מקבלים ${Math.round((K.OFF||.15)*100)}% הנחת חבילה אוטומטית בסל. ובמועדון יש ערכה חדשה כל חודש במחיר משתלם 🎁`,go:['למועדון ⭐','#club'],s:['מה זה המועדון?','גלגל ההפתעות']};
- if(has(q,/גלגל|הפתעה|לזכות/))return {a:'בגלגל ההפתעות כל סיבוב זוכה בקוד הנחה אישי 🎡 צריך רק להיות מחוברת ולאשר דיוור.',act:['לסובב עכשיו 🎡','wheel']};
+ if(has(q,/מחיר|עולה|הנחה|קופון|מבצע|זול|יקר/))return {a:`מחירי הערכות מתחילים מ-₪${Math.min(...K.kits.map(k=>k.p))}. קונים ${K.BUNDLE||3} ערכות או יותר? מקבלים ${Math.round((K.OFF||.15)*100)}% הנחת חבילה אוטומטית בסל. ובמועדון יש ערכה חדשה כל חודש במחיר משתלם 🎁`,go:['למועדון ⭐','#club'],s:['מה זה המועדון?','איך צוברים נקודות?']};
+ if(has(q,/נקוד|קרדיט|צביר|לצבור/))return {a:'על כל ₪1 שמשלמים מקבלים נקודה 🌟 כל 100 נקודות שוות ₪5 הנחה בקנייה הבאה. רואים את היתרה באזור האישי, ובסל אפשר לסמן שימוש בנקודות.',s:['איך מדפיסים?','ערכה לחודש הזה']};
  if(has(q,/מקבל|הורד|מייל|קובץ|pdf|שליחה|מתי מגיע/))return {a:'מיד אחרי הרכישה נשלח למייל קובץ PDF. אפשר להוריד אותו שוב בכל זמן מהאזור האישי 📬',s:['איך מדפיסים?','אפשר לשתף?']};
  if(has(q,/הדפס|מדפיס|שחור|לבן|דיו|צבעוני|a4|נייר/))return {a:'כל ערכה מגיעה בשתי גרסאות: צבעונית, וחסכונית בדיו בשחור-לבן. מדפיסים על A4 רגיל, בבית או בגן 🖨️',s:['איך מקבלים את הקובץ?','ערכה לגיל 5']};
  if(has(q,/לשתף|רישיון|רשיון|גננת אחרת|להעביר|חברה/))return {a:'הרישיון אישי לגן אחד. אם עוד גננת רוצה את הערכה, היא מוזמנת לרכוש אותה כאן. אפשר לשתף איתה את הדפים החינמיים בוואטסאפ 💛'};
@@ -2286,7 +2234,7 @@ const ask=q=>{q=String(q||'').trim();if(!q||busy)return;busy=true;msg(E(q),'u');
  setTimeout(()=>{ty.remove();let h=r.html?r.a:E(r.a).replace(/&lt;br&gt;/g,'<br>').replace(/&lt;(\/?)b&gt;/g,'<$1b>');
   const cards=(r.cards||[]).map(kitCard).join('')+(r.free||[]).map(freeCard).join('');msg(h+(cards?`<div class="kcs">${cards}</div>`:''),'me');
   let ex=null;if(r.go){ex=document.createElement('button');ex.type='button';ex.className='go';ex.textContent=r.go[0];ex.onclick=()=>{close();goHash(r.go[1])}}
-  if(r.act){ex=document.createElement('button');ex.type='button';ex.className='go';ex.textContent=r.act[0];ex.onclick=()=>{close();if(r.act[1]==='cart')KB().openCart?.();else if(r.act[1]==='acct')KB().openAcct?.();else if(r.act[1]==='wheel'){const w=$('wfab');if(w&&!w.hidden)w.click();else alert('הגלגל סגור כרגע, נעדכן כשייפתח שוב 💛')}}}
+  if(r.act){ex=document.createElement('button');ex.type='button';ex.className='go';ex.textContent=r.act[0];ex.onclick=()=>{close();if(r.act[1]==='cart')KB().openCart?.();else if(r.act[1]==='acct')KB().openAcct?.();}}
   if(r.wa){ex=document.createElement('a');ex.className='go wa';ex.href='https://wa.me/'+WA+'?text='+encodeURIComponent('היי, הגעתי מהאתר של קשת בגן 😊');ex.target='_blank';ex.rel='noopener';ex.textContent='המשך בוואטסאפ'}
   chips(r.s,ex);busy=false;btn.classList.remove('talk')},wait)};
 B.addEventListener('click',e=>{const k=e.target.closest('[data-ck]'),a=e.target.closest('[data-ca]'),g=e.target.closest('[data-cg]');
