@@ -1090,7 +1090,6 @@ html.a-na .mqr{animation:none!important}
   <span class="tw" style="top:6%;right:30%;width:14px;height:14px;animation-delay:1.6s" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z"/></svg></span>
   <img class="mimg" src="img/hero.jpg?v=3" alt="קשת, עננים, ספרים ועפרונות צבעוניים">
   <div class="txt">
-    <button type="button" class="hi" data-chat><span class="av" id="av" aria-hidden="true"></span>היי, נעים להכיר! כאן קשת בגן <span class="hcta">דברו איתי 💬</span></button>
     <h1>עולם של יצירה, למידה <span class="ul">והשראה לגן<svg viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true"><path d="M4 10q50-8 96-2t96-2" fill="none" stroke="#f39a4a" stroke-width="5" stroke-linecap="round"/></svg></span></h1>
     <p class="lead">ערכות פעילות מעוצבות להדפסה, רעיונות ליצירה ומשחק – הכול במקום אחד, לגננות, לסייעות ולהורים.</p>
     <div class="who" role="group" aria-label="למי האתר">
@@ -1918,7 +1917,7 @@ $('qa').innerHTML=qa.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></
 // hero characters + avatar (copies of the story duo)
 {const src=document.querySelector('.duo svg');const hd=document.querySelector('.hduo');
  const c=src.cloneNode(true);c.querySelector('.tab').classList.add('wave');c.querySelector('.spark')?.remove();hd.prepend(c);const hi=document.createElement('img');hi.className='dimg';hi.src='img/duo-walk.webp?v=1';hi.alt='';hd.prepend(hi);
- const av=src.cloneNode(true);av.setAttribute('viewBox','84 28 76 76');av.querySelectorAll('.bob2,ellipse').forEach(e=>e.remove());$('av').append(av);}
+ const av=src.cloneNode(true);av.setAttribute('viewBox','84 28 76 76');av.querySelectorAll('.bob2,ellipse').forEach(e=>e.remove());$('av')?.append(av);}
 // story: each stop is a different kit
 const story=$('story'),stage=story.querySelector('.stage'),meadow=story.querySelector('.meadow'),wash=story.querySelector('.wash'),world=story.querySelector('.world'),duo=story.querySelector('.duo'),cardsEl=$('cards'),stopEl=$('stop'),hint=story.querySelector('.hint');
 const CATS=[['חגים','מארז חגי השנה','כל חגי השנה – מראש השנה ועד שבועות'],['עונות','עונות השנה','סתיו, חורף, אביב וקיץ בגן'],['טבע ומדע','חוקרים את הטבע','תצפית, גילוי ולמידה בחצר'],['אוריינות','אותיות בעברית','אותיות, צלילים והכנה לכיתה א׳'],['מספרים','דפי ספרות להדפסה','ספרות, כמויות ומשחקי ספירה'],['צבעים','צבעים וצורות','מיון, התאמה ויצירה'],['עולם הרגש','רגשות','הכרת רגשות, שיח וחברות'],['שלטים','שלטי שירותים ודלתות','שלטים ולוחות מעוצבים לכל פינה בגן'],['התארגנות','טפסים לאסיפת הורים','פתיחת שנה ואסיפות הורים בקלות']]
