@@ -7,6 +7,8 @@
    הזמן כולו נשלט מבחוץ דרך window.__seek(t), כך שאפשר לרנדר כל פריים בדיוק. */
 (() => {
   const E = window.EPISODE, stage = document.getElementById('stage');
+  const SW = E.w || 1280, SH = E.h || 720; stage.style.width = SW + 'px'; stage.style.height = SH + 'px';
+  if (SH > SW) document.body.classList.add('vert');
   const EASE = {pop:'cubic-bezier(.3,1.5,.5,1)', draw:'cubic-bezier(.45,0,.2,1)', grow:'cubic-bezier(.5,0,.2,1)'};
   const DUR = {pop:.6, up:.7, down:.7, fade:.6, fromR:.8, fromL:.8, grow:.9, zoom:1.2, draw:1.6, fadeOut:.5, popOut:.4, upOut:.5};
   let t = 0; const cues = [];
@@ -29,7 +31,7 @@
   const c0 = ch.length ? ch[0].start : 0, c1 = ch.length ? ch[ch.length - 1].start + ch[ch.length - 1].d : 0;
   html += `<div class="chrome" style="animation:sceneIn .5s ease ${c0+.3}s both, sceneOut .45s ease ${c1-.45}s forwards">
     <div class="brand">${logo}האקדמיה של קשת בגן</div>
-    <div class="epi">${E.course} · פרק ${E.num}</div></div>
+    ${E.tag !== false ? `<div class="epi">${E.tag || E.course + ' · פרק ' + E.num}</div>` : ''}</div>
     <div class="prog"><i style="animation:grow ${total}s linear 0s both"></i></div>`;
   stage.innerHTML = html;
 
@@ -52,12 +54,12 @@
   E.scenes.forEach((s, i) => i && cues.push({t: s.start, k: 'scene'}));
 
   const seek = x => { t = Math.max(0, Math.min(total, x)); document.getAnimations().forEach(a => { a.pause(); a.currentTime = t * 1000; }); };
-  window.__total = total; window.__cues = cues; window.__seek = seek;
+  window.__total = total; window.__cues = cues; window.__size = [SW, SH]; window.__bpm = E.bpm || 92; window.__seek = seek;
   window.__ready = document.fonts.ready.then(() => Promise.all([...stage.querySelectorAll('img')].map(i => i.decode().catch(() => {})))).then(() => { seek(0); return total; });
 
   if (new URLSearchParams(location.search).has('render')) { document.body.classList.add('render'); return; }
   // תצוגה מקדימה: נגן קטן עם גרירה
-  const fit = () => stage.style.transform = `scale(${Math.min(innerWidth / 1280, (innerHeight - 60) / 720)})`;
+  const fit = () => stage.style.transform = `scale(${Math.min(innerWidth / SW, (innerHeight - 60) / SH)})`;
   addEventListener('resize', fit); fit();
   document.body.insertAdjacentHTML('beforeend', `<div id="ui"><button id="pp">⏸</button><input id="sc" type="range" min="0" max="${total}" step=".01" value="0"><span id="tm"></span></div>`);
   let playing = true, last = performance.now();

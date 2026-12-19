@@ -33,7 +33,7 @@ def bass(f, dur=.6, amp=.16):
     t = np.arange(int(dur * SR)) / SR
     return amp * np.exp(-t * 4) * np.minimum(1, t * 200) * np.sin(2*np.pi*f*t)
 
-bpm = 92; beat = 60 / bpm; bar = 4 * beat
+bpm = cfg.get('bpm', 92); beat = 60 / bpm; bar = 4 * beat
 # C – Am – F – G, שני תיבות לכל אקורד בפרק הזמן
 prog = [(60, [60, 64, 67]), (57, [57, 60, 64]), (53, [53, 57, 60]), (55, [55, 59, 62])]
 penta = [0, 2, 4, 7, 9]

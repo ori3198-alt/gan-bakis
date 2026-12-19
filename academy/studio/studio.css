@@ -77,3 +77,8 @@ p{margin:0}
 #ui button{font:inherit;padding:6px 14px;border-radius:99px;border:0;cursor:pointer}
 body.render #ui{display:none}
 .mini{width:64px;height:64px;display:inline-block;filter:drop-shadow(0 6px 10px #6b553a22)}
+/* פורמט אנכי (שורטס / רילס) */
+body.vert .brand{top:70px;right:50%;transform:translateX(50%);font-size:30px;padding:12px 30px 12px 24px}
+body.vert .brand svg{width:50px;height:42px}
+body.vert .prog{top:0;bottom:auto;height:12px}
+body.vert .prog i{transform-origin:right}
