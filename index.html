@@ -2494,8 +2494,8 @@ rail.addEventListener('click',e=>{if(e.target!==th)mv(e.clientY)});
 </script>
 <script>
 /* anonymous "someone visited" ping to the owner's phone: once per visit, no personal details, not for the owner herself */
-addEventListener('load',()=>setTimeout(()=>{try{if(location.protocol!=='https:'||navigator.webdriver||localStorage.getItem('kb-owner')||sessionStorage.getItem('kb-v'))return;sessionStorage.setItem('kb-v',1);
- const go=n=>{const A=window.kbAuth;if(A&&A.sb){A.sb.rpc('notify_visit',{p_page:({'':'דף הבית',top:'דף הבית',kits:'ערכות נושא',freebies:'דפים חינמיים',story:'טיול בערכות',year:'לוח השנה',club:'המועדון',coffee:'הפסקת קפה',about:'עליי',tip:'רעיון שבועי',songs:'שרים ולומדים',faq:'שאלות נפוצות',free:'דפים חינמיים'})[(location.hash||'').slice(1)]||'דף הבית'}).then(()=>{},()=>{})}else if(n<10)setTimeout(()=>go(n+1),500)};go(0)}catch(e){}},1500));
+addEventListener('load',()=>setTimeout(()=>{try{if(location.protocol!=='https:'||navigator.webdriver||/bot|crawl|spider|slurp|lighthouse|headless|inspectiontool|preview|facebookexternal|whatsapp/i.test(navigator.userAgent)||localStorage.getItem('kb-owner')||sessionStorage.getItem('kb-v'))return;sessionStorage.setItem('kb-v',1);
+ const go=n=>{const A=window.kbAuth;if(A&&A.sb){A.sb.rpc('notify_visit',{p_page:({'':'דף הבית',top:'דף הבית',kits:'ערכות נושא',freebies:'דפים חינמיים',story:'טיול בערכות',year:'לוח השנה',club:'המועדון',coffee:'הפסקת קפה',about:'עליי',tip:'רעיון שבועי',songs:'שרים ולומדים',faq:'שאלות נפוצות',free:'דפים חינמיים'})[(location.hash||'').slice(1)]||'דף הבית',p_dev:(matchMedia('(display-mode: standalone)').matches||navigator.standalone)?'מהאפליקציה':(/Mobi|Android|iPhone/i.test(navigator.userAgent)?'מהטלפון':'מהמחשב')}).then(()=>{},()=>{})}else if(n<10)setTimeout(()=>go(n+1),500)};go(0)}catch(e){}},1500));
 </script>
 <script>
 /* friendly share button: native share sheet on phones/app, copy link elsewhere */

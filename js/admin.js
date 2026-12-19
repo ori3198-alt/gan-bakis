@@ -92,6 +92,7 @@
     <div class="card"><h2>📬 דיוורים שנשלחו</h2><div class="wrap"><table><thead><tr><th>תאריך</th><th>כותרת</th><th>נשלחו</th><th>קופון</th></tr></thead><tbody>
       ${K.map(k => `<tr><td>${d(k.created_at)}</td><td>${esc(k.subject)}</td><td>${k.sent}${k.failed ? ` <span class="err">(${k.failed} נכשלו)</span>` : ''}</td><td>${k.coupon_mode === 'none' ? '—' : (k.coupon_mode === 'personal' ? 'אישי · ' : 'משותף · ') + esc(k.coupon_info)}</td></tr>`).join('') || '<tr><td colspan="4">עוד לא נשלח דיוור</td></tr>'}
     </tbody></table></div></div>
+    <div class="card"><h2>👀 כניסות לאתר</h2><div id="visbox"><p class="hint">טוען…</p></div></div>
     <div class="card"><h2>👩‍🏫 משתמשות</h2><p class="bar"><button class="btn alt" id="exp">⬇ רשימת מי שאישרו דיוור (Excel)</button><button class="btn alt" id="expc">📄 כל האסמכתאות להסכמות (Excel)</button></p><div class="wrap"><table><thead><tr><th>שם</th><th>מייל</th><th>תפקיד</th><th>נרשמה</th><th>דיוור</th><th>אסמכתא</th></tr></thead><tbody>
       ${U.map(x => `<tr><td>${esc(x.name)}</td><td dir="ltr">${esc(x.email)}</td><td>${esc(x.role)}</td><td>${d(x.created_at)}</td><td>${x.marketing_at ? '✅' : '—'}</td><td><button class="s on" data-cons="${esc(x.id)}">📄 הצגה</button></td></tr>`).join('') || '<tr><td colspan="6">עוד אין משתמשות</td></tr>'}
     </tbody></table></div><div id="consbox"></div><p class="bar"><button class="btn alt" id="delc">🗂️ אסמכתאות של חשבונות שנמחקו</button></p><div id="delbox"></div></div>`);
@@ -182,6 +183,17 @@
         ${rows.map(c => `<tr><td>${dt(c.created_at)}</td><td dir="ltr">${esc(c.email || '')}</td><td>${KN[c.kind] || c.kind}</td><td>${c.granted ? '✅ אישרה' : '❌'}</td><td>${esc(c.doc_version || '')}</td></tr>`).join('') || '<tr><td colspan="5">אין חשבונות שנמחקו</td></tr>'}
         </tbody></table><p class="hint">התיעוד נשמר גם אחרי שהחשבון נמחק, כולל מתי אושר התקנון ואיזו גרסה.</p></div>`;
     };
+    (async () => {
+      const box = document.getElementById('visbox'); if (!box) return;
+      const since = new Date(); since.setHours(0, 0, 0, 0); const week = new Date(Date.now() - 7 * 864e5);
+      const [{ count: today }, { count: wk }, { data: last }] = await Promise.all([
+        sb.from('visit_log').select('id', { count: 'exact', head: true }).gte('at', since.toISOString()),
+        sb.from('visit_log').select('id', { count: 'exact', head: true }).gte('at', week.toISOString()),
+        sb.from('visit_log').select('at,page,device').order('at', { ascending: false }).limit(25)]);
+      box.innerHTML = `<div class="stats"><div><b>${today ?? 0}</b><span>כניסות היום</span></div><div><b>${wk ?? 0}</b><span>כניסות ב-7 הימים האחרונים</span></div></div>
+        <div class="wrap"><table><thead><tr><th>מתי</th><th>עמוד</th><th>מאיפה</th></tr></thead><tbody>${(last || []).map(v => `<tr><td>${dt(v.at)}</td><td>${esc(v.page)}</td><td>${esc(v.device || '')}</td></tr>`).join('') || '<tr><td colspan="3">עוד אין כניסות ביומן</td></tr>'}</tbody></table></div>
+        <p class="hint">אנונימי לגמרי: בלי שם, בלי מייל ובלי כתובת IP. הכניסות שלך מהמכשירים שלך לא נספרות.</p>`;
+    })();
     document.getElementById('expc').onclick = async () => {
       const { data } = await sb.from('consent_log').select('*').order('created_at');
       download('keshet-bagan-consents.csv', csv([['תאריך ושעה', 'מייל', 'מה', 'החלטה', 'גרסה', 'קישור לנוסח', 'טביעת אצבע (SHA-256)', 'IP', 'דפדפן'], ...(data || []).map(c => [dt(c.created_at), c.email, KN[c.kind], c.granted ? 'אישרה' : 'ביטלה', c.doc_version, c.doc_url, c.doc_sha256, c.ip, c.user_agent])]));
