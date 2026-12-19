@@ -1107,6 +1107,61 @@ html.a-na .mqr{animation:none!important}
 #vmod .vx{position:absolute;top:10px;left:10px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:#fffe;cursor:pointer;font-size:18px}
 @media (max-width:900px){.cperks{grid-template-columns:repeat(2,1fr);gap:10px}.cperks div{padding:12px}.cperks span{width:40px;height:40px;font-size:20px}.club .plan.top{transform:none}.cfh{flex-direction:column;text-align:center;gap:14px}.cup{width:86px;height:86px;font-size:44px}.cfg{grid-template-columns:1fr}}
 </style>
+<style>
+/* coffee strip list */
+.hcl{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0 0 18px}
+.hcl li{background:#ffffff22;border:1px solid #ffffff44;color:#fff;border-radius:999px;padding:5px 14px;font-size:15px;font-weight:600}
+.hct p b{color:#ffd9a8}
+/* idea of the week: louder */
+.tipw{background:linear-gradient(180deg,#fff6d8,#ffe7a3);position:relative;padding-block:46px 60px!important}
+.tipw::before{content:"";position:absolute;inset:0;background:radial-gradient(#f2b52a33 2px,transparent 2.5px) 0 0/26px 26px;pointer-events:none}
+.tipw .wrap{position:relative}
+.tph{justify-content:center;flex-direction:column;gap:12px;margin-bottom:22px}
+.tpk{font-size:clamp(28px,3.6vw,44px)!important;font-weight:900!important;padding:14px 34px!important;background:#fff!important;color:#3b3326;border:4px solid var(--sun);box-shadow:0 12px 30px #f2b52a55!important;animation:none!important}
+.tpk i{font-style:normal;display:inline-block;animation:tbulb 1.6s ease-in-out infinite}
+.tpk em{font-style:normal;color:var(--coral)}
+@keyframes tbulb{0%,100%{transform:rotate(-10deg) scale(1)}50%{transform:rotate(10deg) scale(1.18);filter:drop-shadow(0 0 8px #ffd84a)}}
+.tpc{border:4px solid #fff!important;box-shadow:0 24px 60px #c98a1a33!important}
+/* nav pills */
+header nav a.navtip{background:#fff3c4;border-radius:999px;padding-inline:12px}
+header nav a.navsong{background:#efe4fb;border-radius:999px;padding-inline:12px}
+/* hero idea button */
+.tipbtn{display:flex;align-items:center;gap:12px;margin:16px auto 0;max-width:420px;text-align:right;text-decoration:none;color:#3b3326;background:linear-gradient(135deg,#fff7d1,#ffe28a);border:3px solid #fff;border-radius:22px;padding:12px 18px;box-shadow:0 10px 26px #f2b52a55;transition:transform .2s}
+.tipbtn:hover{transform:translateY(-3px) rotate(-1deg)}
+.tipbtn .tbi{font-size:34px;animation:tbulb 1.6s ease-in-out infinite}
+.tipbtn b{display:block;font-size:19px}.tipbtn small{color:#7a6a4f;font-size:14px}
+.tipbtn .go{margin-inline-start:auto;font-size:22px;color:var(--coral)}
+/* songs */
+.songs{background:linear-gradient(180deg,#f7f0ff,#fff6fb)}
+.sgh{text-align:center;max-width:640px;margin:0 auto 26px}
+.sgk{display:inline-block;background:#9a87d8;color:#fff;border-radius:999px;padding:6px 16px;font-weight:800;font-size:15px}
+.sgh h2{font-size:clamp(32px,4vw,50px);margin:10px 0 6px}.sgh h2 em{font-style:normal;color:#9a6fd6}
+.sgh p{color:#5d5446;font-size:18px}
+.sgg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.sgc{position:relative;display:flex;align-items:center;gap:14px;background:#fff;border-radius:24px;padding:14px;box-shadow:0 8px 22px #6b4fa01a;border:3px solid #fff;transition:transform .2s}
+.sgc:hover{transform:translateY(-3px)}
+.sge{flex:none;width:64px;height:64px;border-radius:20px;background:var(--c);display:grid;place-items:center;font-size:34px}
+.sgt{flex:1;min-width:0}.sgt b{display:block;font-size:17px}.sgt small{color:#7a705f;font-size:14px}
+.sgp{display:block;height:5px;border-radius:9px;background:#eee6f7;margin-top:8px;overflow:hidden}.sgp i{display:block;height:100%;width:0;background:#9a6fd6}
+.sgb{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:linear-gradient(#b49cf0,#8c6fd8);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 6px 16px #8c6fd866}
+.sgs{flex:none;background:#f3eefb;color:#8c6fd8;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}
+.sgc.soon .sge{filter:saturate(.7)}
+.sgc.on{border-color:#b49cf0}
+.eq{position:absolute;top:10px;left:12px;display:none;gap:3px;align-items:end;height:18px}.sgc.on .eq{display:flex}
+.eq i{width:4px;background:#9a6fd6;border-radius:2px;animation:eq .8s ease-in-out infinite alternate}.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}.eq i:nth-child(4){animation-delay:-.15s}
+@keyframes eq{from{height:4px}to{height:18px}}
+/* phone: title first, picture after; assistant tappable and above the bottom bar */
+@media(max-width:900px){
+ .hero{display:flex!important;flex-direction:column}
+ .hero .txt{order:1;padding-top:26px}
+ .mimg{order:2}
+ .hero .stk{top:auto;bottom:14px}
+ #chatb{width:54px!important}
+ body.app #chatb{bottom:62px}body.app #chat{bottom:192px;max-height:calc(100vh - 210px)}body.app #tbub{bottom:172px}
+}
+#chatb{width:87px}
+@media(max-width:900px){#chatb{width:54px}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="paper" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.2" result="b"/><feSpecularLighting in="b" surfaceScale="1.6" specularConstant=".45" specularExponent="10" lighting-color="#fff" result="sp"><fePointLight x="-30" y="-50" z="70"/></feSpecularLighting><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feComposite in="SourceGraphic" in2="sp2" operator="arithmetic" k1="0" k2="1" k3=".35" k4="0" result="lit"/><feDropShadow in="lit" dx="0" dy=".6" stdDeviation=".7" flood-color="#3a2a10" flood-opacity=".16"/></filter><filter id="clay" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="b"/><feSpecularLighting in="b" surfaceScale="3.5" specularConstant=".75" specularExponent="16" lighting-color="#fff" result="sp"><fePointLight x="-40" y="-60" z="90"/></feSpecularLighting><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feOffset in="SourceAlpha" dx="0" dy="-2.5" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="edge"/><feFlood flood-color="#000" flood-opacity=".18"/><feComposite in2="edge" operator="in" result="sh"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sh"/></feMerge><feComposite in2="sp2" operator="arithmetic" k1="0" k2="1" k3=".5" k4="0"/><feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#3a2a10" flood-opacity=".22"/></filter></defs></svg>
@@ -1122,7 +1177,7 @@ html.a-na .mqr{animation:none!important}
       קשת בגן
     </a>
     <nav aria-label="ראשי">
-      <a href="#top">דף הבית</a><a href="#kits">ערכות נושא</a><a href="#freebies" class="navfree">חינם 🎁</a><a href="#story">טיול בערכות</a><a href="#year">לוח השנה</a><a href="#club">המועדון</a><a href="#coffee" class="navcof">☕ הפסקת קפה</a><a href="#about">עליי</a>
+      <a href="#top">דף הבית</a><a href="#kits">ערכות נושא</a><a href="#freebies" class="navfree">חינם 🎁</a><a href="#tip" class="navtip">💡 רעיון השבוע</a><a href="#songs" class="navsong">🎵 שירים</a><a href="#story">טיול בערכות</a><a href="#year">לוח השנה</a><a href="#club">המועדון</a><a href="#coffee" class="navcof">☕ הפסקת קפה</a><a href="#about">עליי</a>
     </nav>
     <div class="icons">
       <button type="button" aria-label="חיפוש" id="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
@@ -1148,6 +1203,7 @@ html.a-na .mqr{animation:none!important}
       <a class="wc t" href="#kits"><span class="wi" aria-hidden="true">👩‍🏫</span><b>אני גננת</b><small>ערכות, שלטים ולוח השנה לגן</small><span class="go" aria-hidden="true">←</span></a>
       <a class="wc p" href="#freebies"><span class="bdg">חינם!</span><span class="wi" aria-hidden="true">👨‍👩‍👧</span><b>אני הורה</b><small>דפי צביעה ומשחקים להורדה</small><span class="go" aria-hidden="true">←</span></a>
     </div>
+    <a class="tipbtn" href="#tip"><span class="tbi" aria-hidden="true">💡</span><span><b>רעיון השבוע מהגננת</b><small>פעילות חדשה לגן ולבית, בכל שבוע</small></span><span class="go" aria-hidden="true">←</span></a>
     <a class="trip" href="#story">או בואו לטייל בערכות <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
     <ul class="perks">
       <li><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>הורדה מיידית</li>
@@ -1174,14 +1230,20 @@ html.a-na .mqr{animation:none!important}
 </section>
 <section class="band hcoffee" data-page="home" aria-labelledby="hcH">
   <div class="wrap hcw">
-    <div class="hct"><div class="mug" aria-hidden="true"><svg viewBox="0 0 120 120"><g class="stm" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"><path d="M42 40c-8-8 8-14 0-24"/><path d="M60 38c-8-8 8-14 0-24"/><path d="M78 40c-8-8 8-14 0-24"/></g><path d="M24 50h64v26a28 28 0 0 1-28 28h-8a28 28 0 0 1-28-28z" fill="#fff"/><path d="M88 58h6a12 12 0 0 1 0 24h-8" fill="none" stroke="#fff" stroke-width="7"/><path d="M30 56h52v20a22 22 0 0 1-22 22h-8a22 22 0 0 1-22-22z" fill="#f48fb1"/><path d="M48 70c0-6 10-6 10 0 0-6 10-6 10 0 0 7-10 12-10 14 0-2-10-7-10-14z" fill="#fff"/><ellipse cx="56" cy="110" rx="40" ry="5" fill="#000" opacity=".2"/></svg></div><span class="hck">✨ חדש באתר · פרק חדש כל חודש</span><h2 id="hcH">הפסקת <em>קפה</em> ☕</h2><p>סרטונים קצרים לגננות: מה המחקר אומר, ורעיונות שאפשר לנסות כבר מחר בבוקר. חלק מהסרטונים חינמיים לכולן, והשאר ברכישה או כלולים במנוי.</p><div class="hcrow"><a class="hcall" href="#coffee">▶ לצפייה בסרטונים</a><span class="hcn"></span></div></div>
+    <div class="hct"><div class="mug" aria-hidden="true"><svg viewBox="0 0 120 120"><g class="stm" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"><path d="M42 40c-8-8 8-14 0-24"/><path d="M60 38c-8-8 8-14 0-24"/><path d="M78 40c-8-8 8-14 0-24"/></g><path d="M24 50h64v26a28 28 0 0 1-28 28h-8a28 28 0 0 1-28-28z" fill="#fff"/><path d="M88 58h6a12 12 0 0 1 0 24h-8" fill="none" stroke="#fff" stroke-width="7"/><path d="M30 56h52v20a22 22 0 0 1-22 22h-8a22 22 0 0 1-22-22z" fill="#f48fb1"/><path d="M48 70c0-6 10-6 10 0 0-6 10-6 10 0 0 7-10 12-10 14 0-2-10-7-10-14z" fill="#fff"/><ellipse cx="56" cy="110" rx="40" ry="5" fill="#000" opacity=".2"/></svg></div><span class="hck">✨ פרק חדש בכל חודש</span><h2 id="hcH">הפסקת <em>קפה</em> ☕</h2><p><b>כמה דקות רק בשבילך.</b> סרטונים קצרים לגננות על התפתחות הילד: מה המחקר מגלה, ואיך זה נראה בגן ביום־יום. כל פרק מסתיים ברעיון אחד שאפשר להפעיל כבר מחר בבוקר.</p><ul class="hcl"><li>🔬 מבוסס מחקר</li><li>⏱️ 2–3 דקות</li><li>💡 רעיון מעשי לגן</li></ul><div class="hcrow"><a class="hcall" href="#coffee">▶ לצפייה בסרטונים</a><span class="hcn"></span></div></div>
     <div class="hcg" id="hcf"></div>
   </div>
 </section>
 
 <div class="cats" id="cats" role="group" aria-label="קטגוריות" data-page="none"></div>
-<section class="band tipw" data-page="home" aria-labelledby="tpH">
+<section class="band tipw" id="tip" data-page="home" aria-labelledby="tpH">
   <div class="wrap tpw" id="tpw"></div>
+</section>
+<section class="band songs" id="songs" data-page="home" aria-labelledby="sgH">
+  <div class="wrap">
+    <div class="sgh"><span class="sgk">🎵 חדש באתר</span><h2 id="sgH">שרים <em>ולומדים</em></h2><p>שירים קצרים שמלמדים מספרים, אותיות, צבעים ואנגלית. לשמוע בגן, בבית או בדרך, ולשיר יחד.</p></div>
+    <div class="sgg" id="sgg"></div>
+  </div>
 </section>
 <section class="band vid" data-page="home" aria-labelledby="vdH">
   <div class="wrap vdw">
@@ -1891,7 +1953,7 @@ $('cartb').addEventListener('click',openCart);
  if(ch)ch.innerHTML=D.map((d,n)=>`<li><button type="button" data-vs="${n}"><i>${d[2]}</i>${d[3]}</button></li>`).join('');
  const segs=[...bar.children];let t=0,cur=-1,playing=false,last=0,voice=null,talk=false;
  const pickV=()=>{const vs=(window.speechSynthesis?.getVoices()||[]).filter(v=>/^(he|iw)/i.test(v.lang));const fem=v=>/carmit|hila|female|נקבה|x-heb/i.test(v.name+' '+(v.voiceURI||''))&&!/asaf|avri|\bmale|זכר/i.test(v.name);voice=vs.find(v=>fem(v)&&/natural|online|enhanced|premium/i.test(v.name))||vs.find(fem)||null};if(window.speechSynthesis){pickV();speechSynthesis.onvoiceschanged=pickV}
- const mus=new Audio('audio/video-music.mp3');mus.preload='none';const MV=.24,duck=on=>{mus.volume=on?MV*.45:MV};mus.volume=MV;let vo=null;
+ const mus=new Audio('audio/theme-song.mp3');mus.preload='none';mus.loop=true;const MV=.7,duck=on=>{mus.volume=on?MV*.45:MV};mus.volume=MV;let vo=null;
  const stopVoice=()=>{if(vo){vo.onended=null;vo.pause();vo=null}window.speechSynthesis?.cancel();duck(false)};
  const tts=n=>{if(!window.speechSynthesis||!voice)return;/* only a woman's voice; otherwise captions + music */const u=new SpeechSynthesisUtterance(D[n][1]);u.lang='he-IL';u.voice=voice;u.rate=.94;u.pitch=1.04;u.volume=.95;u.onend=()=>duck(false);duck(true);speechSynthesis.speak(u)};
  const speak=n=>{stopVoice();if(!talk)return;const a=new Audio(`audio/vo-${n+1}.mp3`);vo=a;let fell=false;const fb=()=>{if(fell||vo!==a)return;fell=true;vo=null;tts(n)};a.onerror=fb;a.onended=()=>duck(false);duck(true);a.play().catch(fb)};
@@ -2032,7 +2094,7 @@ const stand=s=>`<svg viewBox="0 0 160 200"><ellipse cx="80" cy="192" rx="66" ry=
 const easel=k=>`<div class="esl"><div class="bd">${pic(k)}</div><svg viewBox="0 0 160 70" class="lg"><path d="M40 0 22 64M120 0l18 64M80 0v62" stroke="${C.wood}" stroke-width="7" stroke-linecap="round"/><ellipse cx="80" cy="66" rx="62" ry="4" fill="#2e4a1c" opacity=".18"/></svg></div>`;
 world.innerHTML=route.map(r=>`<div class="it">${easel(r.k)}</div>`).join('')+`<div class="it last" style="height:min(32vh,44vw)">${pocket}</div>`;
 const items=[...world.children];
-const drawCards=()=>{cardsEl.innerHTML=`<div class="card intro"><div><h3>כל בוקר בגן הוא הרפתקה חדשה</h3><p>גללו למטה, ונצא יחד לטיול קטן בין הערכות.</p></div></div>`+
+const drawCards=()=>{cardsEl.innerHTML=`<div class="card intro"><div><h3>בואו איתנו לטיול! 🎒</h3><p>הגננת והילד כבר יצאו לדרך. גללו למטה והצטרפו אליהם לסיור בין כל הערכות.</p></div></div>`+
  route.map((r,n)=>`<div class="card kc"><div class="th" style="background:${r.k.bg}">${pic(r.k)}</div><div><span class="tag">תחנה ${n+1} מתוך ${route.length} · ${r.list.length>1?r.list.length+' ערכות':'ערכה אחת'}</span><h3>${cn(r.c)}</h3><p>${r.line}</p><div class="mini">${r.list.slice(0,4).map(({k})=>`<span title="${k.t}">${pic(k)}</span>`).join('')}${r.list.length>4?`<b>+${r.list.length-4}</b>`:''}</div><div class="row"><button type="button" class="btn warm" data-cat="${r.c}">${CBTN[r.c]||'לכל הערכות'}</button></div></div></div>`).join('')+
  `<div class="card end"><div><h3>וכל זה מחכה לך בקשת בגן</h3><p>כל הערכות, השלטים והלוחות במקום אחד.</p><div class="row"><a class="btn" href="#kits">לכל הערכות</a></div></div></div>`;
  cards=[...cardsEl.children];onScroll()};
@@ -2174,7 +2236,7 @@ const kitByName=n=>KB().kits.findIndex(k=>k.t===n);
 {const W=$('tpw');if(W){const ki=kitByName(TIP[4]),k=KB().kits[ki],mats=(TIP[5]||'').split('|').filter(Boolean),steps=(TIP[6]||'').split('|').filter(Boolean);
  const left=7-new Date().getDay(),DK='kb-tip-done-'+week;let done=false;try{done=localStorage.getItem(DK)}catch(e){}
  const share=encodeURIComponent(`💡 רעיון לפעילות בגן מקשת בגן: ${TIP[1]}\n${TIP[2]}\nhttps://keshetbagan.online/`);
- W.innerHTML=`<div class="tph"><span class="tpk">💡 רעיון השבוע מהגננת</span><span class="tpcd">⏳ רעיון חדש בעוד ${left===1?'יום אחד':left+' ימים'}</span></div>
+ W.innerHTML=`<div class="tph"><span class="tpk"><i>💡</i> רעיון השבוע <em>מהגננת</em></span><span class="tpcd">⏳ רעיון חדש בעוד ${left===1?'יום אחד':left+' ימים'}</span></div>
  <div class="tpc"><div class="tpst" aria-hidden="true"><div class="tpsb">השבוע אני ממליצה על<br><b>${E(TIP[1])}</b> ${TIP[0]}</div><img class="tpt" src="img/teacher-front.svg?v=1" alt="" loading="lazy"><i class="tpg"></i></div>
  <div class="tpbody"><div class="tptl"><span class="tpe" aria-hidden="true">${TIP[0]}</span><div><h2 id="tpH">${E(TIP[1])}</h2><div class="tpm"><span>👧 גילאי ${TIP[3]}</span><span>⏱️ 15–20 דקות</span><span>🏡 בגן ובבית</span></div></div></div>
  <p class="tpx">${E(TIP[2])}</p>
@@ -2188,6 +2250,24 @@ const kitByName=n=>KB().kits.findIndex(k=>k.t===n);
   const m=e.target.closest('.tpmat button');if(m){m.setAttribute('aria-pressed',m.getAttribute('aria-pressed')!=='true');return}
   const d=e.target.closest('.tpdone');if(d){const on=!d.classList.contains('on');d.classList.toggle('on',on);d.setAttribute('aria-pressed',on);d.textContent=on?'🎉 כל הכבוד! עשינו השבוע':'✋ עשינו את זה!';try{on?localStorage.setItem(DK,1):localStorage.removeItem(DK)}catch(e){}if(on)conf()}})}}
 
+
+/* songs: learning songs to listen to (add a file in audio/ and set src) */
+{const SONGS=[
+ {t:'שיר הנושא של קשת בגן',s:'השיר שלנו – שרים ורוקדים יחד',e:'🌈',c:'#ffe1d6',src:'audio/theme-song.mp3'},
+ {t:'שיר המספרים',s:'סופרים יחד מ־1 עד 10',e:'🔢',c:'#dff0ff'},
+ {t:'שיר האותיות',s:'מ־א׳ ועד ת׳ בשיר אחד',e:'🔤',c:'#fff1c2'},
+ {t:'ABC באנגלית',s:'האותיות באנגלית, בקצב',e:'🅰️',c:'#e6f6dc'},
+ {t:'שיר הצבעים',s:'אדום, צהוב, כחול ועוד',e:'🎨',c:'#f6e3fb'},
+ {t:'ימי השבוע',s:'מיום ראשון ועד שבת',e:'📅',c:'#ffe9cc'},
+ {t:'שיר הצורות',s:'עיגול, ריבוע ומשולש',e:'🔺',c:'#e0f4f4'},
+ {t:'שירי חגים',s:'שיר לכל חג בשנה',e:'🎉',c:'#ffe1ea'}];
+ const G=document.getElementById('sgg');if(G){const A=new Audio();A.preload='none';let cur=-1;
+ const fmt=x=>isFinite(x)?Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0'):'';
+ G.innerHTML=SONGS.map((x,i)=>`<div class="sgc${x.src?'':' soon'}" style="--c:${x.c}" data-i="${i}"><span class="sge" aria-hidden="true">${x.e}</span><div class="sgt"><b>${x.t}</b><small>${x.s}</small>${x.src?'<i class="sgp"><i></i></i>':''}</div>${x.src?`<button type="button" class="sgb" aria-label="השמעת ${x.t}"><span>▶</span></button><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>`:'<span class="sgs">בקרוב</span>'}</div>`).join('');
+ const draw=()=>G.querySelectorAll('.sgc').forEach(c=>{const on=+c.dataset.i===cur&&!A.paused;c.classList.toggle('on',on);const b=c.querySelector('.sgb span');if(b)b.textContent=on?'❚❚':'▶'});
+ G.addEventListener('click',e=>{const b=e.target.closest('.sgb');if(!b)return;const i=+b.closest('.sgc').dataset.i;if(i===cur){A.paused?A.play():A.pause()}else{cur=i;A.src=SONGS[i].src;A.play().catch(()=>{})}draw()});
+ A.addEventListener('timeupdate',()=>{const c=G.querySelector(`.sgc[data-i="${cur}"] .sgp i`);if(c&&A.duration)c.style.width=(A.currentTime/A.duration*100)+'%'});
+ ['play','pause','ended'].forEach(ev=>A.addEventListener(ev,draw));}}
 /* the brain: understands short Hebrew questions and answers from the site's own content */
 const norm=t=>String(t||'').replace(/[\u0591-\u05C7]/g,'').replace(/[״"׳'`\-–—,.()?!]/g,' ').replace(/\s+/g,' ').trim().toLowerCase();
 const fin=w=>w.replace(/ך/g,'כ').replace(/ם/g,'מ').replace(/ן/g,'נ').replace(/ף/g,'פ').replace(/ץ/g,'צ');
