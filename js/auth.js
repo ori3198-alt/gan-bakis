@@ -18,6 +18,18 @@
     signIn(email, password) { return sb.auth.signInWithPassword({ email, password }); },
     reset(email) { return sb.auth.resetPasswordForEmail(email, { redirectTo: home }); },
     signOut() { return sb.auth.signOut(); },
+    // כניסה עם קוד במייל: עובד גם בתוך האפליקציה באייפון
+    async sendCode(email, c) {
+      const { data, error } = await sb.functions.invoke('login-code', { body: { email, consent: c && c.terms ? { terms: true, mkt: !!c.mkt, role: c.role } : {} } });
+      if (error) { let code = 'failed'; try { code = (await error.context.json()).error || code; } catch (e) {} return { error: code }; }
+      return data;
+    },
+    async verifyCode(email, token, type) {
+      const t = String(token || '').replace(/\D/g, '');
+      let r = await sb.auth.verifyOtp({ email, token: t, type: type === 'signup' ? 'signup' : 'email' });
+      if (r.error && type !== 'signup') r = await sb.auth.verifyOtp({ email, token: t, type: 'magiclink' });
+      return r;
+    },
     async profile() {
       const u = await api.user(); if (!u) return null;
       const { data } = await sb.from('profiles').select('name,role,terms_at,terms_version,marketing_at,is_admin').eq('id', u.id).maybeSingle();

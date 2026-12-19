@@ -14,8 +14,22 @@
   async function load() {
     const u = await A.user();
     if (!u) {
-      show('<div class="card center"><h2>כניסה לממשק המנהל</h2><p>מתחברים עם חשבון הגוגל של העסק.</p><button class="btn" id="glog">המשך עם Google</button><p class="hint" style="margin-top:14px"><a href="./">חזרה לאתר</a></p></div>');
+      show(`<div class="card center"><h2>כניסה לממשק המנהל</h2>
+        <p>הכי פשוט, גם באפליקציה: קוד שנשלח למייל של העסק.</p>
+        <form id="cf" style="max-width:340px;margin:0 auto"><input id="cem" type="email" dir="ltr" value="keshetbagan@gmail.com" autocomplete="email"><button class="btn" style="margin-top:10px;width:100%">שלחו לי קוד</button></form>
+        <form id="cv" hidden style="max-width:340px;margin:0 auto"><input id="ccode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" dir="ltr" placeholder="הקוד מהמייל" style="font-size:26px;letter-spacing:8px;text-align:center"><button class="btn" style="margin-top:10px;width:100%">כניסה</button></form>
+        <p class="msg" id="cmsg"></p>
+        <p class="hint">או: <button class="btn alt sm" id="glog">המשך עם Google</button> (במחשב)</p>
+        <p class="hint" style="margin-top:14px"><a href="./">חזרה לאתר</a></p></div>`);
       document.getElementById('glog').onclick = () => sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
+      const msg = (t, bad) => { const m = document.getElementById('cmsg'); m.textContent = t; m.className = 'msg' + (bad ? ' err' : ''); };
+      let em = '', typ = 'magiclink';
+      document.getElementById('cf').onsubmit = async e => { e.preventDefault(); em = document.getElementById('cem').value.trim(); msg('שולחת…');
+        const r = await A.sendCode(em, null);
+        if (r.error) return msg(r.error === 'rate' ? 'כבר נשלח קוד. מחכים דקה ומנסים שוב.' : r.error === 'need_terms' ? 'אין חשבון עם המייל הזה.' : 'השליחה לא הצליחה, נסי שוב.', 1);
+        typ = r.type; document.getElementById('cf').hidden = true; document.getElementById('cv').hidden = false; document.getElementById('ccode').focus(); msg('שלחנו קוד למייל 📬 (אם לא הגיע, בדקי בספאם)'); };
+      document.getElementById('cv').onsubmit = async e => { e.preventDefault(); const { error } = await A.verifyCode(em, document.getElementById('ccode').value, typ);
+        if (error) return msg('הקוד לא נכון או שפג תוקפו', 1); load(); };
       return;
     }
     document.getElementById('out').hidden = false;

@@ -1263,6 +1263,7 @@ header nav a.navsong{background:#efe4fb;border-radius:999px;padding-inline:12px}
 </style>
 <style>.admq{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#3f5d48,#5d8268);color:#fff;border-radius:18px;padding:14px 16px;margin:0 0 14px;text-decoration:none;box-shadow:0 8px 20px #3f5d4840}.admq span{font-size:26px}.admq b{display:block;font-size:16px}.admq small{display:block;opacity:.85;font-size:12.5px}.admq div{flex:1}.admq i{margin-inline-start:auto;font-style:normal}</style>
 <style>html{overflow-x:hidden}body{overflow-x:clip}.drawer[aria-hidden="true"]{visibility:hidden}.drawer{transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}.drawer[aria-hidden="false"]{visibility:visible;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s}</style>
+<style>.otp{font-size:28px!important;letter-spacing:10px;text-align:center;font-weight:700}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="paper" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.2" result="b"/><feSpecularLighting in="b" surfaceScale="1.6" specularConstant=".45" specularExponent="10" lighting-color="#fff" result="sp"><fePointLight x="-30" y="-50" z="70"/></feSpecularLighting><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feComposite in="SourceGraphic" in2="sp2" operator="arithmetic" k1="0" k2="1" k3=".35" k4="0" result="lit"/><feDropShadow in="lit" dx="0" dy=".6" stdDeviation=".7" flood-color="#3a2a10" flood-opacity=".16"/></filter><filter id="clay" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="b"/><feSpecularLighting in="b" surfaceScale="3.5" specularConstant=".75" specularExponent="16" lighting-color="#fff" result="sp"><fePointLight x="-40" y="-60" z="90"/></feSpecularLighting><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feOffset in="SourceAlpha" dx="0" dy="-2.5" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="edge"/><feFlood flood-color="#000" flood-opacity=".18"/><feComposite in2="edge" operator="in" result="sh"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sh"/></feMerge><feComposite in2="sp2" operator="arithmetic" k1="0" k2="1" k3=".5" k4="0"/><feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#3a2a10" flood-opacity=".22"/></filter></defs></svg>
@@ -1924,25 +1925,35 @@ const drawRemote=async()=>{const B=$('abody');B.innerHTML='<p class="empty">רג
   <label class="chk"><input type="checkbox" id="amkt"><span>אשמח לקבל במייל ערכות חדשות, קופונים והטבות (לא חובה, אפשר לבטל בכל רגע)</span></label><p class="mnote">💡 הקופונים וההטבות נשלחים רק למי שמאשרת דיוור. בלי אישור לא תקבלי אותם (ואפשר להצטרף או לבטל בכל רגע).</p></div>
   <button class="gbtn" type="button" id="ag">${GSVG} המשך עם Google</button>
   <div class="or">או עם מייל</div>
-  <div class="tabs"><button type="button" class="on" data-t="m">קישור כניסה למייל</button><button type="button" data-t="p">מייל וסיסמה</button></div>
+  <div class="tabs"><button type="button" class="on" data-t="m">קוד כניסה למייל</button><button type="button" data-t="p">מייל וסיסמה</button></div>
   <form id="alog" novalidate><div><label for="aem">אימייל</label><input id="aem" type="email" dir="ltr" autocomplete="email" required></div>
   <div id="apw" hidden><label for="apass">סיסמה</label><input id="apass" type="password" autocomplete="current-password" minlength="10" dir="ltr"><p class="note">לפחות 10 תווים</p></div>
   <p class="aerr" id="aerr" role="alert"></p>
-  <button class="btn warm" type="submit" id="asub">שלחו לי קישור כניסה</button>
+  <button class="btn warm" type="submit" id="asub">שלחו לי קוד למייל</button>
   <div id="apwb" hidden><button class="lnk" type="button" id="asup">פתיחת חשבון חדש</button><button class="lnk" type="button" id="arst">שכחתי סיסמה</button></div>
   <p class="note">אי אפשר לפתוח חשבון בלי אישור התקנון. כבר רשומים עם סיסמה? נכנסים בלי לסמן שוב.</p></form>`;
   let mode='m';const err=t=>$('aerr').textContent=t||'';
   const cons=()=>({terms:$('aterms').checked,mkt:$('amkt').checked,role:(B.querySelector('[name=arole]:checked')||{}).value||'אחר'});
   const keep=()=>{const c=cons();if(c.terms)sv('kb-consent',{...c,at:Date.now()});else localStorage.removeItem('kb-consent');return c};
   $('ag').onclick=async()=>{const c=keep();if(!c.terms){err('כדי להמשיך צריך לסמן שקראת ואת/ה מסכים/ה לתקנון ולמדיניות הפרטיות (למעלה)');$('aterms').closest('label').classList.add('need');$('aterms').focus();return}const {error}=await kbAuth.google();if(error)err('ההתחברות עם Google לא הצליחה, נסו שוב')};
-  B.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{mode=b.dataset.t;B.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b));$('apw').hidden=mode!=='p';$('apwb').hidden=mode!=='p';$('asub').textContent=mode==='p'?'כניסה':'שלחו לי קישור כניסה';err()});
-  let busy=false;const lock=async f=>{if(busy)return;busy=true;$('asub').disabled=true;try{await f()}finally{busy=false;$('asub').disabled=false}};
+  B.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{mode=b.dataset.t;B.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b));$('apw').hidden=mode!=='p';$('apwb').hidden=mode!=='p';$('asub').textContent=mode==='p'?'כניסה':'שלחו לי קוד למייל';err()});
+  let busy=false;const lock=async f=>{if(busy)return;busy=true;$('asub').disabled=true;try{await f()}finally{busy=false;const sb_=$('asub');if(sb_)sb_.disabled=false}};
   $('alog').onsubmit=e=>{e.preventDefault();const em=$('aem').value.trim();if(!okMail(em)){err('כתובת המייל לא תקינה');return}
-   lock(async()=>{if(mode==='m'){const c=keep();if(!c.terms){err('כדי להמשיך צריך לסמן שקראת ואת/ה מסכים/ה לתקנון ולמדיניות הפרטיות (למעלה)');$('aterms').closest('label').classList.add('need');return}const {error}=await kbAuth.magic(em,c);if(error){err('לא הצלחנו לשלוח, נסו שוב בעוד דקה');return}B.innerHTML='<div class="hello"><span class="av"></span><div><b>בדקו את המייל 📬</b><small>שלחנו קישור כניסה אל '+esc(em)+'. לוחצים עליו וחוזרים לכאן מחוברים.</small></div></div>'}
+   lock(async()=>{if(mode==='m'){const c=keep();const res=await kbAuth.sendCode(em,c);if(res.error==='need_terms'){err('זו הרשמה ראשונה: צריך לסמן שקראת ואת/ה מסכים/ה לתקנון ולמדיניות הפרטיות (למעלה)');$('aterms').closest('label').classList.add('need');$('aterms').focus();return}if(res.error==='rate'){err('כבר שלחנו קוד ממש עכשיו. מחכים דקה ומנסים שוב 🙏');return}if(res.error){err('לא הצלחנו לשלוח, נסו שוב בעוד דקה');return}codeStep(em,res.type)}
     else{const pw=$('apass').value;if(pw.length<10){err('הסיסמה צריכה להיות לפחות 10 תווים');return}const {error}=await kbAuth.signIn(em,pw);if(error){err('המייל או הסיסמה לא נכונים');return}drawRemote()}})};
   $('asup').onclick=()=>{const em=$('aem').value.trim(),pw=$('apass').value;if(!okMail(em)){err('כתובת המייל לא תקינה');return}if(pw.length<10||!/[A-Za-z]/.test(pw)||!/\d/.test(pw)){err('סיסמה של 10 תווים לפחות, עם אותיות ומספרים');return}
    const c=keep();if(!c.terms){err('כדי לפתוח חשבון צריך לאשר את התקנון ומדיניות הפרטיות (למעלה)');return}
    lock(async()=>{const {error}=await kbAuth.signUp(em,pw,c);if(error){err(/registered/i.test(error.message)?'כבר קיים חשבון עם המייל הזה':'לא הצלחנו לפתוח חשבון, נסו שוב');return}B.innerHTML='<div class="hello"><span class="av"></span><div><b>כמעט סיימנו 📬</b><small>שלחנו מייל לאימות הכתובת. לוחצים על הקישור במייל, וזהו.</small></div></div>'})};
+  const codeStep=(em,type)=>{B.innerHTML=`<div class="hello"><span class="av" aria-hidden="true"></span><div><b>בדקו את המייל 📬</b><small>שלחנו קוד בן 6 ספרות אל <span dir="ltr">${esc(em)}</span></small></div></div>
+   <form id="acode" novalidate><label for="acv">הקוד מהמייל</label><input id="acv" class="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="8" dir="ltr" placeholder="••••••" required>
+   <p class="aerr" id="aerr" role="alert"></p><button class="btn warm" type="submit" id="acgo">כניסה</button>
+   <p class="note">לא הגיע? בודקים גם בתיקיית הספאם/קידומי מכירות. <button class="lnk" type="button" id="acre">שליחה מחדש</button> · <button class="lnk" type="button" id="acback">מייל אחר</button></p></form>`;
+   const e2=t=>$('aerr').textContent=t||'';setTimeout(()=>$('acv').focus(),50);
+   $('acv').addEventListener('input',()=>{const v=$('acv').value.replace(/\D/g,'');$('acv').value=v;if(v.length===6)$('acode').requestSubmit()});
+   $('acode').onsubmit=async ev=>{ev.preventDefault();const v=$('acv').value.replace(/\D/g,'');if(v.length<6){e2('הקוד הוא 6 ספרות');return}$('acgo').disabled=true;const {error}=await kbAuth.verifyCode(em,v,type);$('acgo').disabled=false;if(error){e2('הקוד לא נכון או שפג תוקפו. נסו שוב או בקשו קוד חדש');return}drawRemote()};
+   $('acre').onclick=async()=>{const r=await kbAuth.sendCode(em,ld('kb-consent',null));e2(r.error==='rate'?'אפשר לבקש קוד חדש בעוד דקה':r.error?'השליחה לא הצליחה, נסו שוב':'שלחנו קוד חדש ✓')};
+   $('acback').onclick=()=>drawRemote()};
+  if((matchMedia('(display-mode: standalone)').matches||navigator.standalone)&&/iPhone|iPad|iPod/.test(navigator.userAgent)){const g=$('ag');g.insertAdjacentHTML('afterend','<p class="note" style="text-align:center">באפליקציה באייפון הכי נוח להיכנס עם <b>קוד במייל</b> (למטה) 👇</p>')}
   $('arst').onclick=()=>{const em=$('aem').value.trim();if(!okMail(em)){err('הקלידו קודם את המייל');return}lock(async()=>{await kbAuth.reset(em);err('');B.querySelector('.note').textContent='אם קיים חשבון, נשלח אליו מייל לאיפוס סיסמה.'})};
   return}
  let pr=await kbAuth.profile();
