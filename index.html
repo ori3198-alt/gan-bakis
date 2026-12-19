@@ -1152,9 +1152,13 @@ header nav a.navsong{background:#efe4fb;border-radius:999px;padding-inline:12px}
 @keyframes eq{from{height:4px}to{height:18px}}
 /* phone: title first, picture after; assistant tappable and above the bottom bar */
 @media(max-width:900px){
- .hero{display:flex!important;flex-direction:column}
- .hero .txt{order:1;padding-top:26px}
- .mimg{order:2}
+ .hero{display:flex!important;flex-direction:column;position:relative;overflow:hidden}
+ .hero .bg{display:block!important;inset:0;background:url(img/hero-m.jpg?v=1) center bottom/100% 100% no-repeat;transform:none!important}
+ .hero .txt{order:1;padding-top:96px;padding-bottom:150px;position:relative;z-index:1}
+ .mimg{display:none!important}
+ .mnav{transform:none!important;transition:none!important}
+ body{padding-bottom:64px}
+ #chatb{bottom:62px!important}#chat{bottom:192px!important;max-height:calc(100vh - 210px)!important}#tbub{bottom:172px!important}
  .hero .stk{top:auto;bottom:14px}
  #chatb{width:54px!important}
  body.app #chatb{bottom:62px}body.app #chat{bottom:192px;max-height:calc(100vh - 210px)}body.app #tbub{bottom:172px}
