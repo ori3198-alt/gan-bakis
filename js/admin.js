@@ -1,5 +1,6 @@
 // ממשק מנהל. ההרשאות נאכפות בשרת (Row Level Security); הדף רק מציג.
 (() => {
+  try { localStorage.setItem('kb-owner', '1'); } catch (e) {} // לא לשלוח לבעלת האתר התראה על הכניסות של עצמה
   const app = document.getElementById('app'), A = window.kbAuth;
   const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const d = t => t ? new Date(t).toLocaleDateString('he-IL') : '—';
