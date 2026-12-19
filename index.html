@@ -1452,6 +1452,38 @@ form.addEventListener('submit',async e=>{e.preventDefault();const n=form.fname.v
  const c={terms:true,mkt:$('gmkt').checked,role:form.role.value};sv('kb-consent',{...c,at:Date.now()});
  const btn=form.querySelector('button[type=submit]');btn.disabled=true;const {error}=await kbAuth.magic(m,c);btn.disabled=false;
  ok.textContent=error?'לא הצלחנו לשלוח, נסו שוב בעוד דקה.':`תודה ${n}! 📬 שלחנו קישור למייל. לוחצים עליו, ונכנסים לאזור האישי שבו הדף והתכנים החינמיים מחכים לך.`});
+/* prize wheel (the draw and the coupon are made on the server) */
+addEventListener('DOMContentLoaded',()=>{const A=window.kbAuth;if(!A||!A.enabled)return;
+ const fab=$('wfab'),mod=$('wmod'),svg=$('wsvg'),spin=$('wspin'),msg=$('wmsg');let cfg=null,rot=0,busy=false;
+ const COL=['#e8673c','#f9c846','#8dbb5a','#7cc0e0','#b99ad8','#f39a4a','#5fa38a','#f07fa0'];
+ const draw=()=>{const P=cfg.prizes,n=P.length,a=2*Math.PI/n,R=100;
+  svg.innerHTML=P.map((p,i)=>{const a0=i*a-Math.PI/2,a1=a0+a,x0=R*Math.cos(a0),y0=R*Math.sin(a0),x1=R*Math.cos(a1),y1=R*Math.sin(a1),m=a0+a/2,deg=m*180/Math.PI;
+   return `<path d="M0 0L${x0.toFixed(2)} ${y0.toFixed(2)}A${R} ${R} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)}Z" fill="${COL[i%COL.length]}" stroke="#fff" stroke-width="2"/><text transform="rotate(${deg.toFixed(1)}) translate(62 0) rotate(90)" text-anchor="middle" dominant-baseline="middle" font-family="Rubik" font-weight="700" font-size="${n>6?10:12}" fill="#fff">${esc(p.label)}</text>`}).join('')+'<circle r="100" fill="none" stroke="#fff" stroke-width="5"/>'};
+ const open=async()=>{mod.hidden=false;document.body.style.overflow='hidden';draw();await state()};
+ const close=()=>{mod.hidden=true;document.body.style.overflow=''};
+ const state=async()=>{spin.disabled=false;msg.innerHTML='';const u=await A.user();
+  if(!u){spin.disabled=true;msg.innerHTML='כדי לסובב צריך להיות מחוברת 💛<br><button type="button" class="btn warm" data-wl>כניסה או הרשמה</button>';return}
+  const pr=await A.profile();if(pr&&!pr.marketing_at){spin.disabled=true;msg.innerHTML='הגלגל מיועד לחברות שמאשרות דיוור (ככה שולחים לך את ההטבות). אפשר לבטל בכל רגע.<br><button type="button" class="btn warm" data-wm>מצטרפת לדיוור ומסובבת 🎉</button>'}};
+ const conf=()=>{for(let i=0;i<22;i++){const e=document.createElement('span');e.className='wcf';e.textContent=['🎉','✨','🌈','⭐','🎁'][i%5];e.style.setProperty('--x',(Math.random()*500-250)+'px');e.style.setProperty('--y',(Math.random()*-400-60)+'px');e.style.setProperty('--r',(Math.random()*720-360)+'deg');document.body.appendChild(e);setTimeout(()=>e.remove(),1500)}};
+ spin.onclick=async()=>{if(busy)return;busy=true;spin.disabled=true;msg.textContent='מסובבים…';
+  const {data,error}=await A.sb.rpc('spin_wheel');const r=data&&data[0];
+  if(error||!r){msg.textContent='משהו השתבש, נסי שוב בעוד רגע';busy=false;spin.disabled=false;return}
+  if(r.status==='wait'){msg.innerHTML=`כבר סובבת 💛 הסיבוב הבא שלך: <b>${new Date(r.next_at).toLocaleDateString('he-IL')}</b>`;busy=false;return}
+  if(r.status==='marketing'||r.status==='login'||r.status==='profile'){busy=false;await state();return}
+  if(r.status==='closed'){msg.textContent='הגלגל סגור כרגע. נעדכן כשייפתח שוב!';busy=false;return}
+  const n=cfg.prizes.length,a=360/n,jit=(Math.random()-.5)*a*.6;rot+=360*6+((360-(r.idx*a+a/2)-rot%360)+360)%360+jit;
+  svg.style.transform=`rotate(${rot}deg)`;
+  setTimeout(()=>{conf();busy=false;
+   msg.innerHTML=`<div class="wwin">🎉 זכית ב<b>${esc(r.prize)}</b>!${r.code?`<b class="code">${esc(r.code)}</b><small>קוד אישי לשימוש אחד · בתוקף עד ${new Date(r.expires_at).toLocaleDateString('he-IL')}</small><br><button type="button" class="btn warm" data-wuse="${esc(r.code)}">לשימוש בסל</button><button type="button" class="btn alt" data-wcp="${esc(r.code)}">העתקה</button>`:''}</div>`},matchMedia('(prefers-reduced-motion: reduce)').matches?50:5400)};
+ msg.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.hasAttribute('data-wl')){close();openAcct()}
+  else if(t.hasAttribute('data-wm')){t.disabled=true;try{await A.setMarketing(true);await state()}catch(x){t.disabled=false}}
+  else if(t.dataset.wcp){navigator.clipboard?.writeText(t.dataset.wcp);t.textContent='הועתק ✓'}
+  else if(t.dataset.wuse){close();$('coupon').value=t.dataset.wuse;openCart();say('הקוד הוכנס לסל. מוסיפים ערכות ולוחצים "הפעלה" 🎁')}});
+ fab.onclick=open;$('wx').onclick=close;mod.addEventListener('click',e=>{if(e.target===mod)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!mod.hidden)close()});
+ document.addEventListener('click',e=>{if(e.target.closest('[data-wheel]')){e.preventDefault();if(cfg)open()}});
+ A.sb.from('site_settings').select('value').eq('key','wheel').maybeSingle().then(({data})=>{if(data&&data.value&&data.value.enabled&&(data.value.prizes||[]).length){cfg=data.value;fab.hidden=false;document.body.classList.add('wheel-on')}});
+});
 /* accessibility menu (choices saved on this device) */
 {const H=document.documentElement,K='kb-a11y',P=$('a11y'),B=$('a11yb'),all=[...P.querySelectorAll('[data-a]')];
  const get=()=>{try{return JSON.parse(localStorage.getItem(K))||[]}catch(e){return[]}};
