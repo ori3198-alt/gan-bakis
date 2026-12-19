@@ -101,24 +101,41 @@ nav a:hover{background:var(--beige)}
 .sortw{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:-4px 0 12px;font-size:15px;color:var(--soft)}.sortw select{border:1.5px solid #e4d6c2;border-radius:999px;padding:7px 14px;font:inherit;background:#fff;color:var(--ink);cursor:pointer}
 
 /* prize wheel */
-.wfab{position:fixed;z-index:30;left:0;top:46%;transform:translateY(-50%);writing-mode:vertical-rl;border:0;background:linear-gradient(180deg,#e8673c,#f39a4a);color:#fff;font:700 15px Rubik,sans-serif;padding:14px 9px;border-radius:0 16px 16px 0;cursor:pointer;box-shadow:0 6px 18px #e8673c55;animation:wfb 4s ease-in-out infinite}
-.wfab span{display:inline-block;writing-mode:horizontal-tb;margin-bottom:6px;font-size:20px;animation:wsp 6s linear infinite}
-@keyframes wfb{0%,85%,100%{padding-left:9px}90%{padding-left:15px}}@keyframes wsp{to{transform:rotate(360deg)}}
+.wfab{position:fixed;z-index:34;left:18px;bottom:86px;display:flex;align-items:center;gap:0;border:0;background:none;padding:0;cursor:pointer;font:inherit;color:var(--ink);animation:wfin .7s 1s cubic-bezier(.3,1.6,.5,1) both}
+.wfab[hidden]{display:none}
+.wfw{position:relative;z-index:1;width:74px;height:74px;flex:none;border-radius:50%;background:#fff;box-shadow:0 10px 26px #e8673c55,0 0 0 4px #fff;display:grid;place-items:center;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.wfr{position:absolute;inset:5px;border-radius:50%;background:conic-gradient(#e8673c 0 45deg,#f9c846 0 90deg,#8dbb5a 0 135deg,#7cc0e0 0 180deg,#b99ad8 0 225deg,#f39a4a 0 270deg,#5fa38a 0 315deg,#f07fa0 0);box-shadow:inset 0 0 0 3px #fff;animation:wsp 9s linear infinite}
+.wfw b{position:relative;width:32px;height:32px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:18px;box-shadow:0 2px 6px #0003}
+.wfw::after{content:"";position:absolute;top:-9px;left:50%;margin-left:-8px;border:8px solid transparent;border-top:13px solid var(--sage);border-bottom:0;filter:drop-shadow(0 1px 1px #0003)}
+.wfl{order:-1;margin-inline-end:-14px;padding:8px 16px 9px 26px;background:#fff;border-radius:999px;box-shadow:0 8px 22px #6b553a2e;text-align:start;line-height:1.15;white-space:nowrap;transform-origin:left center;animation:wfl .6s 1.5s cubic-bezier(.3,1.6,.5,1) both}
+.wfl b{display:block;font:700 15.5px Rubik,sans-serif;color:var(--coral)}.wfl small{font-size:12.5px;color:var(--soft)}
+.wfab:hover .wfw,.wfab:focus-visible .wfw{animation:none;transform:scale(1.08) rotate(-8deg)}
+.wfab:hover .wfr{animation-duration:1.4s}
+@keyframes wsp{to{transform:rotate(360deg)}}
+@keyframes wfin{from{opacity:0;transform:scale(.3) translateY(40px)}}
+@keyframes wfl{from{opacity:0;transform:scaleX(.2)}}
+@keyframes wfj{0%,86%,100%{transform:none}90%{transform:translateY(-10px) rotate(-6deg)}94%{transform:translateY(0) rotate(4deg)}97%{transform:translateY(-4px)}}
+.wfab .wfw{animation:wfj 5s 3s ease-in-out infinite}
 .wmod{position:fixed;inset:0;z-index:70;background:#2b241c99;display:grid;place-items:center;padding:16px}
 .wmod[hidden]{display:none}
-.wbox{background:var(--bg);border-radius:28px;max-width:440px;width:100%;padding:22px 20px 20px;text-align:center;position:relative;animation:min .3s both;max-height:94vh;overflow:auto}
+.wbox{background:radial-gradient(circle at 50% 42%,#fff 0 30%,transparent 62%),linear-gradient(170deg,#fff4e0,#fde3d3);border-radius:28px;box-shadow:0 30px 80px #0005;max-width:440px;width:100%;padding:22px 20px 20px;text-align:center;position:relative;animation:min .3s both;max-height:94vh;overflow:auto}
 .wx{position:absolute;top:12px;left:12px}.wbox h2{font:26px "Varela Round",sans-serif;color:var(--sage);margin:4px 0}.wsub{color:var(--soft);margin:0 0 10px;font-size:15px}
-.wwrap{position:relative;width:min(320px,78vw);aspect-ratio:1;margin:8px auto}
+.wwrap{position:relative;width:min(330px,78vw);aspect-ratio:1;margin:8px auto}
 #wsvg{width:100%;height:100%;transition:transform 5.2s cubic-bezier(.15,.7,.1,1);filter:drop-shadow(0 8px 16px #6b553a33)}
-.wptr{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:30px solid var(--sage);z-index:2;filter:drop-shadow(0 2px 3px #0003)}
-.wspin{position:absolute;inset:0;margin:auto;width:27%;height:27%;border-radius:50%;border:5px solid #fff;background:var(--coral);color:#fff;font:700 17px Rubik,sans-serif;cursor:pointer;box-shadow:0 4px 12px #0003}
+.wptr{position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:34px;height:44px;z-index:2;background:var(--coral);clip-path:polygon(50% 100%,0 34%,8% 14%,28% 2%,50% 0,72% 2%,92% 14%,100% 34%);filter:drop-shadow(0 3px 3px #0004)}
+.wptr::after{content:"";position:absolute;top:9px;left:50%;margin-left:-6px;width:12px;height:12px;border-radius:50%;background:#fff}
+.wspin{position:absolute;inset:0;margin:auto;width:28%;height:28%;border-radius:50%;border:5px solid #fff;background:radial-gradient(circle at 35% 30%,#f7a16d,#e8673c 60%,#c9512a);color:#fff;font:800 18px Rubik,sans-serif;cursor:pointer;box-shadow:0 6px 16px #0004,inset 0 -3px 0 #0002;transition:transform .2s;z-index:2}
+.wspin:not(:disabled){animation:wpul 1.8s ease-in-out infinite}.wspin:not(:disabled):hover{transform:scale(1.07)}
+@keyframes wpul{0%,100%{box-shadow:0 6px 16px #0004,0 0 0 0 #e8673c66}50%{box-shadow:0 6px 16px #0004,0 0 0 12px #e8673c00}}
+.wbulb{animation:wbl 1.2s steps(1) infinite}.wbulb.o{animation-delay:.6s}@keyframes wbl{50%{fill:#fff}}
 .wspin:disabled{opacity:.75;cursor:default}
 .wmsg{min-height:24px;font-size:15.5px}.wmsg .btn{margin:8px 4px 0}
 .wwin{background:#fff;border-radius:18px;padding:14px;margin-top:6px;box-shadow:0 4px 14px #6b553a1a}.wwin b.code{display:block;font-size:28px;letter-spacing:3px;color:var(--coral);direction:ltr;margin:4px 0}
 .wcf{position:fixed;top:40%;left:50%;font-size:26px;pointer-events:none;z-index:80;animation:wcf 1.4s ease-out forwards}
 @keyframes wcf{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
-@media(max-width:900px){.wfab{top:auto;bottom:150px;font-size:13px;padding:10px 7px}}
-@media(prefers-reduced-motion:reduce){.wfab,.wfab span{animation:none}#wsvg{transition-duration:.01s}}
+@media(max-width:900px){.wfab{left:34px;bottom:82px}.wfw{width:60px;height:60px}.wfw b{width:26px;height:26px;font-size:15px}.wfl{padding:6px 12px 7px 20px;animation:wfl .6s 1.5s cubic-bezier(.3,1.6,.5,1) both,wfo .5s 9s forwards}.wfl b{font-size:13.5px}.wfl small{font-size:11.5px}}
+@keyframes wfo{to{opacity:0;transform:scaleX(.2);visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.wfab,.wfab .wfw,.wfr,.wfl,.wspin,.wbulb{animation:none!important}#wsvg{transition-duration:.01s}}
 /* views */
 [data-page][hidden]{display:none!important}
 .navfree{background:#fff0e6;color:var(--coral)!important;border-radius:999px;padding:4px 12px!important;font-weight:700;animation:wig 6s ease-in-out infinite}
@@ -1069,7 +1086,7 @@ html.a-na .mqr{animation:none!important}
   <div class="db" id="abody"></div>
 </aside>
 
-<button type="button" class="wfab" id="wfab" hidden aria-haspopup="dialog"><span aria-hidden="true">🎡</span> גלגל ההפתעות</button>
+<button type="button" class="wfab" id="wfab" hidden aria-haspopup="dialog" aria-label="גלגל ההפתעות: כל סיבוב זוכה בהנחה"><span class="wfw" aria-hidden="true"><i class="wfr"></i><b>🎁</b></span><span class="wfl" aria-hidden="true"><b>סובבו וזכו!</b><small>גלגל ההפתעות 🎡</small></span></button>
 <div class="wmod" id="wmod" hidden role="dialog" aria-modal="true" aria-labelledby="wH">
   <div class="wbox">
     <button type="button" class="x wx" id="wx" aria-label="סגירה"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -1615,9 +1632,9 @@ form.addEventListener('submit',async e=>{e.preventDefault();const n=form.fname.v
 addEventListener('DOMContentLoaded',()=>{const A=window.kbAuth;if(!A||!A.enabled)return;
  const fab=$('wfab'),mod=$('wmod'),svg=$('wsvg'),spin=$('wspin'),msg=$('wmsg');let cfg=null,rot=0,busy=false;
  const COL=['#e8673c','#f9c846','#8dbb5a','#7cc0e0','#b99ad8','#f39a4a','#5fa38a','#f07fa0'];
- const draw=()=>{const P=cfg.prizes,n=P.length,a=2*Math.PI/n,R=100;
+ const draw=()=>{const P=cfg.prizes,n=P.length,a=2*Math.PI/n,R=100;svg.setAttribute('viewBox','-112 -112 224 224');
   svg.innerHTML=P.map((p,i)=>{const a0=i*a-Math.PI/2,a1=a0+a,x0=R*Math.cos(a0),y0=R*Math.sin(a0),x1=R*Math.cos(a1),y1=R*Math.sin(a1),m=a0+a/2,deg=m*180/Math.PI;
-   return `<path d="M0 0L${x0.toFixed(2)} ${y0.toFixed(2)}A${R} ${R} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)}Z" fill="${COL[i%COL.length]}" stroke="#fff" stroke-width="2"/><text transform="rotate(${deg.toFixed(1)}) translate(62 0) rotate(90)" text-anchor="middle" dominant-baseline="middle" font-family="Rubik" font-weight="700" font-size="${n>6?10:12}" fill="#fff">${esc(p.label)}</text>`}).join('')+'<circle r="100" fill="none" stroke="#fff" stroke-width="5"/>'};
+   return `<path d="M0 0L${x0.toFixed(2)} ${y0.toFixed(2)}A${R} ${R} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)}Z" fill="${COL[i%COL.length]}" stroke="#fff" stroke-width="2"/><text transform="rotate(${deg.toFixed(1)}) translate(62 0) rotate(90)" text-anchor="middle" dominant-baseline="middle" font-family="Rubik" font-weight="700" font-size="${n>6?10:12}" fill="#fff">${esc(p.label)}</text>`}).join('')+'<circle r="100" fill="none" stroke="#fff" stroke-width="4"/><circle r="105" fill="none" stroke="#3f5d48" stroke-width="10"/>'+Array.from({length:16},(_,i)=>{const t=i*Math.PI/8;return `<circle class="wbulb${i%2?' o':''}" cx="${(105*Math.cos(t)).toFixed(2)}" cy="${(105*Math.sin(t)).toFixed(2)}" r="2.8" fill="#f9c846"/>`}).join('')};
  const open=async()=>{mod.hidden=false;document.body.style.overflow='hidden';draw();await state()};
  const close=()=>{mod.hidden=true;document.body.style.overflow=''};
  const state=async()=>{spin.disabled=false;msg.innerHTML='';const u=await A.user();
