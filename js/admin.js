@@ -13,7 +13,11 @@
 
   async function load() {
     const u = await A.user();
-    if (!u) { show('<div class="card center"><h2>צריך להתחבר</h2><p>התחברי באזור האישי באתר, ואז חזרי לכאן.</p><a class="btn" href="./">לאתר</a></div>'); return; }
+    if (!u) {
+      show('<div class="card center"><h2>כניסה לממשק המנהל</h2><p>מתחברים עם חשבון הגוגל של העסק.</p><button class="btn" id="glog">המשך עם Google</button><p class="hint" style="margin-top:14px"><a href="./">חזרה לאתר</a></p></div>');
+      document.getElementById('glog').onclick = () => sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
+      return;
+    }
     document.getElementById('out').hidden = false;
     const pr = await A.profile();
     if (!pr || !pr.is_admin) { show('<div class="card center"><h2>אין הרשאה</h2><p>הדף הזה פתוח רק למנהלת האתר.</p></div>'); return; }

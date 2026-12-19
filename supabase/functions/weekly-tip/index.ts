@@ -58,7 +58,7 @@ Deno.serve(async req => {
   }
 
   // אותו חישוב שבוע כמו באתר (מתחלף ביום ראשון)
-  const week = Math.floor((Date.now() - Date.UTC(2026, 0, 4)) / 6048e5);
+  const week = Math.floor((Date.now() - Date.UTC(2026, 0, 4)) / 6048e5) + 4; // same offset as the site
   const src = await (await fetch(`${SITE}/js/tips.js?w=${week}`)).text();
   const body = src.slice(src.indexOf('KB_TIPS=') + 8);
   const TIPS: string[][] = JSON.parse(body.slice(0, body.lastIndexOf(']') + 1));
