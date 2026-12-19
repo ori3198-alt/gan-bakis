@@ -1078,6 +1078,14 @@ html.a-na .mqr{animation:none!important}
 .club .plan.top .btn{background:linear-gradient(135deg,#f39a4a,#e8673c);color:#fff}
 .club .plan.top:hover{transform:translateY(-16px)}
 /* coffee break videos */
+.hcoffee{background:linear-gradient(120deg,#fff4ea,#fdf3ff 55%,#eaf5fd)}
+.hcw{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr);gap:34px;align-items:center}
+.hck{display:inline-block;background:#fff;color:var(--coral);font-weight:800;border-radius:99px;padding:6px 16px;font-size:14px;box-shadow:0 6px 16px #6b553a14}
+.hct h2{margin:12px 0 8px}.hct h2 em{font-style:normal;color:var(--coral)}.hct p{margin:0 0 18px;line-height:1.7}
+.hcall{display:inline-block;background:var(--coral);color:#fff;font-weight:800;border-radius:99px;padding:11px 24px;text-decoration:none;box-shadow:0 8px 20px #e8704a40}
+.hcg{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.hcg .vc h3{font-size:16px;margin:0}
+@media (max-width:760px){.hcw{grid-template-columns:1fr;gap:20px}.hcg{grid-template-columns:1fr}}
 .coffee{background:linear-gradient(180deg,#eaf5fd,#fdf6ec)}
 .cfh{display:flex;align-items:center;gap:26px;max-width:860px;margin:0 auto 30px}
 .cfh h2{margin:0 0 6px}.cfh p{color:var(--soft);font-size:18px;margin:0}
@@ -1124,7 +1132,7 @@ html.a-na .mqr{animation:none!important}
       קשת בגן
     </a>
     <nav aria-label="ראשי">
-      <a href="#top">דף הבית</a><a href="#kits">ערכות נושא</a><a href="#freebies" class="navfree">חינם 🎁</a><a href="#story">טיול בערכות</a><a href="#year">לוח השנה</a><a href="#club">המועדון</a><a href="#about">עליי</a>
+      <a href="#top">דף הבית</a><a href="#kits">ערכות נושא</a><a href="#freebies" class="navfree">חינם 🎁</a><a href="#story">טיול בערכות</a><a href="#year">לוח השנה</a><a href="#club">המועדון</a><a href="#coffee">הפסקת קפה ☕</a><a href="#about">עליי</a>
     </nav>
     <div class="icons">
       <button type="button" aria-label="חיפוש" id="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
@@ -1313,6 +1321,13 @@ html.a-na .mqr{animation:none!important}
     <div class="ttl"><h2>חינם להורדה 🎁</h2><p>דפי צביעה, מבוכים ומשחקים להדפסה – מורידים ומשתמשים מיד, בלי הרשמה ובלי התחייבות. לגננות ולהורים.</p></div>
     <div class="fcats" role="group" aria-label="סוגי דפים חינמיים" id="fcats"></div>
     <div class="fgrid" id="fgrid"></div>
+  </div>
+</section>
+
+<section class="band hcoffee" data-page="home" aria-labelledby="hcH">
+  <div class="wrap hcw">
+    <div class="hct"><span class="hck">☕ חדש באתר</span><h2 id="hcH">הפסקת <em>קפה</em></h2><p>סרטונים קצרים לגננות: מה המחקר אומר, ורעיונות שאפשר לנסות כבר מחר בבוקר. מכינים קפה, לוחצים ומתחילים.</p><a class="hcall" href="#coffee">לכל הסרטונים ←</a></div>
+    <div class="hcg" id="hcf"></div>
   </div>
 </section>
 
@@ -1963,7 +1978,8 @@ $('plans').innerHTML=plans.map(p=>`<div class="plan${p.top?' top':''}">${p.top?'
   :`<button type="button" class="vc" data-v="${i}"><div class="vth"><img src="videos/${v.id}.jpg" alt="" loading="lazy"><span class="pl"></span><span class="du">${v.du}</span><span class="ep">${v.ep}</span></div><div class="vb"><h3>${v.t}</h3><p>${v.d}</p><span class="tg">${v.tg}</span></div></button>`).join('');
  const M=$('vmod'),VV=$('vvid');
  const close=()=>{VV.pause();M.hidden=true;document.body.style.overflow=''};
- $('cfg').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=VIDS[+b.dataset.v];VV.poster=`videos/${v.id}.jpg`;VV.src=`videos/${v.id}.mp4`;$('vt').textContent=v.t;$('vd').textContent=v.du+' דקות';M.hidden=false;document.body.style.overflow='hidden';VV.play().catch(()=>{});M.querySelector('.vx').focus()});
+ $('hcf').innerHTML=VIDS.map((v,i)=>v.soon?'':`<button type="button" class="vc" data-v="${i}"><div class="vth"><img src="videos/${v.id}.jpg" alt="" loading="lazy"><span class="pl"></span><span class="du">${v.du}</span><span class="ep">${v.ep}</span></div><div class="vb"><h3>${v.t}</h3></div></button>`).join('');
+ document.addEventListener('click',e=>{const b=e.target.closest('#cfg [data-v],#hcf [data-v]');if(!b)return;const v=VIDS[+b.dataset.v];VV.poster=`videos/${v.id}.jpg`;VV.src=`videos/${v.id}.mp4`;$('vt').textContent=v.t;$('vd').textContent=v.du+' דקות';M.hidden=false;document.body.style.overflow='hidden';VV.play().catch(()=>{});M.querySelector('.vx').focus()});
  M.querySelector('.vx').addEventListener('click',close);M.addEventListener('click',e=>{if(e.target===M)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!M.hidden)close()});
 }
 
