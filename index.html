@@ -1172,6 +1172,70 @@ header nav a.navsong{background:#efe4fb;border-radius:999px;padding-inline:12px}
 @keyframes cfb{0%{opacity:1;transform:translate(0,0) rotate(0) scale(.6)}35%{opacity:1;transform:translate(calc(var(--tx)*.85),var(--ty)) rotate(220deg) scale(1)}100%{opacity:0;transform:translate(var(--tx),calc(var(--ty) + 230px)) rotate(560deg) scale(.9)}}
 @media(max-width:900px){#chatb{width:54px}}
 </style>
+<style>.chk.need{outline:2px solid #e0703f;outline-offset:4px;border-radius:10px;animation:needp .5s 2}@keyframes needp{50%{transform:translateX(-4px)}}.lnk.del{color:#b4533a;font-size:13px;opacity:.85;display:block;margin:10px auto 0}</style>
+<style>
+/* assistant on phones: a living bubble above the bottom bar; chat opens as a sheet */
+#chatbg{display:none}
+@media(max-width:900px){
+ #chatb{width:66px!important;height:66px!important;aspect-ratio:auto!important;right:12px!important;bottom:calc(78px + env(safe-area-inset-bottom))!important;border-radius:50%!important;overflow:hidden!important;background:radial-gradient(circle at 50% 35%,#fff7e8,#cdeaf6)!important;box-shadow:0 8px 20px #2b241c40!important;outline:3px solid #fff!important;filter:none!important;animation:tbob2 3s ease-in-out infinite!important;transform-origin:50% 50%}
+ #chatb .tstand{position:absolute!important;inset:auto!important;width:120px!important;height:276px!important;left:-27px!important;top:-31px!important;right:auto!important;bottom:auto!important;transform:none!important;animation:none!important;margin:0!important}
+ #chatb .ttag{display:none!important}
+ #chatb::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:3px solid #f39a6b;animation:tring 2.4s ease-out infinite;pointer-events:none}
+ .tbwave{position:fixed;z-index:36;right:8px;bottom:calc(132px + env(safe-area-inset-bottom));font-size:22px;pointer-events:none;transform-origin:70% 80%;animation:twv2 2.4s ease-in-out infinite}
+ body.chat-open #chatb,body.chat-open .tbwave{opacity:0;pointer-events:none;transform:scale(.6)}
+ #tbub{right:88px!important;bottom:calc(96px + env(safe-area-inset-bottom))!important}
+ #chat{left:0!important;right:0!important;bottom:0!important;top:auto!important;width:100%!important;max-width:none!important;height:min(86dvh,calc(100dvh - env(safe-area-inset-top) - 24px));max-height:none!important;border-radius:24px 24px 0 0!important;padding-bottom:env(safe-area-inset-bottom);z-index:70!important}
+ #chat .ch{padding-top:14px;position:relative}
+ #chat .ch::before{content:"";position:absolute;top:6px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:#0002}
+ #chatx{min-width:44px;min-height:44px;font-size:22px}
+ body.chat-open #chatbg{display:block;position:fixed;inset:0;z-index:69;background:#2b241c66;animation:fadein .25s}
+ body.chat-open{overflow:hidden}
+}
+@keyframes tbob2{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes tring{0%{transform:scale(1);opacity:.9}80%,100%{transform:scale(1.35);opacity:0}}
+@keyframes twv2{0%,60%,100%{transform:rotate(0)}10%,30%,50%{transform:rotate(18deg)}20%,40%{transform:rotate(-10deg)}}
+@keyframes fadein{from{opacity:0}}
+@media(min-width:901px){.tbwave{display:none}}
+@media (prefers-reduced-motion:reduce){#chatb,#chatb::after,.tbwave{animation:none!important}}
+</style>
+<style>
+/* accessibility: button at the bottom, panel opens as a clear sheet */
+#a11ybg{display:none}
+#a11yb{left:18px!important;right:auto!important;top:auto!important;bottom:18px!important}
+@media(max-width:900px){
+ #a11yb{left:12px!important;bottom:calc(78px + env(safe-area-inset-bottom))!important;width:50px!important;height:50px!important;outline:3px solid #fff}
+ #a11y{left:0!important;right:0!important;top:auto!important;bottom:0!important;width:100%!important;max-height:82dvh!important;border-radius:24px 24px 0 0!important;padding-bottom:calc(16px + env(safe-area-inset-bottom))!important;z-index:72!important}
+ #a11y h2 button{width:44px;height:44px}
+ #a11y .ag button{min-height:64px}
+ body.a11y-open #a11ybg{display:block;position:fixed;inset:0;z-index:71;background:#2b241c66;animation:fadein .25s}
+ body.a11y-open #a11yb,body.a11y-open #chatb,body.a11y-open .tbwave{visibility:hidden}
+}
+</style>
+<style>
+.shp{display:inline-flex;align-items:center;gap:6px;border:0;cursor:pointer;font:600 14px Rubik,sans-serif;color:#fff;padding:0 14px;min-height:44px;border-radius:999px;background:linear-gradient(135deg,#f6a26b,#e8673c);box-shadow:0 6px 14px #e8673c40;transition:transform .2s,box-shadow .2s;flex:none}
+.shp svg{width:18px;height:18px;fill:#ffffff33;stroke:#fff;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;transition:transform .3s}
+.shp:hover{transform:translateY(-2px);box-shadow:0 10px 20px #e8673c55}.shp:hover svg{transform:translate(2px,-2px) rotate(-8deg)}
+.shp:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.shp.pop svg{animation:fly .7s cubic-bezier(.3,.7,.4,1)}
+@keyframes fly{40%{transform:translate(10px,-10px) rotate(-14deg);opacity:0}41%{transform:translate(-8px,8px);opacity:0}100%{transform:none;opacity:1}}
+.fi .ac{display:flex;gap:8px;align-items:center}.fi .ac .dl{flex:1}
+@media(max-width:600px){.fi .shp span{display:none}.fi .shp{width:44px;padding:0;justify-content:center}}
+</style>
+<style>
+.catg{padding:56px 0 40px;background:linear-gradient(180deg,#fffaf3,#fff)}
+.catg h2{text-align:center;font-size:clamp(26px,3.4vw,38px);margin:0 0 6px}
+.catg .cgs{text-align:center;color:var(--soft);margin:0 0 26px}
+.cgg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1080px;margin:0 auto}
+.ct{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:20px 18px 18px;border-radius:24px;background:var(--bg);text-decoration:none;color:var(--ink);transition:transform .25s,box-shadow .25s;min-height:150px;overflow:hidden}
+.ct::after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:#ffffff55;left:-30px;bottom:-50px}
+.ct .ci{width:56px;height:56px;border-radius:18px;background:#fff;display:grid;place-items:center;font-size:30px;box-shadow:0 6px 14px #0000000f;margin-bottom:8px;transition:transform .3s}
+.ct b{font-size:19px;color:var(--c)}.ct small{font-size:14px;color:var(--soft);line-height:1.4}
+.ct i{position:absolute;left:16px;top:18px;font-style:normal;color:var(--c);opacity:.5;transition:transform .25s,opacity .25s}
+.ct:hover{transform:translateY(-4px);box-shadow:0 14px 28px #6b553a1f}.ct:hover .ci{transform:rotate(-8deg) scale(1.08)}.ct:hover i{opacity:1;transform:translateX(-4px)}
+.ct:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+@media(max-width:900px){.cgg{grid-template-columns:repeat(2,1fr);gap:12px;padding:0 4px}.ct{min-height:132px;padding:16px 14px}.ct b{font-size:17px}.ct small{font-size:13px}.ct .ci{width:48px;height:48px;font-size:26px}.catg{padding:36px 0 28px}}
+@media (prefers-reduced-motion:reduce){.ct,.ct .ci,.ct i{transition:none}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="paper" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.2" result="b"/><feSpecularLighting in="b" surfaceScale="1.6" specularConstant=".45" specularExponent="10" lighting-color="#fff" result="sp"><fePointLight x="-30" y="-50" z="70"/></feSpecularLighting><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feComposite in="SourceGraphic" in2="sp2" operator="arithmetic" k1="0" k2="1" k3=".35" k4="0" result="lit"/><feDropShadow in="lit" dx="0" dy=".6" stdDeviation=".7" flood-color="#3a2a10" flood-opacity=".16"/></filter><filter id="clay" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="b"/><feSpecularLighting in="b" surfaceScale="3.5" specularConstant=".75" specularExponent="16" lighting-color="#fff" result="sp"><fePointLight x="-40" y="-60" z="90"/></feSpecularLighting><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feOffset in="SourceAlpha" dx="0" dy="-2.5" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="edge"/><feFlood flood-color="#000" flood-opacity=".18"/><feComposite in2="edge" operator="in" result="sh"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sh"/></feMerge><feComposite in2="sp2" operator="arithmetic" k1="0" k2="1" k3=".5" k4="0"/><feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#3a2a10" flood-opacity=".22"/></filter></defs></svg>
@@ -1223,7 +1287,11 @@ header nav a.navsong{background:#efe4fb;border-radius:999px;padding-inline:12px}
   </div>
 </section>
 
-<section class="band fteaser" data-page="home" aria-labelledby="ftH">
+<section class="band catg" data-page="home" aria-labelledby="cgH">
+  <div class="wrap"><h2 id="cgH">מה תרצו למצוא היום?</h2><p class="cgs">כל התכנים מסודרים לפי נושאים. בוחרים ונכנסים.</p>
+  <nav class="cgg" aria-label="קטגוריות"><a class="ct" href="#kits" style="--bg:#fde3d3;--c:#e8673c"><span class="ci" aria-hidden="true">🎨</span><b>ערכות נושא</b><small>ערכות מוכנות לכל חג ונושא</small><i aria-hidden="true">←</i></a><a class="ct" href="#freebies" style="--bg:#e2f3e4;--c:#4f9a5a"><span class="ci" aria-hidden="true">🎁</span><b>דפים חינמיים</b><small>צביעה, מבוכים ומשחקים</small><i aria-hidden="true">←</i></a><a class="ct" href="#tip" style="--bg:#fff1c9;--c:#c99512"><span class="ci" aria-hidden="true">💡</span><b>רעיון שבועי</b><small>פעילות חדשה בכל שבוע</small><i aria-hidden="true">←</i></a><a class="ct" href="#songs" style="--bg:#efe5fb;--c:#8a5cc9"><span class="ci" aria-hidden="true">🎵</span><b>שרים ולומדים</b><small>שירים למספרים, אותיות וצבעים</small><i aria-hidden="true">←</i></a><a class="ct" href="#coffee" style="--bg:#f3e6dc;--c:#8a5a3c"><span class="ci" aria-hidden="true">☕</span><b>הפסקת קפה</b><small>סרטונים קצרים לגננות</small><i aria-hidden="true">←</i></a><a class="ct" href="#year" style="--bg:#dff0fa;--c:#2f7fb0"><span class="ci" aria-hidden="true">🗓️</span><b>לוח השנה</b><small>מה מכינים בכל חודש</small><i aria-hidden="true">←</i></a><a class="ct" href="#story" style="--bg:#fde6ef;--c:#c9507e"><span class="ci" aria-hidden="true">🎒</span><b>טיול בערכות</b><small>סיור קליל בין כל הערכות</small><i aria-hidden="true">←</i></a><a class="ct" href="#club" style="--bg:#e6ecfb;--c:#3f5bb5"><span class="ci" aria-hidden="true">⭐</span><b>המועדון</b><small>ערכה חדשה בכל חודש</small><i aria-hidden="true">←</i></a></nav></div>
+</section>
+<section class="band fteaser" data-page="off" aria-labelledby="ftH">
   <div class="wrap ftw">
     <div class="ftx">
       <span class="ftb">🎁 חינם לגמרי</span>
@@ -1238,7 +1306,7 @@ header nav a.navsong{background:#efe4fb;border-radius:999px;padding-inline:12px}
     </a>
   </div>
 </section>
-<section class="band hcoffee" data-page="home" aria-labelledby="hcH">
+<section class="band hcoffee" data-page="off" aria-labelledby="hcH">
   <div class="wrap hcw">
     <div class="hct"><div class="mug" aria-hidden="true"><svg viewBox="0 0 120 120"><g class="stm" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"><path d="M42 40c-8-8 8-14 0-24"/><path d="M60 38c-8-8 8-14 0-24"/><path d="M78 40c-8-8 8-14 0-24"/></g><path d="M24 50h64v26a28 28 0 0 1-28 28h-8a28 28 0 0 1-28-28z" fill="#fff"/><path d="M88 58h6a12 12 0 0 1 0 24h-8" fill="none" stroke="#fff" stroke-width="7"/><path d="M30 56h52v20a22 22 0 0 1-22 22h-8a22 22 0 0 1-22-22z" fill="#f48fb1"/><path d="M48 70c0-6 10-6 10 0 0-6 10-6 10 0 0 7-10 12-10 14 0-2-10-7-10-14z" fill="#fff"/><ellipse cx="56" cy="110" rx="40" ry="5" fill="#000" opacity=".2"/></svg></div><span class="hck">✨ פרק חדש בכל חודש</span><h2 id="hcH">הפסקת <em>קפה</em> ☕</h2><p><b>כמה דקות רק בשבילך.</b> סרטונים קצרים לגננות על התפתחות הילד: מה המחקר מגלה, ואיך זה נראה בגן ביום־יום. כל פרק מסתיים ברעיון אחד שאפשר להפעיל כבר מחר בבוקר.</p><ul class="hcl"><li>🔬 מבוסס מחקר</li><li>⏱️ 2–3 דקות</li><li>💡 רעיון מעשי לגן</li></ul><div class="hcrow"><a class="hcall" href="#coffee">▶ לצפייה בסרטונים</a><span class="hcn"></span></div></div>
     <div class="hcg" id="hcf"></div>
@@ -1246,16 +1314,16 @@ header nav a.navsong{background:#efe4fb;border-radius:999px;padding-inline:12px}
 </section>
 
 <div class="cats" id="cats" role="group" aria-label="קטגוריות" data-page="none"></div>
-<section class="band tipw" id="tip" data-page="home" aria-labelledby="tpH">
+<section class="band tipw" id="tip" data-page="tip" aria-labelledby="tpH">
   <div class="wrap tpw" id="tpw"></div>
 </section>
-<section class="band songs" id="songs" data-page="home" aria-labelledby="sgH">
+<section class="band songs" id="songs" data-page="songs" aria-labelledby="sgH">
   <div class="wrap">
     <div class="sgh"><span class="sgk">🎵 חדש באתר</span><h2 id="sgH">שרים <em>ולומדים</em></h2><p>שירים קצרים שמלמדים מספרים, אותיות, צבעים ואנגלית. לשמוע בגן, בבית או בדרך, ולשיר יחד.</p></div>
     <div class="sgg" id="sgg"></div>
   </div>
 </section>
-<section class="band vid" data-page="home" aria-labelledby="vdH">
+<section class="band vid" data-page="club" aria-labelledby="vdH">
   <div class="wrap vdw">
     <div class="vdt">
       <span class="vdk">🎬 סרטון קצר</span>
@@ -1289,7 +1357,7 @@ header nav a.navsong{background:#efe4fb;border-radius:999px;padding-inline:12px}
 </section>
 
 
-<section class="band month" data-page="home" aria-labelledby="mnH">
+<section class="band month" data-page="off" aria-labelledby="mnH">
   <div class="wrap">
     <div class="mnt"><span class="mbadge" id="mnB">דצמבר</span><h2 id="mnH">מה מכינים <em>החודש</em> בגן?</h2><p>הערכות שמתאימות בדיוק לתקופה הזו, מוכנות להדפסה כבר היום.</p></div>
     <div class="mnc" id="mnC"></div>
@@ -1499,7 +1567,6 @@ header nav a.navsong{background:#efe4fb;border-radius:999px;padding-inline:12px}
       <div class="soc">
         <a href="#" aria-label="אינסטגרם"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zM17.3 5.5a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4zM12 2c-2.7 0-3 0-4.1.1C4.3 2.2 2.2 4.3 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.1 3.6 2.2 5.7 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.6-.1 5.7-2.2 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.1-3.6-2.2-5.7-5.8-5.8C15 2 14.7 2 12 2zm0 1.8c2.7 0 3 0 4 .1 2.6.1 3.9 1.4 4 4 .1 1 .1 1.3.1 4.1s0 3-.1 4c-.1 2.6-1.4 3.9-4 4-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.6-.1-3.9-1.4-4-4-.1-1-.1-1.3-.1-4s0-3 .1-4c.1-2.6 1.4-3.9 4-4 1-.1 1.3-.1 4-.1z"/></svg></a>
         <a href="#" aria-label="פייסבוק"><svg viewBox="0 0 24 24"><path d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.3 2 10 3.5 10 6v2H8v3h2v11h4V11h2.7L17 8z"/></svg></a>
-        <a href="#" aria-label="וואטסאפ"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15l-1.4 5 5.1-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2z"/></svg></a>
       </div>
     </div>
     <div><b>האתר</b><a href="#kits">ערכות</a><a href="#freebies">חינם להורדה</a><a href="#club">המועדון</a><a href="#year">לוח השנה</a><a href="#about">עליי</a></div>
@@ -1510,6 +1577,7 @@ header nav a.navsong{background:#efe4fb;border-radius:999px;padding-inline:12px}
 
 
 <button id="a11yb" type="button" aria-label="תפריט נגישות" aria-expanded="false" aria-controls="a11y" title="נגישות"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a2 2 0 110 4 2 2 0 010-4zm8 6.5l-5 .9V14l2.2 7.2-1.9.6L13 15h-2l-2.3 6.8-1.9-.6L9 14V9.4l-5-.9.3-1.9 6.2 1.1h3l6.2-1.1z"/></svg></button>
+<div id="a11ybg" aria-hidden="true"></div>
 <div id="a11y" role="dialog" aria-modal="false" aria-labelledby="a11yh" hidden>
   <h2 id="a11yh">התאמות נגישות <button type="button" data-a11yx aria-label="סגירת תפריט הנגישות">✕</button></h2>
   <div class="ag">
@@ -1800,6 +1868,7 @@ const drawAcct=(ra)=>{if(!ra&&window.kbAuth&&kbAuth.enabled)return drawRemote();
   <h3>📱 אפליקציה</h3><div class="li"><img src="img/icons/icon-192.png" alt=""><div><b>קשת בגן על המסך</b><small>פותחים בלחיצה, כמו אפליקציה</small></div><button type="button" data-install>הוספה</button></div>
   <h3>📄 מסמכים</h3><p class="docs"><a href="terms.html" target="_blank">תקנון</a> · <a href="privacy.html" target="_blank">פרטיות</a> · <a href="accessibility.html" target="_blank">נגישות</a></p>
   <button class="lnk" type="button" id="aout">עריכת פרטים / יציאה</button>
+  <button class="lnk del" type="button" id="adel">מחיקת החשבון</button>
  </section>`;
  const tab=t=>{B.querySelectorAll('[data-sec]').forEach(x=>x.setAttribute('aria-selected',x.dataset.sec===t));B.querySelectorAll('.asec').forEach(x=>x.hidden=x.dataset.s!==t);sv('kb-atab',t)};
  B.querySelectorAll('[data-sec]').forEach(x=>x.onclick=()=>tab(x.dataset.sec));B.querySelectorAll('[data-tab]').forEach(x=>x.onclick=()=>tab(x.dataset.tab));
@@ -1807,7 +1876,8 @@ const drawAcct=(ra)=>{if(!ra&&window.kbAuth&&kbAuth.enabled)return drawRemote();
  drawPts(ra);
  $('amkt2').onchange=async e=>{const on=e.target.checked;if(ra){try{await kbAuth.setMarketing(on)}catch(x){e.target.checked=!on;say('לא הצלחנו לשמור, נסו שוב');return}}else{const x=ld(AK,{});x.mkt=on?new Date().toISOString():null;sv(AK,x)}say(on?'נרשמת לעדכונים 💛':'הוסרת מרשימת העדכונים')};
  if(ra){$('aout').textContent='התנתקות';$('aout').onclick=async()=>{await kbAuth.signOut();drawAcct()};if(ra.admin)$('aout').insertAdjacentHTML('beforebegin','<a class="btn" href="admin.html" style="margin-top:16px;display:inline-block">🛠️ ממשק מנהל</a> ')}
- if(!ra)$('aout').onclick=()=>{try{localStorage.removeItem(AK)}catch(e){}drawAcct()}};
+ if(!ra)$('aout').onclick=()=>{try{localStorage.removeItem(AK)}catch(e){}drawAcct()};
+ const delB=$('adel');if(delB){if(!ra)delB.remove();else delB.onclick=async()=>{if(!confirm('למחוק את החשבון? המועדפים, הנקודות וההיסטוריה יימחקו ולא יהיה אפשר לשחזר אותם.'))return;if(!confirm('בטוח? זו פעולה סופית.'))return;const {error}=await kbAuth.sb.rpc('delete_my_account');if(error){alert('המחיקה לא הצליחה, נסו שוב או כתבו לנו');return}await kbAuth.signOut();say('החשבון נמחק. תודה שהיית איתנו 💛');drawAcct()}}};
 
 const GSVG='<svg viewBox="0 0 48 48" width="20" height="20"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
 const okMail=m=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m);
@@ -1826,15 +1896,15 @@ const drawRemote=async()=>{const B=$('abody');B.innerHTML='<p class="empty">רג
   <p class="aerr" id="aerr" role="alert"></p>
   <button class="btn warm" type="submit" id="asub">שלחו לי קישור כניסה</button>
   <div id="apwb" hidden><button class="lnk" type="button" id="asup">פתיחת חשבון חדש</button><button class="lnk" type="button" id="arst">שכחתי סיסמה</button></div>
-  <p class="note">כבר רשומים? פשוט נכנסים, אין צורך לסמן שוב.</p></form>`;
+  <p class="note">אי אפשר לפתוח חשבון בלי אישור התקנון. כבר רשומים עם סיסמה? נכנסים בלי לסמן שוב.</p></form>`;
   let mode='m';const err=t=>$('aerr').textContent=t||'';
   const cons=()=>({terms:$('aterms').checked,mkt:$('amkt').checked,role:(B.querySelector('[name=arole]:checked')||{}).value||'אחר'});
   const keep=()=>{const c=cons();if(c.terms)sv('kb-consent',{...c,at:Date.now()});else localStorage.removeItem('kb-consent');return c};
-  $('ag').onclick=async()=>{keep();const {error}=await kbAuth.google();if(error)err('ההתחברות עם Google לא הצליחה, נסו שוב')};
+  $('ag').onclick=async()=>{const c=keep();if(!c.terms){err('כדי להמשיך צריך לסמן שקראת ואת/ה מסכים/ה לתקנון ולמדיניות הפרטיות (למעלה)');$('aterms').closest('label').classList.add('need');$('aterms').focus();return}const {error}=await kbAuth.google();if(error)err('ההתחברות עם Google לא הצליחה, נסו שוב')};
   B.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{mode=b.dataset.t;B.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b));$('apw').hidden=mode!=='p';$('apwb').hidden=mode!=='p';$('asub').textContent=mode==='p'?'כניסה':'שלחו לי קישור כניסה';err()});
   let busy=false;const lock=async f=>{if(busy)return;busy=true;$('asub').disabled=true;try{await f()}finally{busy=false;$('asub').disabled=false}};
   $('alog').onsubmit=e=>{e.preventDefault();const em=$('aem').value.trim();if(!okMail(em)){err('כתובת המייל לא תקינה');return}
-   lock(async()=>{if(mode==='m'){const c=keep();const {error}=await kbAuth.magic(em,c);if(error){err('לא הצלחנו לשלוח, נסו שוב בעוד דקה');return}B.innerHTML='<div class="hello"><span class="av"></span><div><b>בדקו את המייל 📬</b><small>שלחנו קישור כניסה אל '+esc(em)+'. לוחצים עליו וחוזרים לכאן מחוברים.</small></div></div>'}
+   lock(async()=>{if(mode==='m'){const c=keep();if(!c.terms){err('כדי להמשיך צריך לסמן שקראת ואת/ה מסכים/ה לתקנון ולמדיניות הפרטיות (למעלה)');$('aterms').closest('label').classList.add('need');return}const {error}=await kbAuth.magic(em,c);if(error){err('לא הצלחנו לשלוח, נסו שוב בעוד דקה');return}B.innerHTML='<div class="hello"><span class="av"></span><div><b>בדקו את המייל 📬</b><small>שלחנו קישור כניסה אל '+esc(em)+'. לוחצים עליו וחוזרים לכאן מחוברים.</small></div></div>'}
     else{const pw=$('apass').value;if(pw.length<10){err('הסיסמה צריכה להיות לפחות 10 תווים');return}const {error}=await kbAuth.signIn(em,pw);if(error){err('המייל או הסיסמה לא נכונים');return}drawRemote()}})};
   $('asup').onclick=()=>{const em=$('aem').value.trim(),pw=$('apass').value;if(!okMail(em)){err('כתובת המייל לא תקינה');return}if(pw.length<10||!/[A-Za-z]/.test(pw)||!/\d/.test(pw)){err('סיסמה של 10 תווים לפחות, עם אותיות ומספרים');return}
    const c=keep();if(!c.terms){err('כדי לפתוח חשבון צריך לאשר את התקנון ומדיניות הפרטיות (למעלה)');return}
@@ -1853,9 +1923,9 @@ const drawRemote=async()=>{const B=$('abody');B.innerHTML='<p class="empty">רג
   <label class="chk"><input type="checkbox" id="amkt"${pr&&pr.marketing_at?' checked':''}><span>אשמח לקבל במייל ערכות חדשות, קופונים והטבות (לא חובה, אפשר לבטל בכל רגע)</span></label><p class="mnote">💡 הקופונים וההטבות נשלחים רק למי שמאשרת דיוור. בלי אישור לא תקבלי אותם (ואפשר להצטרף או לבטל בכל רגע).</p>
   <p class="aerr" id="aerr" role="alert"></p><button class="btn warm" type="submit">שמירה וכניסה</button>
   <button class="lnk" type="button" id="acancel">התנתקות</button></form>`;
-  $('acancel').onclick=async()=>{await kbAuth.signOut();drawRemote()};
+  window.kbNeedTerms=true;$('acancel').onclick=async()=>{window.kbNeedTerms=false;await kbAuth.signOut();drawRemote()};
   $('aprof').onsubmit=async e=>{e.preventDefault();const n=$('an').value.trim();if(!n){$('aerr').textContent='נא למלא שם';return}if(!$('aterms').checked){$('aerr').textContent='כדי להמשיך צריך לאשר את התקנון ומדיניות הפרטיות';return}
-   try{await kbAuth.saveProfile({name:n,role:$('ar').value,terms:true,marketing:$('amkt').checked});say(`היי ${n}, ברוכים הבאים 💛`);drawRemote()}catch(x){$('aerr').textContent='לא הצלחנו לשמור, נסו שוב'}};
+   try{await kbAuth.saveProfile({name:n,role:$('ar').value,terms:true,marketing:$('amkt').checked});window.kbNeedTerms=false;say(`היי ${n}, ברוכים הבאים 💛`);drawRemote()}catch(x){$('aerr').textContent='לא הצלחנו לשמור, נסו שוב'}};
   return}
  drawAcct({n:pr.name||'',r:pr.role,mkt:pr.marketing_at,admin:pr.is_admin});
  if(ld('kb-free-pending',0)){localStorage.removeItem('kb-free-pending');if([...cart].some(isF)){closeAcct();openCart();$('cmsg').textContent='מחוברת ✓ עכשיו לוחצים "קבלת הקבצים בחינם" 🎁'}}};
@@ -1863,7 +1933,7 @@ if(window.kbAuth)kbAuth.onChange(()=>{if(document.body.classList.contains('acct-
 // חזרה מהתחברות (גוגל או קישור במייל): פותחים את האזור האישי כדי לסיים את ההרשמה ולברך
 if(window.kbAuth&&kbAuth.enabled&&/[?&]code=/.test(location.search))setTimeout(()=>{openAcct();history.replaceState(null,'',location.pathname+location.hash)},900);
 const openAcct=()=>{closeCart();drawAcct();document.body.classList.add('acct-open');$('acct').setAttribute('aria-hidden','false');$('aclose').focus()};
-const closeAcct=()=>{document.body.classList.remove('acct-open');$('acct').setAttribute('aria-hidden','true')};
+const closeAcct=()=>{if(window.kbNeedTerms){window.kbNeedTerms=false;kbAuth.signOut()}document.body.classList.remove('acct-open');$('acct').setAttribute('aria-hidden','true')};
 $('acctb').addEventListener('click',openAcct);$('aclose').addEventListener('click',closeAcct);
 document.querySelector('.ovl')?.addEventListener('click',closeAcct);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAcct()});
@@ -2029,7 +2099,7 @@ const drawFree=()=>{$('fcats').innerHTML=FCATS.map(([c,e])=>`<button type="butto
  const site=location.href.split('#')[0];
  $('fgrid').innerHTML=FREE.filter(f=>fcur==='הכול'||f.cat===fcur).map(f=>`<article class="fi"><a class="th" href="#freebies" ${f.ready?`data-fa="f:${f.id}"`:''} style="background:${f.bg}" aria-label="הוספה לסל: ${f.t}"><span class="fr">חינם</span>${true?`<img src="img/free/${f.id}.jpg?v=3" alt="${f.t}" loading="lazy">`:`<span class="em" aria-hidden="true">${f.em}</span>`}</a>
  <div class="bd"><h3>${f.t}</h3><div class="mt">${f.cat} · גילאי ${f.age}</div><div class="ac">${f.ready?`<button type="button" class="dl${cart.has('f:'+f.id)?' in':''}" data-fa="f:${f.id}">${cart.has('f:'+f.id)?'✓ בסל':'🛒 הוספה לסל'}</button>`:`<span class="dl soon">בקרוב ✨</span>`}
- <a class="sh" href="https://wa.me/?text=${encodeURIComponent('מצאתי דפים חינמיים מקסימים לגן ולבית 🎨 '+site+'#freebies')}" target="_blank" rel="noopener" aria-label="שיתוף בוואטסאפ">${wa}</a></div></div></article>`).join('')};
+ <button type="button" class="shp" data-share="${f.t}" aria-label="שיתוף הדף ${f.t} עם חברה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 21 3l-6.5 18-3.2-7.3z"/><path d="M11.3 13.7 21 3"/></svg><span>שיתוף</span></button></div></div></article>`).join('')};
 $('fcats').addEventListener('click',e=>{const b=e.target.closest('[data-fc]');if(!b)return;fcur=b.dataset.fc;drawFree()});
 $('fgrid').addEventListener('click',e=>{const b=e.target.closest('[data-fa]');if(!b)return;e.preventDefault();if(b.tagName==='A'&&cart.has(b.dataset.fa)){openCart();return}toggle(b.dataset.fa)});
 drawFree();
@@ -2184,7 +2254,8 @@ form.addEventListener('submit',async e=>{e.preventDefault();const n=form.fname.v
  const sync=()=>{const on=get();all.forEach(b=>b.setAttribute('aria-pressed',on.includes('a-'+b.dataset.a)))};
  const put=on=>{['a-t1','a-t2','a-hc','a-gs','a-ln','a-rf','a-sp','a-na','a-cu','a-fc'].forEach(c=>H.classList.toggle(c,on.includes(c)));try{localStorage.setItem(K,JSON.stringify(on))}catch(e){}sync()};
  all.forEach(b=>b.addEventListener('click',()=>{const c='a-'+b.dataset.a;let on=get();on=on.includes(c)?on.filter(x=>x!==c):[...on.filter(x=>!(c.startsWith('a-t')&&x.startsWith('a-t'))),c];put(on)}));
- const open=v=>{P.hidden=!v;B.setAttribute('aria-expanded',v);if(v)all[0].focus();else B.focus()};
+ const open=v=>{P.hidden=!v;B.setAttribute('aria-expanded',v);document.body.classList.toggle('a11y-open',!!v);if(v)all[0].focus({preventScroll:true});else B.focus({preventScroll:true})};
+ document.getElementById('a11ybg').addEventListener('click',()=>open(false));
  B.addEventListener('click',()=>open(P.hidden));P.querySelector('[data-a11yx]').addEventListener('click',()=>open(false));
  P.querySelector('[data-a11yr]').addEventListener('click',()=>put([]));
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!P.hidden)open(false)});
@@ -2198,7 +2269,7 @@ form.addEventListener('submit',async e=>{e.preventDefault();const n=form.fname.v
 
 
 /* views: the home page is short; each area opens as its own screen */
-const VIEWS=['home','story','kits','freebies','club','year','free','faq'];
+const VIEWS=['home','story','kits','freebies','club','year','free','faq','tip','songs'];
 const viewOf=h=>{h=(h||'').replace(/^#/,'');if(!h||h==='top')return 'home';if(VIEWS.includes(h))return h;const el=document.getElementById(h),pg=el&&el.closest('[data-page]');return pg?pg.dataset.page.split(' ')[0]:'home'};
 let curView=null;
 function showView(v,h,keep){const changed=v!==curView;curView=v;document.body.dataset.view=v;
@@ -2217,7 +2288,9 @@ showView(viewOf(location.hash),location.hash);
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 
 <button id="chatb" type="button" data-chat aria-label="פתיחת העוזרת האישית: הגננת של קשת בגן"><span class="tstand" aria-hidden="true"><svg viewBox="0 0 200 460"><ellipse cx="100" cy="452" rx="56" ry="7" fill="#2e4a1c" opacity=".15"/> <path d="M78 360h17v66H80z" fill="#f4c19c"/><path d="M105 360h17l-2 66h-15z" fill="#f9d3b4"/> <path d="M70 424c0-5 6-8 14-8h12c3 0 5 3 5 7v10c0 4-3 6-7 6H74c-5 0-6-4-4-15z" fill="#fff" stroke="#ddd5ca" stroke-width="1.5"/> <path d="M104 416h12c8 0 14 3 14 8 2 11 1 15-4 15h-20c-4 0-6-2-6-6v-10c0-4 1-7 4-7z" fill="#fff" stroke="#ddd5ca" stroke-width="1.5"/> <path d="M80 427l3 7M87 427l3 7M112 427l-3 7M119 427l-3 7" stroke="#33302b" stroke-width="2.2" stroke-linecap="round"/> <path d="M64 182c-12 14-18 52-20 92" stroke="#e6d3b6" stroke-width="22" stroke-linecap="round" fill="none"/> <path d="M64 182c-12 14-18 52-20 92" stroke="#fbefe0" stroke-width="19" stroke-linecap="round" fill="none"/> <circle cx="44" cy="284" r="10" fill="#f4c19c"/> <path d="M58 186c4-14 20-22 42-22s38 8 42 22l2 40H56z" fill="#fbefe0" stroke="#e6d3b6" stroke-width="1.5"/> <path d="M88 166q12 12 24 0" fill="none" stroke="#e6d3b6" stroke-width="2"/> <path d="M72 206h56l24 162c-30 12-74 12-104 0z" fill="#2f50a6"/> <path d="M100 206h28l24 162c-14 6-30 8-46 9z" fill="#28469a"/> <path d="M76 206v-34h8v34zM116 206v-34h8v34z" fill="#2f50a6"/> <circle cx="80" cy="207" r="4" fill="#f2b52a"/><circle cx="120" cy="207" r="4" fill="#f2b52a"/> <g stroke-linecap="round" stroke-width="5"><path d="M89 252v-16" stroke="#f2b52a"/><path d="M96 252v-19" stroke="#e8673c"/><path d="M103 252v-15" stroke="#a8d8ea"/><path d="M110 252v-18" stroke="#8dbb5a"/></g> <rect x="82" y="246" width="36" height="28" rx="7" fill="#4566bd"/> <path d="M82 252h36" stroke="#3a59ad" stroke-width="2"/> <rect x="118" y="300" width="22" height="22" rx="6" fill="#4566bd" transform="rotate(-6 129 311)"/> <g class="twave"> <path d="M138 186c12-8 22-28 28-54" stroke="#e6d3b6" stroke-width="22" stroke-linecap="round" fill="none"/> <path d="M138 186c12-8 22-28 28-54" stroke="#fbefe0" stroke-width="19" stroke-linecap="round" fill="none"/> <g fill="#f9d3b4"><ellipse cx="169" cy="118" rx="11" ry="12"/><rect x="160" y="98" width="5.5" height="16" rx="2.7"/><rect x="166" y="95" width="5.5" height="18" rx="2.7"/><rect x="172" y="97" width="5.5" height="17" rx="2.7"/><rect x="177.5" y="104" width="5" height="14" rx="2.5" transform="rotate(25 180 111)"/></g> </g> <path d="M91 148h18v20c-6 4-12 4-18 0z" fill="#efb790"/> <path d="M54 112c-4-40 18-64 46-64s50 24 46 64c-2 18-4 32-10 40l-6-36H70l-6 36c-6-8-8-22-10-40z" fill="#7a4a22"/> <circle cx="100" cy="44" r="21" fill="#6b3f1c"/><path d="M86 40q14-12 28 0" stroke="#8a5a2e" stroke-width="3.5" fill="none" stroke-linecap="round"/> <circle cx="61" cy="118" r="8" fill="#efb790"/><circle cx="139" cy="118" r="8" fill="#efb790"/> <circle cx="61" cy="131" r="4.6" fill="none" stroke="#f2b52a" stroke-width="2.4"/><circle cx="139" cy="131" r="4.6" fill="none" stroke="#f2b52a" stroke-width="2.4"/> <ellipse cx="100" cy="114" rx="39" ry="41" fill="#f9d3b4"/> <path d="M60 108c0-30 18-48 42-48 26 0 40 18 40 44-8-14-22-22-40-22-6 10-18 18-34 20-4 1-6 3-8 6z" fill="#8a5a2e"/> <path d="M140 100c6 14 6 30-2 42" stroke="#7a4a22" stroke-width="5" fill="none" stroke-linecap="round"/> <path d="M62 104c-4 14-2 28 4 36" stroke="#7a4a22" stroke-width="5" fill="none" stroke-linecap="round"/> <path d="M77 101q8-5 15 0M108 101q7-5 15 0" stroke="#6b3f1c" stroke-width="2.4" fill="none" stroke-linecap="round"/> <g class="eyes"><ellipse cx="85" cy="117" rx="5.2" ry="6.6" fill="#2b2420"/><ellipse cx="115" cy="117" rx="5.2" ry="6.6" fill="#2b2420"/> <circle cx="86.8" cy="114.6" r="1.9" fill="#fff"/><circle cx="116.8" cy="114.6" r="1.9" fill="#fff"/></g> <g class="tlids" fill="#f9d3b4"><ellipse cx="85" cy="117" rx="6.6" ry="8"/><ellipse cx="115" cy="117" rx="6.6" ry="8"/><path d="M79 119q6 4 12 0M109 119q6 4 12 0" stroke="#2b2420" stroke-width="2" fill="none" stroke-linecap="round"/></g> <ellipse cx="74" cy="131" rx="7.5" ry="4.8" fill="#f2a68a" opacity=".6"/><ellipse cx="126" cy="131" rx="7.5" ry="4.8" fill="#f2a68a" opacity=".6"/> <path d="M98 125q2 3 4 0" stroke="#d99a7a" stroke-width="2" fill="none" stroke-linecap="round"/> <path class="tmouth" d="M89 136q11 11 22 0q-11 4-22 0z" fill="#c75a45" stroke="#2b2420" stroke-width="2.2" stroke-linejoin="round"/></svg></span><span class="ttag" aria-hidden="true"><i class="tlive"></i> שאלו אותי</span></button>
+<span class="tbwave" aria-hidden="true">👋</span>
 <div id="tbub" hidden><button type="button" class="tbx" aria-label="סגירה">×</button><span id="tbubt"></span></div>
+<div id="chatbg" aria-hidden="true"></div>
 <div id="chat" role="dialog" aria-label="העוזרת האישית של קשת בגן">
   <div class="ch"><span class="av"><span class="tfc" aria-hidden="true"><svg viewBox="52 50 96 96"><ellipse cx="100" cy="452" rx="56" ry="7" fill="#2e4a1c" opacity=".15"/> <path d="M78 360h17v66H80z" fill="#f4c19c"/><path d="M105 360h17l-2 66h-15z" fill="#f9d3b4"/> <path d="M70 424c0-5 6-8 14-8h12c3 0 5 3 5 7v10c0 4-3 6-7 6H74c-5 0-6-4-4-15z" fill="#fff" stroke="#ddd5ca" stroke-width="1.5"/> <path d="M104 416h12c8 0 14 3 14 8 2 11 1 15-4 15h-20c-4 0-6-2-6-6v-10c0-4 1-7 4-7z" fill="#fff" stroke="#ddd5ca" stroke-width="1.5"/> <path d="M80 427l3 7M87 427l3 7M112 427l-3 7M119 427l-3 7" stroke="#33302b" stroke-width="2.2" stroke-linecap="round"/> <path d="M64 182c-12 14-18 52-20 92" stroke="#e6d3b6" stroke-width="22" stroke-linecap="round" fill="none"/> <path d="M64 182c-12 14-18 52-20 92" stroke="#fbefe0" stroke-width="19" stroke-linecap="round" fill="none"/> <circle cx="44" cy="284" r="10" fill="#f4c19c"/> <path d="M58 186c4-14 20-22 42-22s38 8 42 22l2 40H56z" fill="#fbefe0" stroke="#e6d3b6" stroke-width="1.5"/> <path d="M88 166q12 12 24 0" fill="none" stroke="#e6d3b6" stroke-width="2"/> <path d="M72 206h56l24 162c-30 12-74 12-104 0z" fill="#2f50a6"/> <path d="M100 206h28l24 162c-14 6-30 8-46 9z" fill="#28469a"/> <path d="M76 206v-34h8v34zM116 206v-34h8v34z" fill="#2f50a6"/> <circle cx="80" cy="207" r="4" fill="#f2b52a"/><circle cx="120" cy="207" r="4" fill="#f2b52a"/> <g stroke-linecap="round" stroke-width="5"><path d="M89 252v-16" stroke="#f2b52a"/><path d="M96 252v-19" stroke="#e8673c"/><path d="M103 252v-15" stroke="#a8d8ea"/><path d="M110 252v-18" stroke="#8dbb5a"/></g> <rect x="82" y="246" width="36" height="28" rx="7" fill="#4566bd"/> <path d="M82 252h36" stroke="#3a59ad" stroke-width="2"/> <rect x="118" y="300" width="22" height="22" rx="6" fill="#4566bd" transform="rotate(-6 129 311)"/> <g class="twave"> <path d="M138 186c12-8 22-28 28-54" stroke="#e6d3b6" stroke-width="22" stroke-linecap="round" fill="none"/> <path d="M138 186c12-8 22-28 28-54" stroke="#fbefe0" stroke-width="19" stroke-linecap="round" fill="none"/> <g fill="#f9d3b4"><ellipse cx="169" cy="118" rx="11" ry="12"/><rect x="160" y="98" width="5.5" height="16" rx="2.7"/><rect x="166" y="95" width="5.5" height="18" rx="2.7"/><rect x="172" y="97" width="5.5" height="17" rx="2.7"/><rect x="177.5" y="104" width="5" height="14" rx="2.5" transform="rotate(25 180 111)"/></g> </g> <path d="M91 148h18v20c-6 4-12 4-18 0z" fill="#efb790"/> <path d="M54 112c-4-40 18-64 46-64s50 24 46 64c-2 18-4 32-10 40l-6-36H70l-6 36c-6-8-8-22-10-40z" fill="#7a4a22"/> <circle cx="100" cy="44" r="21" fill="#6b3f1c"/><path d="M86 40q14-12 28 0" stroke="#8a5a2e" stroke-width="3.5" fill="none" stroke-linecap="round"/> <circle cx="61" cy="118" r="8" fill="#efb790"/><circle cx="139" cy="118" r="8" fill="#efb790"/> <circle cx="61" cy="131" r="4.6" fill="none" stroke="#f2b52a" stroke-width="2.4"/><circle cx="139" cy="131" r="4.6" fill="none" stroke="#f2b52a" stroke-width="2.4"/> <ellipse cx="100" cy="114" rx="39" ry="41" fill="#f9d3b4"/> <path d="M60 108c0-30 18-48 42-48 26 0 40 18 40 44-8-14-22-22-40-22-6 10-18 18-34 20-4 1-6 3-8 6z" fill="#8a5a2e"/> <path d="M140 100c6 14 6 30-2 42" stroke="#7a4a22" stroke-width="5" fill="none" stroke-linecap="round"/> <path d="M62 104c-4 14-2 28 4 36" stroke="#7a4a22" stroke-width="5" fill="none" stroke-linecap="round"/> <path d="M77 101q8-5 15 0M108 101q7-5 15 0" stroke="#6b3f1c" stroke-width="2.4" fill="none" stroke-linecap="round"/> <g class="eyes"><ellipse cx="85" cy="117" rx="5.2" ry="6.6" fill="#2b2420"/><ellipse cx="115" cy="117" rx="5.2" ry="6.6" fill="#2b2420"/> <circle cx="86.8" cy="114.6" r="1.9" fill="#fff"/><circle cx="116.8" cy="114.6" r="1.9" fill="#fff"/></g> <g class="tlids" fill="#f9d3b4"><ellipse cx="85" cy="117" rx="6.6" ry="8"/><ellipse cx="115" cy="117" rx="6.6" ry="8"/><path d="M79 119q6 4 12 0M109 119q6 4 12 0" stroke="#2b2420" stroke-width="2" fill="none" stroke-linecap="round"/></g> <ellipse cx="74" cy="131" rx="7.5" ry="4.8" fill="#f2a68a" opacity=".6"/><ellipse cx="126" cy="131" rx="7.5" ry="4.8" fill="#f2a68a" opacity=".6"/> <path d="M98 125q2 3 4 0" stroke="#d99a7a" stroke-width="2" fill="none" stroke-linecap="round"/> <path class="tmouth" d="M89 136q11 11 22 0q-11 4-22 0z" fill="#c75a45" stroke="#2b2420" stroke-width="2.2" stroke-linejoin="round"/></svg></span></span><div><b>הגננת של קשת בגן</b><small><i class="tlive"></i> העוזרת האישית שלך · מחוברת</small></div><button type="button" id="chatx" aria-label="סגירה">×</button></div>
   <div class="cb" id="chatbody" aria-live="polite"></div>
@@ -2246,7 +2319,7 @@ const kitByName=n=>KB().kits.findIndex(k=>k.t===n);
  <div class="tpcols">${mats.length?`<div class="tpbox"><h3>🧺 מה צריך?</h3><ul class="tpmat">${mats.map(m=>`<li><button type="button" aria-pressed="false">${E(m)}</button></li>`).join('')}</ul><small>לחצו על מה שכבר הכנתם ✓</small></div>`:''}
  ${steps.length?`<div class="tpbox"><h3>👣 איך עושים?</h3><ol class="tpsteps">${steps.map(x=>`<li>${E(x)}</li>`).join('')}</ol></div>`:''}</div>
  <div class="tpa"><button type="button" class="btn tpdone${done?' on':''}" aria-pressed="${!!done}">${done?'🎉 כל הכבוד! עשינו השבוע':'✋ עשינו את זה!'}</button>${k?`<button type="button" class="btn alt" data-tk="${ki}">הערכה שמתאימה: ${E(k.t)} ←</button>`:''}
- <a class="tpwa" href="https://wa.me/?text=${share}" target="_blank" rel="noopener">שתפו גננת חברה 💬</a><button type="button" class="tplink" data-chat-ask="רעיון לפעילות">עוד רעיונות מהגננת ←</button></div></div>
+ <button type="button" class="shp" data-share="${E(TIP[1])}" aria-label="שיתוף הרעיון עם גננת חברה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 21 3l-6.5 18-3.2-7.3z"/><path d="M11.3 13.7 21 3"/></svg><span>שתפו גננת חברה</span></button><button type="button" class="tplink" data-chat-ask="רעיון לפעילות">עוד רעיונות מהגננת ←</button></div></div>
  <div class="tpconf" aria-hidden="true"></div></div>`;
  const conf=btn=>{const c=W.querySelector('.tpconf'),box=c.getBoundingClientRect(),r=(btn||c).getBoundingClientRect(),x0=r.left-box.left+r.width/2,y0=r.top-box.top+r.height/2;
  c.innerHTML=Array.from({length:40},(_,i)=>{const a=Math.random()*Math.PI*2,v=90+Math.random()*170;return `<i style="--x0:${x0}px;--y0:${y0}px;--tx:${(Math.cos(a)*v).toFixed(0)}px;--ty:${(-Math.abs(Math.sin(a))*v-40).toFixed(0)}px;--d:${(Math.random()*.08).toFixed(2)}s;--c:${['#e8673c','#f9c846','#8dbb5a','#a8d8ea','#f2a68a','#9a87d8'][i%6]}"></i>`}).join('');c.classList.remove('go');void c.offsetWidth;c.classList.add('go');clearTimeout(c._t);c._t=setTimeout(()=>{c.classList.remove('go');c.innerHTML=''},1600)};
@@ -2328,11 +2401,11 @@ let started=false;
 const greet=()=>{const h=new Date().getHours(),g=h<12?'בוקר טוב':h<18?'צהריים טובים':'ערב טוב';
  msg(`<div class="chero"><img src="img/teacher-front.svg?v=1" alt="" style="height:120px;width:auto"><div><b>${g}! 👋</b><br>אני הגננת של קשת בגן, העוזרת האישית שלך.</div></div>`,'me intro');
  setTimeout(()=>{msg(E('אפשר לכתוב לי כל שאלה: ערכה לגיל מסוים, נושא, חג, הדפסה או רעיון לפעילות. במה אוכל לעזור?'),'me');chips()},600)};
-const open=()=>{C.classList.add('on');bub.hidden=true;btn.classList.remove('ping');if(!started){started=true;greet()}setTimeout(()=>IN.focus({preventScroll:true}),250)};
-const close=()=>C.classList.remove('on');
+const open=()=>{C.classList.add('on');document.body.classList.add('chat-open');bub.hidden=true;btn.classList.remove('ping');if(!started){started=true;greet()}setTimeout(()=>IN.focus({preventScroll:true}),250)};
+const close=()=>{C.classList.remove('on');document.body.classList.remove('chat-open')};
 window.kbAsk=q=>{open();setTimeout(()=>ask(q),started?50:900)};
 document.querySelectorAll('[data-chat]').forEach(e=>e.addEventListener('click',()=>C.classList.contains('on')&&e===btn?close():open()));
-$('chatx').onclick=close;document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('chatx').onclick=close;$('chatbg').onclick=close;document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 /* she is alive: blinks, looks around, and says hi with a bubble */
 const blink=()=>{document.querySelectorAll('.tblink,.tlids').forEach(b=>{b.classList.remove('on');void b.offsetWidth;b.classList.add('on')});setTimeout(blink,2600+Math.random()*3200)};
 const wave=()=>{document.querySelectorAll('.twave').forEach(b=>{b.classList.remove('on');b.getBoundingClientRect();b.classList.add('on')});setTimeout(wave,9000+Math.random()*7000)};
@@ -2389,6 +2462,14 @@ rail.addEventListener('click',e=>{if(e.target!==th)mv(e.clientY)});
 /* anonymous "someone visited" ping to the owner's phone: once per visit, no personal details, not for the owner herself */
 addEventListener('load',()=>setTimeout(()=>{try{if(location.protocol!=='https:'||navigator.webdriver||localStorage.getItem('kb-owner')||sessionStorage.getItem('kb-v'))return;sessionStorage.setItem('kb-v',1);
  const go=n=>{const A=window.kbAuth;if(A&&A.sb){A.sb.rpc('notify_visit',{p_page:({'':'דף הבית',top:'דף הבית',kits:'ערכות נושא',freebies:'דפים חינמיים',story:'טיול בערכות',year:'לוח השנה',club:'המועדון',coffee:'הפסקת קפה',about:'עליי',tip:'רעיון שבועי',songs:'שרים ולומדים',faq:'שאלות נפוצות',free:'דפים חינמיים'})[(location.hash||'').slice(1)]||'דף הבית'}).then(()=>{},()=>{})}else if(n<10)setTimeout(()=>go(n+1),500)};go(0)}catch(e){}},1500));
+</script>
+<script>
+/* friendly share button: native share sheet on phones/app, copy link elsewhere */
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-share]');if(!b)return;e.preventDefault();e.stopPropagation();
+ const sec=b.closest('#tip')?'#tip':'#freebies',url='https://keshetbagan.online/'+sec,title=b.dataset.share||'קשת בגן',text='מצאתי משהו מקסים לגן ולבית בקשת בגן 🌈 '+title;
+ b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
+ if(navigator.share){try{await navigator.share({title:'קשת בגן',text,url})}catch(x){}return}
+ try{await navigator.clipboard.writeText(text+' '+url);const t=document.getElementById('toast');if(t){t.textContent='הקישור הועתק, אפשר להדביק ולשלוח 💌';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}}catch(x){prompt('העתיקו את הקישור:',url)}},true);
 </script>
 </body>
 </html>

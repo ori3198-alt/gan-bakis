@@ -90,7 +90,7 @@
     </tbody></table></div></div>
     <div class="card"><h2>👩‍🏫 משתמשות</h2><p class="bar"><button class="btn alt" id="exp">⬇ רשימת מי שאישרו דיוור (Excel)</button><button class="btn alt" id="expc">📄 כל האסמכתאות להסכמות (Excel)</button></p><div class="wrap"><table><thead><tr><th>שם</th><th>מייל</th><th>תפקיד</th><th>נרשמה</th><th>דיוור</th><th>אסמכתא</th></tr></thead><tbody>
       ${U.map(x => `<tr><td>${esc(x.name)}</td><td dir="ltr">${esc(x.email)}</td><td>${esc(x.role)}</td><td>${d(x.created_at)}</td><td>${x.marketing_at ? '✅' : '—'}</td><td><button class="s on" data-cons="${esc(x.id)}">📄 הצגה</button></td></tr>`).join('') || '<tr><td colspan="6">עוד אין משתמשות</td></tr>'}
-    </tbody></table></div><div id="consbox"></div></div>`);
+    </tbody></table></div><div id="consbox"></div><p class="bar"><button class="btn alt" id="delc">🗂️ אסמכתאות של חשבונות שנמחקו</button></p><div id="delbox"></div></div>`);
     const msg = (t, bad) => { const m = document.getElementById('cmsg'); m.textContent = t; m.className = 'msg' + (bad ? ' err' : ''); };
     document.getElementById('cf').onsubmit = async e => {
       e.preventDefault();
@@ -158,7 +158,7 @@
     };
     drawList();
     const dt = t => t ? new Date(t).toLocaleString('he-IL', { timeZone: 'Asia/Jerusalem' }) : '';
-    const KN = { terms: 'אישור תקנון ומדיניות פרטיות', marketing: 'הסכמה לדיוור' };
+    const KN = { terms: 'אישור תקנון ומדיניות פרטיות', marketing: 'הסכמה לדיוור', account_deleted: 'מחיקת חשבון' };
     app.querySelectorAll('[data-cons]').forEach(b => b.onclick = async () => {
       const u0 = U.find(x => x.id === b.dataset.cons), box = document.getElementById('consbox');
       const { data, error } = await sb.from('consent_log').select('*').eq('user_id', b.dataset.cons).order('created_at');
@@ -169,6 +169,15 @@
         </tbody></table><p class="hint">הרשומות נוצרות אוטומטית בשרת ברגע האישור, ואי אפשר לערוך או למחוק אותן מהאתר.</p></div>`;
       box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
+    document.getElementById('delc').onclick = async () => {
+      const box = document.getElementById('delbox');
+      const { data, error } = await sb.from('consent_log').select('*').order('created_at');
+      if (error) { box.innerHTML = '<p class="err">לא הצלחנו לטעון</p>'; return; }
+      const live = new Set(U.map(x => x.id)), rows = (data || []).filter(c => !live.has(c.user_id));
+      box.innerHTML = `<div class="cons"><h3>🗂️ חשבונות שנמחקו (${new Set(rows.map(r => r.user_id)).size})</h3><table><thead><tr><th>מתי</th><th>מייל</th><th>מה</th><th>החלטה</th><th>גרסה</th></tr></thead><tbody>
+        ${rows.map(c => `<tr><td>${dt(c.created_at)}</td><td dir="ltr">${esc(c.email || '')}</td><td>${KN[c.kind] || c.kind}</td><td>${c.granted ? '✅ אישרה' : '❌'}</td><td>${esc(c.doc_version || '')}</td></tr>`).join('') || '<tr><td colspan="5">אין חשבונות שנמחקו</td></tr>'}
+        </tbody></table><p class="hint">התיעוד נשמר גם אחרי שהחשבון נמחק, כולל מתי אושר התקנון ואיזו גרסה.</p></div>`;
+    };
     document.getElementById('expc').onclick = async () => {
       const { data } = await sb.from('consent_log').select('*').order('created_at');
       download('keshet-bagan-consents.csv', csv([['תאריך ושעה', 'מייל', 'מה', 'החלטה', 'גרסה', 'קישור לנוסח', 'טביעת אצבע (SHA-256)', 'IP', 'דפדפן'], ...(data || []).map(c => [dt(c.created_at), c.email, KN[c.kind], c.granted ? 'אישרה' : 'ביטלה', c.doc_version, c.doc_url, c.doc_sha256, c.ip, c.user_agent])]));
