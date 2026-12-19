@@ -8,3 +8,7 @@ revoke all on function public.owner_push_service(text,text,text) from public, an
 grant execute on function public.owner_push_service(text,text,text) to service_role;
 
 create extension if not exists pg_cron;
+
+-- התזמון (רץ ב-Supabase): ראשון, שני ושלישי ב-05:00 UTC (7:00 או 8:00 בבוקר בישראל).
+-- ראשון שולח לכולן; שני ושלישי משלימים למי שלא קיבלה בגלל מגבלת 100 מיילים ליום.
+-- select cron.schedule('weekly-tip-email','0 5 * * 0,1,2', $$select net.http_post(url:='https://yizwleizntgjhbuuhuyl.supabase.co/functions/v1/weekly-tip', body:='{}'::jsonb, headers:=jsonb_build_object('Content-Type','application/json','x-cron-key','<CRON_KEY>'), timeout_milliseconds:=30000)$$);

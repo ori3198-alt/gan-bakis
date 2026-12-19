@@ -54,7 +54,8 @@ Deno.serve(async req => {
   // אותו חישוב שבוע כמו באתר (מתחלף ביום ראשון)
   const week = Math.floor((Date.now() - Date.UTC(2026, 0, 4)) / 6048e5);
   const src = await (await fetch(`${SITE}/js/tips.js?w=${week}`)).text();
-  const TIPS: string[][] = JSON.parse(src.slice(src.indexOf('['), src.lastIndexOf(']') + 1));
+  const body = src.slice(src.indexOf('KB_TIPS=') + 8);
+  const TIPS: string[][] = JSON.parse(body.slice(0, body.lastIndexOf(']') + 1));
   const tip = TIPS[((week % TIPS.length) + TIPS.length) % TIPS.length];
   const subject = `פרסומת: 💡 רעיון השבוע מהגננת – ${tip[1]}`; // "פרסומת" חובה לפי חוק התקשורת
 
