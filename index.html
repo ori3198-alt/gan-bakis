@@ -1465,6 +1465,39 @@ body[data-view="story"] #vbw{display:none!important}
 @media(max-width:640px){.hcoc2{grid-template-columns:1fr;text-align:center;border-radius:26px}.hcmug{margin:0 auto 6px;width:70px;height:70px}.hc2v{transform:none}.hc2b{width:100%;justify-content:center}}
 @media (prefers-reduced-motion:reduce){.hcmug .stm path,.hc2i .pl{animation:none}}
 </style>
+<style>
+/* header v2 */
+header{background:#fffaf3ee;border-bottom:1px solid #f0e2cf}
+header .wrap{gap:14px;padding:10px max(4vw,16px)}
+header nav{background:#fff;border-radius:999px;padding:5px;box-shadow:0 4px 16px #6b553a14,inset 0 0 0 1px #f0e2cf;gap:2px;align-items:center;margin-inline:auto}
+header nav>a,header nav .nmore>button{padding:8px 14px;border-radius:999px;font-size:15px;font-weight:500;color:var(--ink);text-decoration:none;transition:background .2s,color .2s;white-space:nowrap;border:0;background:none;font-family:inherit;cursor:pointer;line-height:1.2}
+header nav>a:hover,header nav .nmore>button:hover{background:#fdf1e3}
+header nav>a.on{background:#fde3d3;color:#b8481c!important;font-weight:700}
+header nav a.navfree{background:#e2f3e4;color:#2f7a3b;font-weight:700;transform:none}
+header nav a.navfree i{font-style:normal}
+header nav a.navcof{background:#5a3828;color:#fff!important;font-weight:700;padding:8px 14px!important}
+header nav a.navcof i{font-style:normal}
+header nav a.navcof.on{background:#7a4a3a}
+header nav a.navtip,header nav a.navsong{background:none}
+.nmore{position:relative}
+.nmd{position:absolute;top:calc(100% + 8px);left:0;min-width:190px;background:#fff;border-radius:18px;box-shadow:0 14px 34px #6b553a2e,inset 0 0 0 1px #f0e2cf;padding:8px;display:none;flex-direction:column;z-index:30}
+.nmore.open .nmd,.nmore:focus-within .nmd{display:flex}
+@media(hover:hover){.nmore:hover .nmd{display:flex}.nmore:hover:before{content:"";position:absolute;top:100%;left:0;right:0;height:10px}}
+.nmd a{padding:10px 12px;border-radius:12px;text-decoration:none;color:var(--ink);font-size:15px}
+.nmd a:hover,.nmd a.on{background:#fdf1e3;color:#b8481c}
+.icons{gap:6px}
+.icons button,.icons a{background:#fff;box-shadow:inset 0 0 0 1px #f0e2cf;width:42px;height:42px}
+.icons button:hover{background:#fdf1e3}
+@media(max-width:1180px){header nav>a,header nav .nmore>button{padding:8px 10px;font-size:14px}}
+/* club archive */
+.carch{margin-top:34px;background:#fff;border-radius:26px;padding:22px;box-shadow:0 8px 24px #6b553a14}
+.carh{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap}.carh b{font-size:19px}.carh span{color:var(--soft);font-size:14px}
+.carg{display:grid;grid-template-columns:repeat(11,1fr);gap:8px}
+.carg img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;box-shadow:0 3px 8px #0001}
+.carmore{display:grid;place-items:center;aspect-ratio:1;border-radius:12px;background:#fde3d3;color:#b8481c;font-weight:800;text-decoration:none;font-size:18px}
+.carf{display:flex;justify-content:center;gap:22px;margin-top:16px;flex-wrap:wrap}.carf a{color:var(--sage);font-weight:700;text-decoration:none;min-height:44px;display:flex;align-items:center}
+@media(max-width:900px){.carg{grid-template-columns:repeat(6,1fr)}.carg img:nth-child(n+6){display:none}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="paper" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.2" result="b"/><feSpecularLighting in="b" surfaceScale="1.6" specularConstant=".45" specularExponent="10" lighting-color="#fff" result="sp"><fePointLight x="-30" y="-50" z="70"/></feSpecularLighting><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feComposite in="SourceGraphic" in2="sp2" operator="arithmetic" k1="0" k2="1" k3=".35" k4="0" result="lit"/><feDropShadow in="lit" dx="0" dy=".6" stdDeviation=".7" flood-color="#3a2a10" flood-opacity=".16"/></filter><filter id="clay" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="b"/><feSpecularLighting in="b" surfaceScale="3.5" specularConstant=".75" specularExponent="16" lighting-color="#fff" result="sp"><fePointLight x="-40" y="-60" z="90"/></feSpecularLighting><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feOffset in="SourceAlpha" dx="0" dy="-2.5" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="edge"/><feFlood flood-color="#000" flood-opacity=".18"/><feComposite in2="edge" operator="in" result="sh"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sh"/></feMerge><feComposite in2="sp2" operator="arithmetic" k1="0" k2="1" k3=".5" k4="0"/><feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#3a2a10" flood-opacity=".22"/></filter></defs></svg>
@@ -1480,7 +1513,7 @@ body[data-view="story"] #vbw{display:none!important}
       קשת בגן
     </a>
     <nav aria-label="ראשי">
-      <a href="#top">דף הבית</a><a href="#kits">ערכות נושא</a><a href="#freebies" class="navfree">חינם 🎁</a><a href="#tip">רעיון שבועי</a><a href="#story">טיול בערכות</a><a href="#year">לוח השנה</a><a href="#club">המועדון</a><a href="#coffee" class="navcof">☕ הפסקת קפה</a><a href="#about">עליי</a>
+      <a href="#top">דף הבית</a><a href="#kits">ערכות</a><a href="#freebies" class="navfree">חינם <i aria-hidden="true">🎁</i></a><a href="#tip">רעיון שבועי</a><a href="#songs">שירים</a><a href="#coffee" class="navcof"><i aria-hidden="true">☕</i> הפסקת קפה</a><a href="#club">המועדון</a><div class="nmore"><button type="button" aria-expanded="false" aria-haspopup="true">עוד <span aria-hidden="true">▾</span></button><div class="nmd"><a href="#year">📅 לוח השנה</a><a href="#story">🚶‍♀️ טיול בערכות</a><a href="#about">💛 עליי</a><a href="#faq">❓ שאלות נפוצות</a></div></div>
     </nav>
     <div class="icons">
       <button type="button" aria-label="חיפוש" id="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
@@ -1561,7 +1594,7 @@ body[data-view="story"] #vbw{display:none!important}
     <div class="sgg" id="sgg"></div>
   </div>
 </section>
-<section class="band vid" data-page="club" aria-labelledby="vdH">
+<section class="band vid" data-page="about" aria-labelledby="vdH">
   <div class="wrap vdw">
     <div class="vdt">
       <span class="vdk">🎬 סרטון קצר</span>
@@ -1747,13 +1780,15 @@ body[data-view="story"] #vbw{display:none!important}
       <div style="--c:#fff2c4"><span>🎁</span><b>הטבות למנויות</b><small>קופונים והפתעות</small></div>
     </div>
     <div class="plans" id="plans"></div>
+    <div class="carch"><div class="carh"><b>🗂️ מה פתוח לך במועדון</b><span id="carn"></span></div><div class="carg" id="carg"></div>
+    <div class="carf"><a href="#kits">לכל הערכות ←</a><a href="#coffee">☕ סרטוני הפסקת קפה כלולים במנוי ←</a></div></div>
   </div>
 </section>
-<section class="band coffee" id="coffee" data-page="club" aria-labelledby="cfH">
+<section class="band coffee" id="coffee" data-page="coffee" aria-labelledby="cfH">
   <div class="wrap">
     <div class="cfh">
       <div class="cup" aria-hidden="true"><i></i><i></i><i></i>☕</div>
-      <div><span class="cbadge">🎬 חדש במועדון</span><h2 id="cfH">הפסקת קפה</h2><p>סרטונים קצרים לגננות: מה המחקר אומר, רעיונות וטיפים. לצפות בהפסקה, ולחזור אליהם שוב.</p></div>
+      <div><span class="cbadge">🎬 לכל הגננות · יש גם פרקים בחינם</span><h2 id="cfH">הפסקת קפה</h2><p>סרטונים קצרים לגננות: מה המחקר אומר, רעיונות וטיפים. מתחילים מפרק חינמי, ולחזור אליהם שוב.</p></div>
     </div>
     <div class="cfg" id="cfg"></div>
   </div>
@@ -1890,9 +1925,9 @@ const icons={
 const kits=[
  {o:0.25,t:'ט״ו בשבט',img:'tubishvat',tags:['חגים'],ic:'tree',bg:'#e5f1d6',c:C.leaf,p:39,old:49,pages:15,pv:3,age:'3–6',hot:'חדש',d:'4 מפגשים קצרים לחג (יום הולדת לעץ, בלשי עצים, שבעת המינים ושתילה), משחק זיכרון, משחק לוח, תעודה ודפי עבודה.'},
  {t:'עונות השנה',img:'seasons',tags:['עונות'],ic:'leaf',bg:'#e2f0f7',c:C.sky,p:45,pages:14,pv:3,age:'3–5',d:'ערכת למידה ופעילויות: מיון לפי עונות, לוח מזג אוויר ויצירות לכל עונה.'},
- {t:'אותיות בעברית',img:'letters',tags:['אוריינות'],ic:'abc',bg:'#fdebd5',c:C.coral,p:59,pages:16,pv:3,age:'4–6',d:'משחקים, פעילויות ודפי עבודה: כרטיסיות אותיות, משחקי צלילים והכנה רכה לכיתה א׳.'},
+ {t:'אותיות בעברית',img:'letters',tags:['אוריינות'],ic:'abc',bg:'#fdebd5',c:C.coral,p:49,pages:16,pv:3,age:'4–6',d:'משחקים, פעילויות ודפי עבודה: כרטיסיות אותיות, משחקי צלילים והכנה רכה לכיתה א׳.'},
  {t:'אותיות באנגלית ABC',img:'abc',hot:'חדש',tags:['אוריינות'],ic:'abc',bg:'#e2f0f7',c:C.sky,p:45,pages:20,pv:3,age:'3–6',d:'4 מפגשים קצרים (שלום ABC, מה הצליל?, אותיות בגוף, ציד האותיות), משחק זיכרון, בינגו ABC, תעודת כוכב ה-ABC, 26 כרטיסי אותיות A–Z עם ציור ומילה, ודפי עבודה. בצבע ובשחור-לבן.'},
- {t:'רגשות',img:'feelings',tags:['עולם הרגש'],ic:'heart',bg:'#efe6f7',c:C.lilac,p:49,pages:14,pv:3,age:'3–5',d:'הכרת רגשות, שיח וכלים חברתיים: קלפי רגשות, משחקי שיתוף ופינת הרגעה.'},
+ {t:'רגשות',img:'feelings',tags:['עולם הרגש'],ic:'heart',bg:'#efe6f7',c:C.lilac,p:45,pages:14,pv:3,age:'3–5',d:'הכרת רגשות, שיח וכלים חברתיים: קלפי רגשות, משחקי שיתוף ופינת הרגעה.'},
  {t:'חוקרים את הטבע',img:'nature',tags:['טבע ומדע'],ic:'sun',bg:'#e5f1d6',c:C.leaf,p:45,pages:14,pv:3,age:'4–6',d:'4 מפגשי חקר קצרים (התרמיל של החוקר, מי גר מתחת לאבן, מקשיבים לטבע, צף או שוקע), משחק זיכרון, משחק לוח, תעודה ודפי תצפית.'},
  {t:'צבעים וצורות',img:'shapes',tags:['צבעים'],ic:'mask',bg:'#fdf1c8',c:C.sun,p:39,pages:14,pv:3,age:'3–4',d:'4 מפגשים קצרים (ציד צבעים, קסם ערבוב הצבעים, בלשי צורות ובונים עם צורות), משחק זיכרון, משחק לוח, תעודה, צורות לגזירה ודפי עבודה.'}
  ,{t:'דפי ספרות להדפסה',img:'digits',sub:'ספרות 0–10 לצביעה, ספירה ועקיבה',ga:'digits',tags:['מספרים'],bg:'#e2f0f7',c:C.sky,p:29,pages:12,pv:3,age:'4–6',d:'דף לכל ספרה מ-0 עד 10: ספרה גדולה לעקיבה באצבע, ציורים לספירה ולצביעה, שורת עקיבה בעיפרון ושורה לכתיבה לבד. בצבע ובשחור-לבן.'}
@@ -1910,13 +1945,13 @@ const kits=[
  ,{t:'אמא ואבא של שבת',img:'shabbat',sub:'מקום לתמונות, נרות שבת וחלה',ga:'shabbat',tags:['שלטים'],bg:'#fdf1c8',c:C.sun,p:29,pages:8,pv:3,age:'3–6',d:'שלט כותרת, מסגרות לתמונה של אמא ואבא של שבת, שלט ״שבת שלום״, טבלת תורות, כרטיסי תפקידים ותעודה.'}
  ,{t:'לומדים מספרים',img:'folder',sub:'1–20 עם כמויות ומשחקי ספירה',ga:'folder',tags:['מספרים'],bg:'#e5f1d6',c:C.leaf,p:35,pages:11,pv:3,age:'3–5',d:'20 כרטיסי מספר עם מסגרת נקודות לספירה, ציר מספרים 1–20 לתלייה, דפי עבודה (כמה יש? עד 10 ועד 20, מה חסר?) ומשחק לוח ״מי מגיע ראשון ל-20״. בצבע ובשחור-לבן.'}
  ,{t:'טפסים לאסיפת הורים',img:'clip',sub:'כל הגיליונות במקום אחד',ga:'clip',tags:['התארגנות'],bg:'#efe6f7',c:C.lilac,p:39,pages:12,pv:3,age:'לצוות',d:'הזמנה לאסיפה, דף נוכחות, סדר היום בגן, נעים להכיר, פרטי קשר וחירום, אישורי צילום וטיולים, מי אוסף אותי, רשימת ציוד, כרטיס אלרגיה אישי, הורים מתנדבים ודף משוב.'}
- ,{t:'הכנה לכיתה א׳',img:'bag',sub:'אותיות, ספרות, מוטוריקה וקשב',ga:'bag',tags:['אוריינות','מספרים'],bg:'#fdebd5',c:C.orange,p:59,pages:14,pv:3,age:'5–6',hot:'מומלץ',d:'תוכנית מדורגת לבוגרי הגן, מהקל לקשה: עקיבה אחרי קווים וצורות, כתיבת השם, צלילים ואותיות, ספירה, ״איפה יש יותר?״, חיבור עם ציורים, מצאו את הזהה, מה לא שייך, דפוסים, מבוך, ותעודת ״מוכן/ה לכיתה א׳!״. בצבע ובשחור-לבן.'}
+ ,{t:'הכנה לכיתה א׳',img:'bag',sub:'אותיות, ספרות, מוטוריקה וקשב',ga:'bag',tags:['אוריינות','מספרים'],bg:'#fdebd5',c:C.orange,p:49,pages:14,pv:3,age:'5–6',hot:'מומלץ',d:'תוכנית מדורגת לבוגרי הגן, מהקל לקשה: עקיבה אחרי קווים וצורות, כתיבת השם, צלילים ואותיות, ספירה, ״איפה יש יותר?״, חיבור עם ציורים, מצאו את הזהה, מה לא שייך, דפוסים, מבוך, ותעודת ״מוכן/ה לכיתה א׳!״. בצבע ובשחור-לבן.'}
  ,{t:'בוקר טוב – הגעתי לגן!',img:'arrive',sub:'כל ילד מעביר את התמונה שלו בבוקר',ga:'arrive',tags:['שלטים'],bg:'#e2f0f7',c:C.sky,p:29,pages:8,pv:3,age:'4–6',d:'שלטי ״עוד בבית״ ו״הגעתי לגן!״, 24 כרטיסי ילדים לתמונה ולשם, פוסטר ״איך אני מרגיש/ה הבוקר?״ ושלט ״כמה ילדים בגן היום?״.'}
  ,{t:'שלטים לפינות הגן',img:'corner',sub:'בובות, ספרייה, פינת חי, פינת טבע ועוד',ga:'corner',tags:['שלטים'],bg:'#e5f1d6',c:C.leaf,p:35,pages:18,pv:3,age:'לצוות',d:'16 שלטים מאוירים לפינות: בובות, ספרייה, מטבחון, יצירה, קוביות, מדע, מוזיקה, פינת חי, פינת טבע, חדר מנוחה, פינת בישול ועוד, וכרטיסי ״כמה ילדים בפינה?״.'}
  ,{t:'ראש השנה',img:'rosh',sub:'תפוח בדבש, שופר וברכות לשנה טובה',ga:'rosh',o:.1,tags:['חגים'],bg:'#fbe3dc',c:C.coral,p:39,pages:15,pv:3,age:'3–6',d:'4 מפגשים קצרים (דבש ותפוח, קול השופר, ברכות לשנה טובה, רימון מלא טוב), משחק זיכרון, משחק לוח, בינגו שנה טובה ונספחים: כרטיס ברכה, רימון המעשים הטובים, כרטיסי שופר ודף צביעה. בצבע ובשחור-לבן.'}
  ,{t:'חנוכה',img:'hanukkah',sub:'חנוכיות, סביבונים ושירי החג',ga:'menorah',o:.2,tags:['חגים'],bg:'#e2f0f7',c:C.sky,p:39,pages:13,pv:3,age:'3–6',d:'4 מפגשים קצרים (הנס של פך השמן, סביבון סוב סוב, מדליקים נרות, מטבח החנוכה), משחק זיכרון, משחק לוח, משחק ספירת נרות ונספחים: סביבון להרכבה, חנוכייה מנייר, מקשטים סופגניות ודף צביעה. בצבע ובשחור-לבן.'}
- ,{t:'פורים',img:'purim',sub:'מסכות, תחפושות ומשלוחי מנות',ga:'purim',o:.3,tags:['חגים'],bg:'#efe6f7',c:C.lilac,p:45,pages:14,pv:3,age:'3–6',d:'4 מפגשים קצרים (מי מסתתר מאחורי המסכה, הסיפור של אסתר, רעשנים ושמחה, משלוח מנות), משחק זיכרון, משחק לוח, משחק חידות ״מי אני?״ ונספחים: מסכות לגזירה, תוויות למשלוח מנות, כתר, דף ספירה ודף צביעה. בצבע ובשחור-לבן.'}
- ,{t:'פסח',img:'pesach',sub:'מסע ממצרים, מצות וסדר לילדים',ga:'pesach',o:.4,tags:['חגים'],bg:'#fdf1c8',c:C.sun,p:45,pages:13,pv:3,age:'4–6',d:'4 מפגשים קצרים (יוצאים ממצרים, צפרדעים בכל מקום, בודקים חמץ, ליל הסדר), משחק זיכרון, משחק הלוח ״יוצאים ממצרים״, משחק קערת הסדר ונספחים: הגדה קטנה ״מה נשתנה״, שקית לאפיקומן, דף ספירה ודף צביעה. בצבע ובשחור-לבן.'}
+ ,{t:'פורים',img:'purim',sub:'מסכות, תחפושות ומשלוחי מנות',ga:'purim',o:.3,tags:['חגים'],bg:'#efe6f7',c:C.lilac,p:39,pages:14,pv:3,age:'3–6',d:'4 מפגשים קצרים (מי מסתתר מאחורי המסכה, הסיפור של אסתר, רעשנים ושמחה, משלוח מנות), משחק זיכרון, משחק לוח, משחק חידות ״מי אני?״ ונספחים: מסכות לגזירה, תוויות למשלוח מנות, כתר, דף ספירה ודף צביעה. בצבע ובשחור-לבן.'}
+ ,{t:'פסח',img:'pesach',sub:'מסע ממצרים, מצות וסדר לילדים',ga:'pesach',o:.4,tags:['חגים'],bg:'#fdf1c8',c:C.sun,p:39,pages:13,pv:3,age:'4–6',d:'4 מפגשים קצרים (יוצאים ממצרים, צפרדעים בכל מקום, בודקים חמץ, ליל הסדר), משחק זיכרון, משחק הלוח ״יוצאים ממצרים״, משחק קערת הסדר ונספחים: הגדה קטנה ״מה נשתנה״, שקית לאפיקומן, דף ספירה ודף צביעה. בצבע ובשחור-לבן.'}
  ,{t:'שבועות',img:'shavuot',sub:'ביכורים, חיטה וחג הלבן',ga:'shavuot',o:.5,tags:['חגים'],bg:'#e5f1d6',c:C.leaf,p:39,pages:13,pv:3,age:'3–5',d:'4 מפגשים קצרים (סלסלת ביכורים, מהחיטה ללחם, חג הלבן: מה עשוי מחלב, זרים ותהלוכה), משחק זיכרון, משחק לוח, משחק מיון מוצרי חלב ונספחים: סלסלת ביכורים מנייר, זר פרחים לראש, קלפי שלבים ודף צביעה. בצבע ובשחור-לבן.'}
  ,{t:'מארז חגי השנה',img:'bundle',sub:'כל החגים בקובץ אחד, במחיר מיוחד',ga:'bundle',o:.05,tags:['חגים'],bg:'#fdebd5',c:C.orange,p:149,old:245,pages:142,pv:3,age:'3–6',hot:'משתלם',d:'כל עשר ערכות החגים בקובץ אחד, לפי סדר השנה: ראש השנה, יום כיפור, סוכות, חנוכה, ט״ו בשבט, פורים, פסח, יום העצמאות, ל״ג בעומר ושבועות. 40 מפגשים קצרים, משחקים, יצירה ודפי צביעה. בצבע ובשחור-לבן.'}
  ,{t:'יום כיפור',img:'kippur',sub:'סליחה, חברות ויום של שקט',ga:'kippur',o:.12,tags:['חגים'],bg:'#e2f0f7',c:C.sky,p:35,pages:14,pv:3,age:'4–6',d:'4 מפגשים קצרים (סליחה: המילה הקסומה, יונה בבטן הדג, יום לבן ושקט, לב נקי), משחק זיכרון, משחק הלוח "המסע של יונה", משחק "מה עושים כש...?" ונספחים: כרטיסי סליחה לחבר, יונה מנייר, כרטיסי הרגעה ודף צביעה. בצבע ובשחור-לבן.'}
@@ -1988,8 +2023,8 @@ const pic=k=>k.img?`<img class="cov" src="img/kits/${k.img}.jpg?v=19" alt="כר�
 const catIc={'הכול':'<path d="M3 18a9 9 0 0118 0M7 18a5 5 0 0110 0"/>','חגים':'<rect x="3" y="9" width="18" height="12" rx="1"/><path d="M2 9h20M12 9v12M12 9c-2-5-8-5-6 0M12 9c2-5 8-5 6 0"/>','עונות':'<path d="M5 19C5 9 11 4 20 4c0 10-5 15-15 15zM5 19l9-9"/>','טבע ומדע':'<circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 20 20M10 7v6M7 10h6"/>','אוריינות':'<path d="M3 5h7a2 2 0 012 2v13a2 2 0 00-2-2H3zM21 5h-7a2 2 0 00-2 2v13a2 2 0 012-2h7z"/>','מספרים':'<path d="M5 8l2-2v12M10 8a2 2 0 014 0c0 2-4 5-4 10h4M17 6h3l-2 5a3 3 0 11-2 5"/>','צבעים':'<path d="M12 3a9 9 0 100 18c1.5 0 2-1 2-2s-1-2 0-3 2-1 3-1a4 4 0 004-4c0-4.5-4-8-9-8z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>','עולם הרגש':'<path d="M12 20s-8-5-8-11a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 6-8 11-8 11z"/>','שלטים':'<rect x="3" y="4" width="18" height="10" rx="2"/><path d="M12 14v7M8 21h8"/>','התארגנות':'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>','יצירה':'<circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8 16 19 4M16 16 5 4"/>','משחקים':'<path d="M4 8h4a2 2 0 114 0h4v4a2 2 0 110 4v4h-4a2 2 0 10-4 0H4v-4a2 2 0 100-4z"/>'};
 const cats=Object.keys(catIc);
 const VIDS=[
- {id:'serve-return',ep:'פרק 1',t:'הגשה והחזרה: איך שיחה קטנה בונה מוח גדול',d:'מה מחקרים מהרווארד ומ־MIT מגלים על השיחות הקטנות בגן, ו־5 צעדים פשוטים ליישום כבר מחר.',du:'2:28',tg:'התפתחות הילד',p:19},
- {id:'dialogic-reading',ep:'פרק 2',t:'קריאה דיאלוגית ב־4 צעדים',d:'הופכים את שעת הסיפור לשיחה שמעשירה את אוצר המילים. טיפ בדקה, עם דוגמה.',du:'1:20',tg:'שפה וסיפור',free:1},
+ {id:'dialogic-reading',ep:'פרק 1',t:'קריאה דיאלוגית ב־4 צעדים',d:'הופכים את שעת הסיפור לשיחה שמעשירה את אוצר המילים. טיפ בדקה, עם דוגמה.',du:'1:20',tg:'שפה וסיפור',free:1},
+ {id:'serve-return',ep:'פרק 2',t:'הגשה והחזרה: איך שיחה קטנה בונה מוח גדול',d:'מה מחקרים מהרווארד ומ־MIT מגלים על השיחות הקטנות בגן, ו־5 צעדים פשוטים ליישום כבר מחר.',du:'2:28',tg:'התפתחות הילד',p:19},
  {soon:1,ep:'פרק 3',t:'גבולות באהבה: כשילד אומר "לא"',d:'בקרוב בהפסקת קפה.',tg:'בקרוב'}];
 window.KB_VIDS=VIDS;const PREV=30;// שניות של הצצה בסרטון בתשלום
 let cur='הכול';const cart=new Set();
@@ -2521,7 +2556,7 @@ form.addEventListener('submit',async e=>{e.preventDefault();const n=form.fname.v
 
 
 /* views: the home page is short; each area opens as its own screen */
-const VIEWS=['home','story','kits','freebies','club','year','free','faq','tip','songs','about'];
+const VIEWS=['home','story','kits','freebies','club','year','free','faq','tip','songs','about','coffee'];
 const viewOf=h=>{h=(h||'').replace(/^#/,'');if(!h||h==='top')return 'home';if(VIEWS.includes(h))return h;const el=document.getElementById(h),pg=el&&el.closest('[data-page]');return pg?pg.dataset.page.split(' ')[0]:'home'};
 let curView=null;
 function showView(v,h,keep){const changed=v!==curView;curView=v;document.body.dataset.view=v;
@@ -2802,6 +2837,18 @@ const VV=(window.KB_VIDS||[]).filter(v=>!v.soon),V=VV[0];if(V&&$('hcoc')){
 <span class="hc2k">☕ הפסקת קפה · לגננות</span><h2 id="hcoH">רגע לעצמך,<br>עם השראה לגן</h2><p>סרטונים קצרים עם רעיונות, מחקר ותוכן מקצועי, בדיוק לזמן של כוס קפה.</p><a class="btn hc2b" href="#coffee">להפסקת קפה ←</a></div>
  <a class="hc2v" href="#coffee" aria-label="${E(V.t)}"><span class="hc2i"><img src="videos/${V.id}.jpg" alt="" loading="lazy"><span class="pl" aria-hidden="true">▶</span>${V.du?`<span class="du">${V.du}</span>`:''}</span><b>${E(V.t)}</b><small>${VV.length} סרטונים מחכים לך · פרק חדש בקרוב</small></a>`}
 })();
+</script>
+<script>
+(()=>{const K=window.KB,g=document.getElementById('carg');if(!K||!g)return;const L=K.kits.filter(k=>k.img&&!k.soon);
+document.getElementById('carn').textContent=L.length+' ערכות בארכיון';
+g.innerHTML=L.slice(0,10).map(k=>`<img src="img/kits/${k.img}.jpg?v=19" alt="${K.esc(k.t)}" loading="lazy">`).join('')+`<a class="carmore" href="#kits">ועוד<br>${Math.max(0,L.length-10)}</a>`})();
+</script>
+<script>
+(()=>{const m=document.querySelector('.nmore');if(!m)return;const b=m.querySelector('button');
+b.addEventListener('click',e=>{e.stopPropagation();const o=!m.classList.contains('open');m.classList.toggle('open',o);b.setAttribute('aria-expanded',o)});
+document.addEventListener('click',e=>{if(!m.contains(e.target)||e.target.closest('.nmd a')){m.classList.remove('open');b.setAttribute('aria-expanded','false')}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){m.classList.remove('open');b.setAttribute('aria-expanded','false')}});
+const sync=()=>{const on=m.querySelector('.nmd a.on');b.classList.toggle('on',!!on)};new MutationObserver(sync).observe(m,{subtree:true,attributes:true,attributeFilter:['class']})})();
 </script>
 </body>
 </html>
