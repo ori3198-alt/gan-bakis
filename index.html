@@ -1350,6 +1350,41 @@ body[data-view="home"] .about .arch{max-width:420px;justify-self:center}
  .hhd{margin-bottom:18px}.hhd p{font-size:15px}
 }
 </style>
+<style>
+/* home v3 */
+.hmix{padding:40px 0 30px}
+.hmx{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:26px;max-width:1100px;margin:0 auto;align-items:start}
+.hms{display:flex;justify-content:space-between;align-items:center;margin:0 0 14px;gap:10px}
+.hms a{color:var(--sage);font-weight:700;text-decoration:none;font-size:15px;white-space:nowrap}
+.hmk .hng{grid-template-columns:repeat(3,1fr);gap:16px}
+.hmf{background:linear-gradient(180deg,#eef8ec,#f7fbf3);border:2px dashed #b9dcb4;border-radius:26px;padding:18px}
+.hmf .hms a{color:#3d7f47}
+.hmfp{margin:-4px 0 14px;color:#4f6a4f;font-size:14px;line-height:1.55}
+.hmf .hgg{grid-template-columns:repeat(2,1fr);gap:12px;max-width:none}
+.hmf .hgc{padding:6px 6px 10px;border-radius:18px;transform:none!important}
+.hmf .hgc b{font-size:14px;margin:8px 4px 0}
+.hmf .hgc .fb{font-size:12px;padding:4px 10px}
+.hcof{padding:24px 0 56px}
+.hcoc{display:flex!important;align-items:center;gap:20px;max-width:860px;padding:14px 18px!important;border-radius:999px!important;background:linear-gradient(90deg,#fde6ef,#efe5fb)}
+.hcoc .hcov{flex:none;width:120px;aspect-ratio:16/10;border-radius:16px;box-shadow:0 4px 12px #8a5cc933}
+.hcoc .hcov .pl{width:36px;height:36px;font-size:14px}
+.hcot2{flex:1;min-width:0}
+.hcot2 h2{font-size:18px!important;margin:6px 0 2px!important;line-height:1.35}
+.hcot2 p{margin:0!important;font-size:14px;color:#7a5a6a}
+.hcoc .btn{flex:none}
+.hwk{padding:20px 0 30px}
+.hwc{max-width:940px}
+.hwi{max-width:330px;justify-self:center;width:100%}
+.catg{padding-bottom:20px}
+@media(max-width:860px){.hmx{grid-template-columns:1fr}.hmk .hng{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){
+ .hmk .hng{gap:8px}.hmk .hnc b{font-size:12.5px}.hmk .hnc div{padding:8px}.hmk .hnc span{display:none}
+ .hcoc{flex-wrap:wrap;border-radius:24px!important;justify-content:center;text-align:center;padding:16px!important}
+ .hcoc .hcov{width:100px}.hcot2{flex-basis:calc(100% - 120px);text-align:right}.hcoc .btn{width:100%;justify-content:center}
+ .hwi{max-width:220px}
+ .hmf .hgg{max-width:300px;margin:0 auto}
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="paper" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.2" result="b"/><feSpecularLighting in="b" surfaceScale="1.6" specularConstant=".45" specularExponent="10" lighting-color="#fff" result="sp"><fePointLight x="-30" y="-50" z="70"/></feSpecularLighting><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feComposite in="SourceGraphic" in2="sp2" operator="arithmetic" k1="0" k2="1" k3=".35" k4="0" result="lit"/><feDropShadow in="lit" dx="0" dy=".6" stdDeviation=".7" flood-color="#3a2a10" flood-opacity=".16"/></filter><filter id="clay" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="b"/><feSpecularLighting in="b" surfaceScale="3.5" specularConstant=".75" specularExponent="16" lighting-color="#fff" result="sp"><fePointLight x="-40" y="-60" z="90"/></feSpecularLighting><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feOffset in="SourceAlpha" dx="0" dy="-2.5" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="edge"/><feFlood flood-color="#000" flood-opacity=".18"/><feComposite in2="edge" operator="in" result="sh"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sh"/></feMerge><feComposite in2="sp2" operator="arithmetic" k1="0" k2="1" k3=".5" k4="0"/><feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#3a2a10" flood-opacity=".22"/></filter></defs></svg>
@@ -1406,15 +1441,12 @@ body[data-view="home"] .about .arch{max-width:420px;justify-self:center}
   </div>
 </section>
 <section class="band hwk" data-page="home" aria-labelledby="hwH"><div class="wrap"><div class="hwc" id="hwc"></div></div></section>
-<section class="band hnew" data-page="home" aria-labelledby="hnH"><div class="wrap">
-  <div class="hhd"><span class="hk">✨ חדש</span><h2 id="hnH">מה חדש בקשת בגן?</h2></div>
-  <div class="hng" id="hng"></div>
-  <div class="hcta"><a class="btn" href="#kits">לכל הערכות ←</a></div>
-</div></section>
-<section class="band hgift" data-page="home" aria-labelledby="hgH"><div class="wrap">
-  <div class="hhd"><span class="hk gk">🎁 בחינם</span><h2 id="hgH">המתנות הקטנות של קשת בגן</h2><p>פעילויות, משחקים ודפי יצירה להורדה, לילדים, להורים ולצוותי החינוך – באהבה ובחינם!</p></div>
-  <div class="hgg" id="hgg"></div>
-  <div class="hcta"><a class="btn warm" href="#freebies">לכל המתנות שלנו ←</a></div>
+<section class="band hmix" data-page="home" aria-labelledby="hmH"><div class="wrap">
+  <div class="hhd"><h2 id="hmH">מגלים ונהנים בקשת בגן</h2></div>
+  <div class="hmx">
+    <div class="hmk"><div class="hms"><span class="hk">🎨 ערכות פעילות</span><a href="#kits">לכל הערכות ←</a></div><div class="hng" id="hng"></div></div>
+    <div class="hmf"><div class="hms"><span class="hk gk">🎁 המתנות הקטנות · חינם</span><a href="#freebies">לכל המתנות שלנו ←</a></div><p class="hmfp">פעילויות, משחקים ודפי יצירה להורדה, לילדים, להורים ולצוותי החינוך – באהבה ובחינם!</p><div class="hgg" id="hgg"></div></div>
+  </div>
 </div></section>
 <section class="band hcof" data-page="home" aria-labelledby="hcoH"><div class="wrap"><div class="hcoc" id="hcoc"></div></div></section>
 <section class="band fteaser" data-page="off" aria-labelledby="ftH">
@@ -1593,14 +1625,21 @@ body[data-view="home"] .about .arch{max-width:420px;justify-self:center}
     <div class="trtx"><span class="trk">🚶‍♀️ טיול בערכות</span><h2 id="trH">בואו לצאת איתנו <em>להרפתקה!</em> 🌈</h2><p>מטיילים, מגלים, לומדים ויוצרים – בכל פינה מחכה לכם עולם חדש של חוויות, משחקים ורעיונות קסומים. בואו לגלות מה מחכה לכם בקשת בגן!</p><a class="btn warm" href="#story">בואו נצא לדרך ←</a></div>
   </div>
 </section>
-<section class="band about" id="about" data-page="home">
+<section class="band about" id="about" data-page="about">
   <div class="wrap">
     <div class="arch"><img src="img/duo.jpg?v=3" alt="איור: גננת הולכת יד ביד עם ילד" loading="lazy"></div>
     <div>
       <div class="kicker">נעים להכיר</div>
-      <h2>נעים להכיר – קשת בגן</h2>
-      <p>קשת בגן נולדה מתוך שנים של עבודה עם ילדים בגנים. כאן תמצאו ערכות פעילות מעוצבות ומוכנות להדפסה, רעיונות ליצירה ולמשחק, ומתנות חינמיות להורדה – לגננות, לסייעות ולהורים. בוחרים, מדפיסים, ומחר בבוקר זה כבר מחכה על השולחן.</p>
+      <h2>אוהבת ילדים, יוצרת מהלב</h2>
+      <p>שנים של עבודה בגנים, מהתינוקייה ועד הצהרונים, לימדו אותי מה באמת עובד מול ילדים: פעילות ברורה, צבעונית ומזמינה. את הניסיון הזה אני מכניסה לכל ערכה.</p>
+      <p>כל ערכה נבנית בקפידה: מותאמת לגילאי הגן, עם הוראות ברורות ועיצוב שמזמין את הילדים לגעת, לשחק וללמוד. הכול מוכן להדפסה, בלי צורך בעריכה או בהכנות מסובכות.</p>
+      <p>בלי לילות של חיפושים, הדפסות וגזירות: בוחרים ערכה, מדפיסים, ומחר בבוקר היא כבר מחכה על השולחן. יש לכם רעיון לערכה או שאלה? אשמח לשמוע, ואחזור אליכם באופן אישי.</p>
       <a class="btn" href="#kits" style="margin-top:8px">לכל הערכות ←</a>
+      <div class="facts" aria-label="קשת בגן במספרים">
+        <div><b>34</b><span>ערכות מוכנות להדפסה</span></div>
+        <div><b>2 גרסאות</b><span>צבע ושחור-לבן בכל ערכה</span></div>
+        <div><b>מיד</b><span>קובץ PDF ישר למייל אחרי הרכישה</span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -1681,7 +1720,7 @@ body[data-view="home"] .about .arch{max-width:420px;justify-self:center}
   <div class="wrap">
     <div>
       <a class="logo" href="#top" style="padding:0">קשת בגן</a>
-      <p style="margin-top:10px;opacity:.85">ערכות פעילות, שלטים ורעיונות לגיל הרך.</p>
+      <p style="margin-top:10px;opacity:.85;max-width:340px;line-height:1.6">קשת בגן נולדה מתוך שנים של עבודה עם ילדים בגנים: ערכות פעילות מעוצבות, רעיונות ליצירה ולמשחק ומתנות חינמיות – לגננות, לסייעות ולהורים.</p><a href="#about" style="display:inline-block;margin-top:6px;font-weight:700;color:#fff">נעים להכיר ←</a>
     </div>
     <div><b>האתר</b><a href="#kits">ערכות</a><a href="#freebies">חינם להורדה</a><a href="#club">המועדון</a><a href="#year">לוח השנה</a><a href="#about">עליי</a></div>
     <div><b>עזרה</b><a href="#faq">שאלות נפוצות</a><a href="#free">ערכה במתנה</a><a href="terms.html">תקנון ומדיניות החזרות</a><a href="privacy.html">מדיניות פרטיות</a><a href="accessibility.html">הצהרת נגישות</a><a href="#" data-cookies>הגדרות עוגיות</a><a href="#" data-install>הוספת האפליקציה למסך הבית</a></div>
@@ -2399,7 +2438,7 @@ form.addEventListener('submit',async e=>{e.preventDefault();const n=form.fname.v
 
 
 /* views: the home page is short; each area opens as its own screen */
-const VIEWS=['home','story','kits','freebies','club','year','free','faq','tip','songs'];
+const VIEWS=['home','story','kits','freebies','club','year','free','faq','tip','songs','about'];
 const viewOf=h=>{h=(h||'').replace(/^#/,'');if(!h||h==='top')return 'home';if(VIEWS.includes(h))return h;const el=document.getElementById(h),pg=el&&el.closest('[data-page]');return pg?pg.dataset.page.split(' ')[0]:'home'};
 let curView=null;
 function showView(v,h,keep){const changed=v!==curView;curView=v;document.body.dataset.view=v;
@@ -2665,17 +2704,16 @@ const T=window.KB_TIP;if(T&&$('hwc')){const ki=K.kits.findIndex(k=>k.t===T[4]),k
  const img=T[7]||(k&&k.img?`img/kits/${k.img}.jpg?v=19`:'');
  $('hwc').innerHTML=`<div class="hwi">${img?`<img src="${img}" alt="" loading="lazy">`:`<div class="em" aria-hidden="true">${T[0]}</div>`}<span class="wb" aria-hidden="true">${T[0]}</span></div>
  <div class="hwt"><span class="hk">💡 הרעיון השבועי</span><h2 id="hwH">${E(T[1])}</h2><p>${E(T[2])}</p><a class="btn warm" href="#tip">לרעיון השבועי ←</a></div>`}
-// new kits
-if($('hng')){let L=K.kits.map((k,i)=>({k,i})).filter(o=>o.k.img&&!o.k.soon);const n=L.filter(o=>o.k.hot);L=[...n,...L.filter(o=>!o.k.hot)].slice(0,4);
+// kits (3)
+if($('hng')){let L=K.kits.map((k,i)=>({k,i})).filter(o=>o.k.img&&!o.k.soon);const n=L.filter(o=>o.k.hot);L=[...n,...L.filter(o=>!o.k.hot)].slice(0,3);
  $('hng').innerHTML=L.map(({k,i})=>`<button type="button" class="hnc" data-hk="${i}"><img src="img/kits/${k.img}.jpg?v=19" alt="" loading="lazy"><div><b>${E(k.t)}</b><span aria-hidden="true">←</span></div></button>`).join('');
  $('hng').addEventListener('click',e=>{const b=e.target.closest('[data-hk]');if(b)K.goK(+b.dataset.hk)})}
-// free gifts
-if($('hgg')){const want=['color-animals','maze-easy','memory-game'];let F=want.map(id=>K.FREE.find(f=>f.id===id&&f.ready)).filter(Boolean);if(F.length<3)F=[...F,...K.FREE.filter(f=>f.ready&&!F.includes(f))].slice(0,3);
- $('hgg').innerHTML=F.map(f=>`<a class="hgc" href="#freebies"><span class="fb">חינם!</span><img src="img/free/${f.id}.jpg?v=3" alt="" loading="lazy"><b>${E(f.t)}</b><small>${E(f.cat)} · גילאי ${f.age}</small></a>`).join('')}
-// coffee
+// free (2)
+if($('hgg')){const want=['color-animals','maze-easy'];let F=want.map(id=>K.FREE.find(f=>f.id===id&&f.ready)).filter(Boolean);if(F.length<2)F=[...F,...K.FREE.filter(f=>f.ready&&!F.includes(f))].slice(0,2);
+ $('hgg').innerHTML=F.map(f=>`<a class="hgc" href="#freebies"><span class="fb">חינם!</span><img src="img/free/${f.id}.jpg?v=3" alt="" loading="lazy"><b>${E(f.t)}</b></a>`).join('')}
+// coffee strip
 const V=(window.KB_VIDS||[]).find(v=>!v.soon);if(V&&$('hcoc')){
- $('hcoc').innerHTML=`<div><span class="hk">☕ הפסקת קפה</span><h2 id="hcoH">רגע לעצמך, עם השראה לגן</h2><p>סרטונים קצרים לגננות: רעיונות, מחקר ותוכן מקצועי, בדיוק לזמן של כוס קפה.</p><p class="hcot">${E(V.t)}</p><a class="btn" href="#coffee" style="margin-top:6px">להפסקת קפה ←</a></div>
- <a class="hcov" href="#coffee" aria-label="${E(V.t)}"><img src="videos/${V.id}.jpg" alt="" loading="lazy"><span class="pl" aria-hidden="true">▶</span>${V.du?`<span class="du">${V.du}</span>`:''}</a>`}
+ $('hcoc').innerHTML=`<a class="hcov" href="#coffee" aria-label="${E(V.t)}"><img src="videos/${V.id}.jpg" alt="" loading="lazy"><span class="pl" aria-hidden="true">▶</span></a><div class="hcot2"><span class="hk">☕ הפסקת קפה</span><h2 id="hcoH">${E(V.t)}</h2><p>סרטון קצר לגננות${V.du?' · '+V.du+' דק׳':''}</p></div><a class="btn" href="#coffee">להפסקת קפה ←</a>`}
 })();
 </script>
 </body>
