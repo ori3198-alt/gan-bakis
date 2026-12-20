@@ -1264,6 +1264,11 @@ header nav a.navsong{background:#efe4fb;border-radius:999px;padding-inline:12px}
 <style>.admq{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#3f5d48,#5d8268);color:#fff;border-radius:18px;padding:14px 16px;margin:0 0 14px;text-decoration:none;box-shadow:0 8px 20px #3f5d4840}.admq span{font-size:26px}.admq b{display:block;font-size:16px}.admq small{display:block;opacity:.85;font-size:12.5px}.admq div{flex:1}.admq i{margin-inline-start:auto;font-style:normal}</style>
 <style>html{overflow-x:hidden}body{overflow-x:clip}.drawer[aria-hidden="true"]{visibility:hidden}.drawer{transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}.drawer[aria-hidden="false"]{visibility:visible;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s}</style>
 <style>.otp{font-size:28px!important;letter-spacing:10px;text-align:center;font-weight:700}</style>
+<style>
+.wc .wimg{display:block;width:100%;max-width:220px;height:130px;object-fit:contain;margin:0 auto 6px;animation:bob 4s ease-in-out infinite}
+.wc.p .wimg{animation-delay:-2s}
+@media(max-width:640px){.wc .wimg{height:96px;max-width:150px}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="paper" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.2" result="b"/><feSpecularLighting in="b" surfaceScale="1.6" specularConstant=".45" specularExponent="10" lighting-color="#fff" result="sp"><fePointLight x="-30" y="-50" z="70"/></feSpecularLighting><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feComposite in="SourceGraphic" in2="sp2" operator="arithmetic" k1="0" k2="1" k3=".35" k4="0" result="lit"/><feDropShadow in="lit" dx="0" dy=".6" stdDeviation=".7" flood-color="#3a2a10" flood-opacity=".16"/></filter><filter id="clay" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="b"/><feSpecularLighting in="b" surfaceScale="3.5" specularConstant=".75" specularExponent="16" lighting-color="#fff" result="sp"><fePointLight x="-40" y="-60" z="90"/></feSpecularLighting><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feOffset in="SourceAlpha" dx="0" dy="-2.5" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="edge"/><feFlood flood-color="#000" flood-opacity=".18"/><feComposite in2="edge" operator="in" result="sh"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sh"/></feMerge><feComposite in2="sp2" operator="arithmetic" k1="0" k2="1" k3=".5" k4="0"/><feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#3a2a10" flood-opacity=".22"/></filter></defs></svg>
@@ -1302,8 +1307,8 @@ header nav a.navsong{background:#efe4fb;border-radius:999px;padding-inline:12px}
     <h1>עולם של יצירה, למידה <span class="ul">והשראה לגן<svg viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true"><path d="M4 10q50-8 96-2t96-2" fill="none" stroke="#f39a4a" stroke-width="5" stroke-linecap="round"/></svg></span></h1>
     <p class="lead">ערכות פעילות מעוצבות להדפסה, רעיונות ליצירה ומשחק – הכול במקום אחד, לגננות, לסייעות ולהורים.</p>
     <div class="who" role="group" aria-label="למי האתר">
-      <a class="wc t" href="#kits"><span class="wi" aria-hidden="true">👩‍🏫</span><b>אני גננת</b><small>ערכות, שלטים ולוח השנה לגן</small><span class="go" aria-hidden="true">←</span></a>
-      <a class="wc p" href="#freebies"><span class="bdg">חינם!</span><span class="wi" aria-hidden="true">👨‍👩‍👧</span><b>אני הורה</b><small>דפי צביעה ומשחקים להורדה</small><span class="go" aria-hidden="true">←</span></a>
+      <a class="wc t" href="#kits"><img class="wimg" src="img/who-teacher.webp?v=1" alt="גננת עם טושים בגן" width="730" height="475"><b>אני גננת</b><small>ערכות, שלטים ולוח השנה לגן</small><span class="go" aria-hidden="true">←</span></a>
+      <a class="wc p" href="#freebies"><span class="bdg">חינם!</span><img class="wimg" src="img/who-parent.webp?v=1" alt="אמא קוראת ספר עם הילדים" width="575" height="485"><b>אני הורה</b><small>דפי צביעה ומשחקים להורדה</small><span class="go" aria-hidden="true">←</span></a>
     </div>
     <a class="tipbtn" href="#tip"><span class="tbi" aria-hidden="true">💡</span><span><b>רעיון השבוע מהגננת</b><small>פעילות חדשה לגן ולבית, בכל שבוע</small></span><span class="go" aria-hidden="true">←</span></a>
     <a class="trip" href="#story">או בואו לטייל בערכות <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
