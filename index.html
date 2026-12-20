@@ -2536,5 +2536,13 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-shar
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!M.hidden)menu(false)});
 })();
 </script>
+<script>
+/* owner device: ?owner=keshet in the address, or 5 quick taps on the logo; that device stops sending visit alerts */
+(()=>{const T=t=>{const e=document.getElementById('toast');if(e){e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),3200)}};
+ const mark=on=>{try{on?localStorage.setItem('kb-owner','1'):localStorage.removeItem('kb-owner')}catch(e){}};
+ if(/[?&]owner=keshet\b/.test(location.search)){mark(true);sessionStorage.setItem('kb-v',1);history.replaceState(null,'',location.pathname+location.hash);addEventListener('load',()=>setTimeout(()=>T('✓ המכשיר הזה סומן כשלך: הכניסות ממנו לא ישלחו התראות'),600))}
+ let n=0,t0=0;const lg=document.querySelector('header .logo');if(lg)lg.addEventListener('click',()=>{const now=Date.now();if(now-t0>2500)n=0;t0=now;if(++n>=5){n=0;const on=!localStorage.getItem('kb-owner');mark(on);T(on?'✓ המכשיר הזה סומן כשלך: הכניסות ממנו לא ישלחו התראות':'המכשיר הזה כבר לא מסומן כשלך')}});
+})();
+</script>
 </body>
 </html>
