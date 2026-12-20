@@ -1408,6 +1408,27 @@ body[data-view="home"] .about .arch{max-width:420px;justify-self:center}
 .hmf{padding:22px 18px}
 @media(max-width:640px){.hwm{text-align:right}.hwf{justify-content:center}.hwa{max-width:200px}}
 </style>
+<style>
+/* home v3c: paid vs free */
+.hmk{background:#fff;border:2px solid #f6dcc6;border-radius:26px;padding:22px 18px;box-shadow:0 8px 24px #e8673c14}
+.hmkh{text-align:center;margin-bottom:14px}
+.hmk1{display:inline-block;background:#e8673c;color:#fff;font-weight:800;font-size:15px;padding:6px 16px;border-radius:999px;box-shadow:0 4px 12px #e8673c44;transform:rotate(2deg)}
+.hmkh h3{font-size:clamp(22px,2.4vw,28px);color:#b8481c;margin:10px 0 6px;line-height:1.25}
+.hmkh p{margin:0;color:var(--soft);font-size:15px}
+.hmk .hnc{box-shadow:0 4px 14px #6b553a18}
+.hnc .hpr{background:#fde3d3;color:#b8481c;border-radius:999px;padding:3px 10px;font-size:14px}
+.hmka,.hmfa{display:flex!important;align-items:center;justify-content:center;min-height:44px;margin-top:10px!important;font-weight:700;text-decoration:none}
+.hmka{color:#b8481c}
+.hmx{align-items:stretch}
+.hcov{aspect-ratio:16/9!important}
+@media(max-width:640px){
+ .hmx{gap:18px}
+ .hmk,.hmf{padding:18px 12px}
+ .hmk .hnc b{font-size:13.5px}.hmk .hnc div{flex-direction:column;align-items:flex-start;gap:6px}.hmk .hnc span.hpr{display:inline-block;font-size:13px}
+ .hmf .hgc b{font-size:13.5px}
+ .ct small{font-size:13px}
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="paper" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.2" result="b"/><feSpecularLighting in="b" surfaceScale="1.6" specularConstant=".45" specularExponent="10" lighting-color="#fff" result="sp"><fePointLight x="-30" y="-50" z="70"/></feSpecularLighting><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feComposite in="SourceGraphic" in2="sp2" operator="arithmetic" k1="0" k2="1" k3=".35" k4="0" result="lit"/><feDropShadow in="lit" dx="0" dy=".6" stdDeviation=".7" flood-color="#3a2a10" flood-opacity=".16"/></filter><filter id="clay" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="b"/><feSpecularLighting in="b" surfaceScale="3.5" specularConstant=".75" specularExponent="16" lighting-color="#fff" result="sp"><fePointLight x="-40" y="-60" z="90"/></feSpecularLighting><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feOffset in="SourceAlpha" dx="0" dy="-2.5" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="edge"/><feFlood flood-color="#000" flood-opacity=".18"/><feComposite in2="edge" operator="in" result="sh"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sh"/></feMerge><feComposite in2="sp2" operator="arithmetic" k1="0" k2="1" k3=".5" k4="0"/><feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#3a2a10" flood-opacity=".22"/></filter></defs></svg>
@@ -1467,7 +1488,7 @@ body[data-view="home"] .about .arch{max-width:420px;justify-self:center}
 <section class="band hmix" data-page="home" aria-labelledby="hmH"><div class="wrap">
   <div class="hhd"><h2 id="hmH">מגלים ונהנים בקשת בגן</h2></div>
   <div class="hmx">
-    <div class="hmk"><div class="hms"><span class="hk">🎨 ערכות פעילות</span><a href="#kits">לכל הערכות ←</a></div><div class="hng" id="hng"></div></div>
+    <div class="hmk"><div class="hmkh"><span class="hmk1">🛍️ לרכישה</span><h3>ערכות פעילות</h3><p>ערכות מלאות ומעוצבות, מוכנות להדפסה ולהפעלה בגן</p></div><div class="hng" id="hng"></div><a class="hmka" href="#kits">לכל הערכות ←</a></div>
     <div class="hmf"><div class="hmfh"><span class="hmf100">🎁 חינם לגמרי</span><h3>המתנות הקטנות של קשת בגן</h3><p class="hmfp">פעילויות, משחקים ודפי יצירה להורדה, לילדים, להורים ולצוותי החינוך – באהבה ובחינם!</p><div class="hmfw"><span>👨‍👩‍👧 להורים</span><span>👩‍🏫 לגננות</span><span>🤝 לסייעות</span></div></div><div class="hgg" id="hgg"></div><a class="hmfa" href="#freebies">לכל המתנות שלנו ←</a></div>
   </div>
 </div></section>
@@ -2730,7 +2751,7 @@ const T=window.KB_TIP;if(T&&$('hwc')){const mats=(T[5]||'').split('|').filter(Bo
  <div class="hwf"><span class="ag">👧 גילאי ${E(T[3]||'3–6')}</span><a class="btn warm" href="#tip">לרעיון השבועי ←</a></div></div>`}
 // kits (3)
 if($('hng')){let L=K.kits.map((k,i)=>({k,i})).filter(o=>o.k.img&&!o.k.soon);const n=L.filter(o=>o.k.hot);L=[...n,...L.filter(o=>!o.k.hot)].slice(0,3);
- $('hng').innerHTML=L.map(({k,i})=>`<button type="button" class="hnc" data-hk="${i}"><img src="img/kits/${k.img}.jpg?v=19" alt="" loading="lazy"><div><b>${E(k.t)}</b><span aria-hidden="true">←</span></div></button>`).join('');
+ $('hng').innerHTML=L.map(({k,i})=>`<button type="button" class="hnc" data-hk="${i}"><img src="img/kits/${k.img}.jpg?v=19" alt="" loading="lazy"><div><b>${E(k.t)}</b><span class="hpr">₪${k.p}</span></div></button>`).join('');
  $('hng').addEventListener('click',e=>{const b=e.target.closest('[data-hk]');if(b)K.goK(+b.dataset.hk)})}
 // free (2)
 if($('hgg')){const want=['color-animals','maze-easy'];let F=want.map(id=>K.FREE.find(f=>f.id===id&&f.ready)).filter(Boolean);if(F.length<2)F=[...F,...K.FREE.filter(f=>f.ready&&!F.includes(f))].slice(0,2);
