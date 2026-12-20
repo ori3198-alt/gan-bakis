@@ -1439,6 +1439,32 @@ body[data-view="home"] .about .arch{max-width:420px;justify-self:center}
 body[data-view="tip"] #chatb,body[data-view="tip"] #tbub{display:none!important}
 body[data-view="story"] #vbw{display:none!important}
 </style>
+<style>
+/* coffee v2 */
+.hcof{padding:30px 0 64px}
+.hcoc2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;max-width:1000px;margin:0 auto;background:linear-gradient(135deg,#5a3828 0%,#7a4a5e 55%,#9a5f86 100%);border-radius:32px;padding:clamp(22px,3.5vw,40px);color:#fff;position:relative;overflow:hidden;box-shadow:0 18px 44px #5a382840}
+.hcoc2:before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:#ffffff10;top:-120px;right:-80px}
+.hcoc2:after{content:"";position:absolute;width:200px;height:200px;border-radius:50%;background:#f48fb122;bottom:-80px;left:30%}
+.hc2t{position:relative;z-index:1}
+.hcmug{width:84px;height:84px;margin-bottom:6px}.hcmug svg{width:100%;height:100%}
+.hcmug .stm path{animation:hcst 2.6s ease-in-out infinite}.hcmug .stm path:nth-child(2){animation-delay:.4s}.hcmug .stm path:nth-child(3){animation-delay:.8s}
+@keyframes hcst{0%,100%{opacity:.2;transform:translateY(4px)}50%{opacity:.9;transform:translateY(-3px)}}
+.hc2k{display:inline-block;background:#ffffff22;border:1px solid #ffffff44;border-radius:999px;padding:5px 14px;font-weight:700;font-size:14px}
+.hc2t h2{color:#fff;font-size:clamp(28px,3.6vw,42px);margin:12px 0 10px;line-height:1.15}
+.hc2t p{color:#f6e6ee;line-height:1.65;margin:0 0 18px;font-size:16px}
+.hc2b{background:#f48fb1!important;color:#4a2030!important;border:0}
+.hc2v{position:relative;z-index:1;display:block;background:#fff;border-radius:24px;padding:10px 10px 14px;text-decoration:none;color:var(--ink);box-shadow:0 14px 34px #0000003d;transform:rotate(-2deg);transition:transform .3s}
+.hc2v:hover{transform:rotate(0) translateY(-4px)}
+.hc2i{position:relative;display:block;border-radius:16px;overflow:hidden;aspect-ratio:16/9}
+.hc2i img{width:100%;height:100%;object-fit:cover;display:block}
+.hc2i .pl{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:#fffffff0;display:grid;place-items:center;color:#c9507e;font-size:24px;box-shadow:0 6px 18px #0003;animation:hcpl 2s ease-in-out infinite}
+@keyframes hcpl{0%,100%{box-shadow:0 0 0 0 #f48fb199}50%{box-shadow:0 0 0 12px #f48fb100}}
+.hc2i .du{position:absolute;bottom:8px;left:8px;background:#000a;color:#fff;font-size:13px;padding:3px 9px;border-radius:999px}
+.hc2v b{display:block;margin:12px 6px 2px;font-size:16px;line-height:1.35}
+.hc2v small{display:block;margin:0 6px;color:#9a5f86;font-size:13px;font-weight:700}
+@media(max-width:640px){.hcoc2{grid-template-columns:1fr;text-align:center;border-radius:26px}.hcmug{margin:0 auto 6px;width:70px;height:70px}.hc2v{transform:none}.hc2b{width:100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.hcmug .stm path,.hc2i .pl{animation:none}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="paper" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.2" result="b"/><feSpecularLighting in="b" surfaceScale="1.6" specularConstant=".45" specularExponent="10" lighting-color="#fff" result="sp"><fePointLight x="-30" y="-50" z="70"/></feSpecularLighting><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feComposite in="SourceGraphic" in2="sp2" operator="arithmetic" k1="0" k2="1" k3=".35" k4="0" result="lit"/><feDropShadow in="lit" dx="0" dy=".6" stdDeviation=".7" flood-color="#3a2a10" flood-opacity=".16"/></filter><filter id="clay" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="b"/><feSpecularLighting in="b" surfaceScale="3.5" specularConstant=".75" specularExponent="16" lighting-color="#fff" result="sp"><fePointLight x="-40" y="-60" z="90"/></feSpecularLighting><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feOffset in="SourceAlpha" dx="0" dy="-2.5" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="edge"/><feFlood flood-color="#000" flood-opacity=".18"/><feComposite in2="edge" operator="in" result="sh"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sh"/></feMerge><feComposite in2="sp2" operator="arithmetic" k1="0" k2="1" k3=".5" k4="0"/><feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#3a2a10" flood-opacity=".22"/></filter></defs></svg>
@@ -2769,9 +2795,12 @@ if($('hng')){let L=K.kits.map((k,i)=>({k,i})).filter(o=>o.k.img&&!o.k.soon);cons
 // free (2)
 if($('hgg')){const want=['color-animals','maze-easy'];let F=want.map(id=>K.FREE.find(f=>f.id===id&&f.ready)).filter(Boolean);if(F.length<2)F=[...F,...K.FREE.filter(f=>f.ready&&!F.includes(f))].slice(0,2);
  $('hgg').innerHTML=F.map(f=>`<a class="hgc" href="#freebies"><span class="fb">חינם!</span><img src="img/free/${f.id}.jpg?v=3" alt="" loading="lazy"><b>${E(f.t)}</b></a>`).join('')}
-// coffee strip
-const V=(window.KB_VIDS||[]).find(v=>!v.soon);if(V&&$('hcoc')){
- $('hcoc').innerHTML=`<a class="hcov" href="#coffee" aria-label="${E(V.t)}"><img src="videos/${V.id}.jpg" alt="" loading="lazy"><span class="pl" aria-hidden="true">▶</span></a><div class="hcot2"><span class="hk">☕ הפסקת קפה</span><h2 id="hcoH">${E(V.t)}</h2><p>סרטון קצר לגננות${V.du?' · '+V.du+' דק׳':''}</p></div><a class="btn" href="#coffee">להפסקת קפה ←</a>`}
+// coffee
+const VV=(window.KB_VIDS||[]).filter(v=>!v.soon),V=VV[0];if(V&&$('hcoc')){
+ $('hcoc').className='hcoc2';
+ $('hcoc').innerHTML=`<div class="hc2t"><div class="hcmug" aria-hidden="true"><svg viewBox="0 0 120 120"><g class="stm" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"><path d="M42 40c-8-8 8-14 0-24"/><path d="M60 38c-8-8 8-14 0-24"/><path d="M78 40c-8-8 8-14 0-24"/></g><path d="M24 50h64v26a28 28 0 0 1-28 28h-8a28 28 0 0 1-28-28z" fill="#fff"/><path d="M88 58h6a12 12 0 0 1 0 24h-8" fill="none" stroke="#fff" stroke-width="7"/><path d="M30 56h52v20a22 22 0 0 1-22 22h-8a22 22 0 0 1-22-22z" fill="#f48fb1"/><path d="M48 70c0-6 10-6 10 0 0-6 10-6 10 0 0 7-10 12-10 14 0-2-10-7-10-14z" fill="#fff"/><ellipse cx="56" cy="110" rx="40" ry="5" fill="#000" opacity=".2"/></svg></div>
+<span class="hc2k">☕ הפסקת קפה · לגננות</span><h2 id="hcoH">רגע לעצמך,<br>עם השראה לגן</h2><p>סרטונים קצרים עם רעיונות, מחקר ותוכן מקצועי, בדיוק לזמן של כוס קפה.</p><a class="btn hc2b" href="#coffee">להפסקת קפה ←</a></div>
+ <a class="hc2v" href="#coffee" aria-label="${E(V.t)}"><span class="hc2i"><img src="videos/${V.id}.jpg" alt="" loading="lazy"><span class="pl" aria-hidden="true">▶</span>${V.du?`<span class="du">${V.du}</span>`:''}</span><b>${E(V.t)}</b><small>${VV.length} סרטונים מחכים לך · פרק חדש בקרוב</small></a>`}
 })();
 </script>
 </body>
