@@ -186,7 +186,7 @@ nav a.on{color:var(--coral)}
 .filters button[aria-pressed=true]{background:var(--sage);color:#fff}
 .carw{position:relative}
 .car{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px;padding:8px 4px 24px}
-@media(max-width:600px){.car{grid-template-columns:1fr 1fr;gap:12px}.kit .body{padding:12px}.kit h3{font-size:16px}.kit .tag.ct{display:none}.kit .tag{font-size:11px;padding:2px 9px;top:auto!important;bottom:8px;left:8px!important;right:auto!important;inset:auto auto 8px 8px!important;width:auto}.kit .price{font-size:19px;display:flex;flex-direction:column;line-height:1.1}.kit .price s{font-size:13px;margin:0}.addb{width:38px;height:38px;flex:none}.filters{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;padding-bottom:4px}.filters button{flex:none}}
+@media(max-width:600px){.car{grid-template-columns:1fr 1fr;gap:12px}.kit .body{padding:12px}.kit h3{font-size:16px}.kit .tag.ct,.kit .tag.ctag{display:none}.kit .tag{font-size:11px;padding:2px 9px;top:auto!important;bottom:8px;left:8px!important;right:auto!important;inset:auto auto 8px 8px!important;width:auto}.kit .price{font-size:19px;display:flex;flex-direction:column;line-height:1.1}.kit .price s{font-size:13px;margin:0}.addb{width:38px;height:38px;flex:none}.filters{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;padding-bottom:4px}.filters button{flex:none}}
 .car::-webkit-scrollbar{display:none}
 .kit{min-width:0;background:var(--paper);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 22px #3a4a2a14;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
 .kit:hover{transform:translateY(-8px)}
@@ -422,7 +422,7 @@ body.cart-open{overflow:hidden}
  .js .rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
  .js .rv.in{opacity:1;transform:none}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.story{height:auto}.stage{position:relative}.hint{display:none}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 .kit .peek{align-self:flex-start;margin:6px 0 2px;background:none;border:1.5px solid #e4dccd;border-radius:99px;padding:4px 12px;font:inherit;font-size:.85rem;cursor:pointer;color:inherit}
 .kit .peek:hover{background:#fff6e0}
 #pvw{position:fixed;inset:0;z-index:200;background:#1d2a20cc;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 16px}
@@ -1429,6 +1429,16 @@ body[data-view="home"] .about .arch{max-width:420px;justify-self:center}
  .ct small{font-size:13px}
 }
 </style>
+<style>
+.trnav{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;gap:10px;z-index:6;pointer-events:none}
+.trnav button{pointer-events:auto;border:0;border-radius:999px;padding:11px 20px;font:700 15px inherit;font-family:inherit;cursor:pointer;box-shadow:0 6px 16px #3a4a2a33;min-height:44px}
+.trnav .trn{background:#e8673c;color:#fff}.trnav .trp{background:#fffffff2;color:#3f5d48}
+@media(max-width:640px),(hover:none){.trnav{display:none}}
+</style>
+<style>
+body[data-view="tip"] #chatb,body[data-view="tip"] #tbub{display:none!important}
+body[data-view="story"] #vbw{display:none!important}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="paper" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.2" result="b"/><feSpecularLighting in="b" surfaceScale="1.6" specularConstant=".45" specularExponent="10" lighting-color="#fff" result="sp"><fePointLight x="-30" y="-50" z="70"/></feSpecularLighting><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feComposite in="SourceGraphic" in2="sp2" operator="arithmetic" k1="0" k2="1" k3=".35" k4="0" result="lit"/><feDropShadow in="lit" dx="0" dy=".6" stdDeviation=".7" flood-color="#3a2a10" flood-opacity=".16"/></filter><filter id="clay" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="b"/><feSpecularLighting in="b" surfaceScale="3.5" specularConstant=".75" specularExponent="16" lighting-color="#fff" result="sp"><fePointLight x="-40" y="-60" z="90"/></feSpecularLighting><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feOffset in="SourceAlpha" dx="0" dy="-2.5" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="edge"/><feFlood flood-color="#000" flood-opacity=".18"/><feComposite in2="edge" operator="in" result="sh"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sh"/></feMerge><feComposite in2="sp2" operator="arithmetic" k1="0" k2="1" k3=".5" k4="0"/><feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#3a2a10" flood-opacity=".22"/></filter></defs></svg>
@@ -1637,6 +1647,7 @@ body[data-view="home"] .about .arch{max-width:420px;justify-self:center}
     <div class="stop" id="stop"></div>
     <div id="cards"></div>
     <div class="hint" aria-hidden="true"><i></i>גללו לטיול</div>
+    <div class="trnav"><button type="button" class="trp" data-trs="-1" aria-label="לתחנה הקודמת">→ הקודמת</button><button type="button" class="trn" data-trs="1" aria-label="לתחנה הבאה">לתחנה הבאה ←</button></div>
     <a class="skip" href="#kits">דילוג על הטיול ←</a>
   </div>
 </section>
@@ -1651,7 +1662,6 @@ body[data-view="home"] .about .arch{max-width:420px;justify-self:center}
       <div class="car" id="grid" tabindex="0" aria-label="ערכות"></div>
       <button class="arr next" type="button" aria-label="הבא" id="next"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
     </div>
-    <p class="note">שמות הערכות והמחירים כאן הם דוגמה לתצוגה, להחלפה בתכנים שלך.</p>
   </div>
 </section>
 
@@ -1967,7 +1977,7 @@ const drawF=()=>{F.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${
 const soon={'יצירה':'בקרוב! ערכות יצירה עם כל החומרים בפנים – למשל ערכה להכנת חנוכייה וסביבון.','משחקים':'בקרוב! משחקים מעוצבים לגן יעלו לכאן.'};
 let srt='';
 const drawG=()=>{const list=kits.map((k,i)=>({k,i})).sort((a,b)=>srt==='lo'?a.k.p-b.k.p||(a.k.o??a.i)-(b.k.o??b.i):srt==='hi'?b.k.p-a.k.p||(a.k.o??a.i)-(b.k.o??b.i):(a.k.o??a.i)-(b.k.o??b.i)).filter(({k})=>cur==='הכול'||k.tags.includes(cur));
- G.innerHTML=list.length?list.map(({k,i})=>`<article class="kit"><div class="pic" style="background:${k.bg};aspect-ratio:${ar(k)}"><span class="tag${k.hot?'':' ct'}" style="${k.hot?'':'background:'+C.sage}">${k.hot||k.tags[0]}</span>${pic(k)}<button type="button" class="fav${favs.has(i)?' on':''}" data-fav="${i}" aria-label="שמירה למועדפים: ${k.t}">♥</button></div>
+ G.innerHTML=list.length?list.map(({k,i})=>`<article class="kit"><div class="pic" style="background:${k.bg};aspect-ratio:${ar(k)}"><span class="tag${k.hot?'':' ctag'}" style="${k.hot?'':'background:'+C.sage}">${k.hot||k.tags[0]}</span>${pic(k)}<button type="button" class="fav${favs.has(i)?' on':''}" data-fav="${i}" aria-label="שמירה למועדפים: ${k.t}">♥</button></div>
  <div class="body"><h3>${k.t}</h3><div class="meta">${k.pages} עמודים · <span style="white-space:nowrap">${k.age=='לצוות'?'לצוות הגן':'גילאי '+k.age}</span></div>${k.pv?`<button type="button" class="peek" data-pv="${i}">👀 הצצה לדוגמה</button>`:''}
  <div class="row"><span class="price">₪${k.p}${k.old?`<s>₪${k.old}</s>`:''}</span>
  <button type="button" class="addb${cart.has(i)?' in':''}" data-i="${i}" aria-label="${cart.has(i)?'הסרה מהסל':'הוספה לסל'}: ${k.t}">${cart.has(i)?check:plus}</button></div></div></article>`).join(''):`<p class="empty">${soon[cur]||'אין עדיין ערכות בקטגוריה הזו.'}</p>`;
@@ -2384,7 +2394,7 @@ const CATS=[['חגים','מארז חגי השנה','כל חגי השנה, מרא
  .map(([c,main,line])=>({c,line,k:kits.find(k=>k.t===main),list:kits.map((k,i)=>({k,i})).filter(x=>x.k.tags.includes(c))})).filter(x=>x.k&&x.list.length);
 const route=CATS;
 const N=route.length+2,K=N;
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches)story.style.height=(N*80)+'vh';
+story.style.height=(N*80)+'vh';
 const P=Array.from({length:N},(_,i)=>i/(N-1));
 const pocket=`<svg viewBox="0 0 360 300"><g fill="none" stroke-width="26"><path d="M40 250a140 140 0 0 1 280 0" stroke="${C.coral}"/><path d="M66 250a114 114 0 0 1 228 0" stroke="${C.orange}"/><path d="M92 250a88 88 0 0 1 176 0" stroke="${C.sun}"/><path d="M118 250a62 62 0 0 1 124 0" stroke="${C.leaf}"/><path d="M144 250a36 36 0 0 1 72 0" stroke="${C.sky}"/></g><g fill="#fff"><circle cx="30" cy="244" r="22"/><circle cx="58" cy="236" r="26"/><circle cx="84" cy="248" r="18"/><circle cx="330" cy="244" r="22"/><circle cx="302" cy="236" r="26"/><circle cx="276" cy="248" r="18"/></g><rect x="96" y="232" width="168" height="56" rx="14" fill="#fffaf3" stroke="${C.wood}" stroke-width="5"/><text x="180" y="272" text-anchor="middle" font-family="Varela Round,Rubik,sans-serif" font-size="34" fill="${C.sage}">קשת בגן</text></svg>`;
 const stand=s=>`<svg viewBox="0 0 160 200"><ellipse cx="80" cy="192" rx="66" ry="8" fill="#2e4a1c" opacity=".18"/><rect x="18" y="150" width="124" height="40" rx="10" fill="${C.wood}"/><rect x="18" y="150" width="124" height="10" rx="5" fill="#f2dbb6"/><g transform="translate(20 20) scale(1.2)">${s.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g></svg>`;
@@ -2408,7 +2418,7 @@ const layout=()=>{vw=stage.clientWidth;const m=vw<700;duoX=m?.34:.42;propX=m?.76
  duo.style.left=duoX*vw+'px'};
 const drawStory=()=>{
  const r=story.getBoundingClientRect(),run=story.offsetHeight-innerHeight;
- const p=still?0:Math.min(1,Math.max(0,-r.top/run));
+ const p=Math.min(1,Math.max(0,-r.top/run));
  world.style.transform=`translateX(${-p*(K-1)*vw}px)`;
  meadow.style.transform=`translateX(${-p*.05*vw}px)`;
  // nearest stop
@@ -2442,6 +2452,9 @@ function onScroll(){tick=false;const y=scrollY,h=document.documentElement.scroll
  if(heroTxt&&innerWidth>900&&y<1000){heroTxt.style.transform=`translateY(${y*.3}px) scale(${1-y/2600})`;heroTxt.style.opacity=Math.max(0,1-y/650)}}
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
 const ro=new ResizeObserver(()=>{layout();onScroll()});ro.observe(stage);
+{const goStop=d=>{const run=story.offsetHeight-innerHeight,top=story.getBoundingClientRect().top+scrollY,p=Math.min(1,Math.max(0,(scrollY-top)/run));let near=0;P.forEach((q,i)=>{if(Math.abs(p-q)<Math.abs(p-P[near]))near=i});const t=Math.min(N-1,Math.max(0,near+d));scrollTo({top:top+P[t]*run+1,behavior:still?'auto':'smooth'})};
+ story.addEventListener('click',e=>{const b=e.target.closest('[data-trs]');if(b)goStop(+b.dataset.trs)});
+ addEventListener('keydown',e=>{if(document.body.dataset.view!=='story'||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;if(e.key==='ArrowLeft'||e.key==='ArrowDown'||e.key==='PageDown'||e.key===' '){e.preventDefault();goStop(1)}else if(e.key==='ArrowRight'||e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();goStop(-1)}})}
 layout();drawCards();
 
 let io=null;
