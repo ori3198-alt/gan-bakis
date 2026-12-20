@@ -32,7 +32,7 @@
     },
     async profile() {
       const u = await api.user(); if (!u) return null;
-      const { data } = await sb.from('profiles').select('name,role,terms_at,terms_version,marketing_at,is_admin').eq('id', u.id).maybeSingle();
+      const { data } = await sb.from('profiles').select('name,role,terms_at,terms_version,marketing_at,is_admin,quiet').eq('id', u.id).maybeSingle();
       return data;
     },
     async saveProfile({ name, role, terms, marketing }) {

@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>try{(JSON.parse(localStorage.getItem("kb-a11y"))||[]).forEach(c=>document.documentElement.classList.add(c))}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
-<script src="js/supabase.js" defer></script><script src="js/config.js" defer></script><script src="js/auth.js" defer></script>
+<script src="js/supabase.js" defer></script><script src="js/config.js" defer></script><script src="js/auth.js?v=2" defer></script>
 <link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="קשת בגן"><meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -2211,6 +2211,7 @@ const drawRemote=async()=>{const B=$('abody');B.innerHTML='<p class="empty">רג
   $('aprof').onsubmit=async e=>{e.preventDefault();const n=$('an').value.trim();if(!n){$('aerr').textContent='נא למלא שם';return}if(!$('aterms').checked){$('aerr').textContent='כדי להמשיך צריך לאשר את התקנון ומדיניות הפרטיות';return}
    try{await kbAuth.saveProfile({name:n,role:$('ar').value,terms:true,marketing:$('amkt').checked});window.kbNeedTerms=false;say(`היי ${n}, ברוכים הבאים 💛`);drawRemote()}catch(x){$('aerr').textContent='לא הצלחנו לשמור, נסו שוב'}};
   return}
+ if(pr.is_admin||pr.quiet)try{localStorage.setItem('kb-owner','1')}catch(e){}
  drawAcct({n:pr.name||'',r:pr.role,mkt:pr.marketing_at,admin:pr.is_admin});
  if(ld('kb-free-pending',0)){localStorage.removeItem('kb-free-pending');if([...cart].some(isF)){closeAcct();openCart();$('cmsg').textContent='מחוברת ✓ עכשיו לוחצים "קבלת הקבצים בחינם" 🎁'}}};
 if(window.kbAuth)kbAuth.onChange(()=>{if(document.body.classList.contains('acct-open'))drawAcct()});
@@ -2747,8 +2748,8 @@ rail.addEventListener('click',e=>{if(e.target!==th)mv(e.clientY)});
 </script>
 <script>
 /* anonymous "someone visited" ping to the owner's phone: once per visit, no personal details, not for the owner herself */
-addEventListener('load',()=>setTimeout(()=>{try{if(location.protocol!=='https:'||navigator.webdriver||/bot|crawl|spider|slurp|lighthouse|headless|inspectiontool|preview|facebookexternal|whatsapp/i.test(navigator.userAgent)||localStorage.getItem('kb-owner')||sessionStorage.getItem('kb-v'))return;sessionStorage.setItem('kb-v',1);
- const go=async n=>{const A=window.kbAuth;if(A&&A.sb){try{const pr=await A.profile();if(pr&&pr.is_admin){localStorage.setItem('kb-owner','1');return}}catch(e){}A.sb.rpc('notify_visit',{p_page:({'':'דף הבית',top:'דף הבית',kits:'ערכות נושא',freebies:'דפים חינמיים',story:'טיול בערכות',year:'לוח השנה',club:'המועדון',coffee:'הפסקת קפה',about:'עליי',tip:'רעיון שבועי',songs:'שרים ולומדים',faq:'שאלות נפוצות',free:'דפים חינמיים'})[(location.hash||'').slice(1)]||'דף הבית',p_dev:(matchMedia('(display-mode: standalone)').matches||navigator.standalone)?'מהאפליקציה':(/Mobi|Android|iPhone/i.test(navigator.userAgent)?'מהטלפון':'מהמחשב')}).then(()=>{},()=>{})}else if(n<10)setTimeout(()=>go(n+1),500)};go(0)}catch(e){}},1500));
+addEventListener('load',()=>setTimeout(()=>{try{if(location.protocol!=='https:'||navigator.webdriver||/bot|crawl|spider|slurp|lighthouse|headless|inspectiontool|preview|facebookexternal|whatsapp/i.test(navigator.userAgent)||localStorage.getItem('kb-owner')||sessionStorage.getItem('kb-v'))return;sessionStorage.setItem('kb-v',1);const dd=new Date().toDateString();if(localStorage.getItem('kb-vd')===dd)return;
+ const go=async n=>{const A=window.kbAuth;if(A&&A.sb){try{const pr=await A.profile();if(pr&&(pr.is_admin||pr.quiet)){localStorage.setItem('kb-owner','1');return}}catch(e){}localStorage.setItem('kb-vd',dd);A.sb.rpc('notify_visit',{p_page:({'':'דף הבית',top:'דף הבית',kits:'ערכות נושא',freebies:'דפים חינמיים',story:'טיול בערכות',year:'לוח השנה',club:'המועדון',coffee:'הפסקת קפה',about:'עליי',tip:'רעיון שבועי',songs:'שרים ולומדים',faq:'שאלות נפוצות',free:'דפים חינמיים'})[(location.hash||'').slice(1)]||'דף הבית',p_dev:(matchMedia('(display-mode: standalone)').matches||navigator.standalone)?'מהאפליקציה':(/Mobi|Android|iPhone/i.test(navigator.userAgent)?'מהטלפון':'מהמחשב')}).then(()=>{},()=>{})}else if(n<10)setTimeout(()=>go(n+1),500)};go(0)}catch(e){}},1500));
 </script>
 <script>
 /* friendly share button: native share sheet on phones/app, copy link elsewhere */
