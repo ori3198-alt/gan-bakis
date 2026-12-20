@@ -18,7 +18,7 @@
 <meta property="og:description" content="ערכות פעילות מעוצבות לגננות ולהורים, ודפי צביעה ומשחקים חינם להורדה. מורידים, מדפיסים, מפעילים.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
-<meta property="og:image" content="https://keshetbagan.online/img/hero.jpg">
+<meta property="og:image" content="https://keshetbagan.online/img/og.jpg?v=1"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="קשת בגן – ערכות פעילות לגן"><meta name="twitter:image" content="https://keshetbagan.online/img/og.jpg?v=1">
 <meta property="og:url" content="https://keshetbagan.online/">
 <meta property="og:site_name" content="קשת בגן">
 <meta name="twitter:card" content="summary_large_image">
@@ -1269,6 +1269,26 @@ header nav a.navsong{background:#efe4fb;border-radius:999px;padding-inline:12px}
 .wc.p .wimg{animation-delay:-2s}
 @media(max-width:640px){.wc .wimg{height:96px;max-width:150px}}
 </style>
+<style>
+#vbw{display:none;position:sticky;top:var(--hh,74px);z-index:19;height:56px;padding:0 14px;pointer-events:none;max-width:1200px;margin:0 auto}
+body:not([data-view="home"]) #vbw{display:block}
+#vback{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid #f0dcc0;color:#5a4632;font:700 15px inherit;font-family:inherit;padding:8px 16px 8px 14px;border-radius:999px;box-shadow:0 4px 14px #6b553a26;cursor:pointer;margin-top:8px;transition:transform .2s}
+#vback:hover{transform:translateX(3px)}
+#vback .ar{font-size:18px;line-height:1}
+body.chat-open #vback,body.a11y-open #vback{display:none!important}
+#pdfv{position:fixed;inset:0;z-index:300;background:#efe6d8;display:none;flex-direction:column}
+#pdfv.on{display:flex}
+#pdfv .pvh{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;background:#fffaf3;box-shadow:0 2px 12px #6b553a22}
+#pdfv .pvh b{flex:1;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+#pdfv .pvb{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:10px 16px;font:700 15px inherit;font-family:inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
+#pdfv .pvback{background:#5a4632;color:#fff}
+#pdfv .pvdl{background:#f39a5b;color:#fff}
+#pdfv .pvpr{background:#fff;color:#5a4632;border:2px solid #f0dcc0}
+#pdfv .pvs{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:16px 10px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:14px}
+#pdfv canvas{background:#fff;box-shadow:0 4px 16px #6b553a33;border-radius:6px;max-width:100%;height:auto}
+#pdfv .pvload{margin:auto;color:#7a6550;font-weight:700}
+@media(max-width:640px){#pdfv .pvb{padding:9px 12px;font-size:14px}#pdfv .pvpr{display:none}#pdfv .pvh b{font-size:14px}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="paper" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.2" result="b"/><feSpecularLighting in="b" surfaceScale="1.6" specularConstant=".45" specularExponent="10" lighting-color="#fff" result="sp"><fePointLight x="-30" y="-50" z="70"/></feSpecularLighting><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feComposite in="SourceGraphic" in2="sp2" operator="arithmetic" k1="0" k2="1" k3=".35" k4="0" result="lit"/><feDropShadow in="lit" dx="0" dy=".6" stdDeviation=".7" flood-color="#3a2a10" flood-opacity=".16"/></filter><filter id="clay" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="b"/><feSpecularLighting in="b" surfaceScale="3.5" specularConstant=".75" specularExponent="16" lighting-color="#fff" result="sp"><fePointLight x="-40" y="-60" z="90"/></feSpecularLighting><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feOffset in="SourceAlpha" dx="0" dy="-2.5" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="edge"/><feFlood flood-color="#000" flood-opacity=".18"/><feComposite in2="edge" operator="in" result="sh"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sh"/></feMerge><feComposite in2="sp2" operator="arithmetic" k1="0" k2="1" k3=".5" k4="0"/><feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#3a2a10" flood-opacity=".22"/></filter></defs></svg>
@@ -1293,6 +1313,7 @@ header nav a.navsong{background:#efe4fb;border-radius:999px;padding-inline:12px}
     </div>
   </div>
 </header>
+<div id="vbw"><button id="vback" type="button" aria-label="חזרה לעמוד הקודם"><span class="ar" aria-hidden="true">→</span>חזרה</button></div>
 
 <section class="hero" id="top" aria-label="פתיחה" data-page="home">
   <div class="bg" aria-hidden="true"></div>
@@ -2328,8 +2349,8 @@ function showView(v,h,keep){const changed=v!==curView;curView=v;document.body.da
  dispatchEvent(new Event('resize'));
  const id=(h||'').replace(/^#/,''),el=id&&id!=='top'&&!VIEWS.includes(id)?document.getElementById(id):null;
  if(!keep)requestAnimationFrame(()=>{if(el)el.scrollIntoView({behavior:changed?'auto':'smooth'});else scrollTo({top:0,behavior:changed?'auto':'smooth'});onScroll()})}
-function goHash(h,keep){if(location.hash!==h&&!(h==='#top'&&!location.hash))history.pushState(null,'',h);showView(viewOf(h),h,keep)}
-addEventListener('popstate',()=>showView(viewOf(location.hash),location.hash));
+function goHash(h,keep){if(location.hash!==h&&!(h==='#top'&&!location.hash)){history.pushState(null,'',h);window.kbDepth=(window.kbDepth||0)+1}showView(viewOf(h),h,keep)}
+addEventListener('popstate',()=>{window.kbDepth=Math.max(0,(window.kbDepth||0)-1);if(window.kbPdfOpen)return;showView(viewOf(location.hash),location.hash)});
 addEventListener('hashchange',()=>showView(viewOf(location.hash),location.hash));
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||a.hasAttribute('data-fa'))return;const h=a.getAttribute('href');if(h.length<2)return;if(h===location.hash||(h==='#top'&&!location.hash)){e.preventDefault();showView(viewOf(h),h)}});
 showView(viewOf(location.hash),location.hash);
@@ -2547,6 +2568,35 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-shar
  const mark=on=>{try{on?localStorage.setItem('kb-owner','1'):localStorage.removeItem('kb-owner')}catch(e){}};
  if(/[?&]owner=keshet\b/.test(location.search)){mark(true);sessionStorage.setItem('kb-v',1);history.replaceState(null,'',location.pathname+location.hash);addEventListener('load',()=>setTimeout(()=>T('✓ המכשיר הזה סומן כשלך: הכניסות ממנו לא ישלחו התראות'),600))}
  let n=0,t0=0;const lg=document.querySelector('header .logo');if(lg)lg.addEventListener('click',()=>{const now=Date.now();if(now-t0>2500)n=0;t0=now;if(++n>=5){n=0;const on=!localStorage.getItem('kb-owner');mark(on);T(on?'✓ המכשיר הזה סומן כשלך: הכניסות ממנו לא ישלחו התראות':'המכשיר הזה כבר לא מסומן כשלך')}});
+})();
+</script>
+<div id="pdfv" role="dialog" aria-modal="true" aria-label="צפייה בדף"><div class="pvh"><button type="button" class="pvb pvback"><span aria-hidden="true">→</span> חזרה</button><b></b><button type="button" class="pvb pvpr">🖨️ הדפסה</button><a class="pvb pvdl" download>⬇ הורדה</a></div><div class="pvs"></div></div>
+<script>
+(()=>{
+const vb=document.getElementById('vback'),hd=document.querySelector('header');
+const setH=()=>{if(hd)document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px')};
+setH();addEventListener('resize',setH);
+vb.addEventListener('click',()=>{if((window.kbDepth||0)>0)history.back();else{history.pushState(null,'','#top');dispatchEvent(new PopStateEvent('popstate'));window.kbDepth=0}});
+// worksheet viewer
+const V=document.getElementById('pdfv'),S=V.querySelector('.pvs'),T=V.querySelector('b'),DL=V.querySelector('.pvdl');
+let lib,job=0,url='';
+const load=()=>lib||(lib=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='js/pdfjs/pdf.min.js';sc.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc='js/pdfjs/pdf.worker.min.js';ok(pdfjsLib)};sc.onerror=no;document.head.appendChild(sc)}));
+const close=()=>{if(!window.kbPdfOpen)return;window.kbPdfOpen=false;V.classList.remove('on');document.documentElement.style.overflow='';S.innerHTML='';job++};
+async function open(u,title){url=u;window.kbPdfOpen=true;V.classList.add('on');document.documentElement.style.overflow='hidden';T.textContent=title||'דף עבודה';DL.href=u;DL.setAttribute('download',u.split('/').pop());S.innerHTML='<div class="pvload">טוען את הדף…</div>';history.pushState({kbpdf:1},'',location.href);
+ const my=++job;
+ try{const L=await load();const doc=await L.getDocument(u).promise;if(my!==job)return;S.innerHTML='';
+  const w=Math.min(S.clientWidth-20,900),dpr=Math.min(window.devicePixelRatio||1,2);
+  for(let i=1;i<=doc.numPages;i++){if(my!==job)return;const pg=await doc.getPage(i),v0=pg.getViewport({scale:1}),sc=w/v0.width,vp=pg.getViewport({scale:sc*dpr});
+   const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;c.style.width=(vp.width/dpr)+'px';c.setAttribute('aria-label','עמוד '+i);S.appendChild(c);
+   await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise}
+ }catch(e){if(my===job)S.innerHTML='<div class="pvload">לא הצלחנו להציג את הדף כאן. אפשר ללחוץ על ״הורדה״ למעלה.</div>'}}
+V.querySelector('.pvback').addEventListener('click',()=>history.back());
+addEventListener('popstate',()=>{if(window.kbPdfOpen)close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&window.kbPdfOpen)history.back()});
+V.querySelector('.pvpr').addEventListener('click',()=>{const f=document.createElement('iframe');f.style.cssText='position:fixed;width:0;height:0;border:0';f.src=url;f.onload=()=>{try{f.contentWindow.print()}catch(e){window.open(url,'_blank')}setTimeout(()=>f.remove(),60000)};document.body.appendChild(f)});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href$=".pdf"]');if(!a||a.closest('#pdfv')||e.ctrlKey||e.metaKey)return;const h=a.getAttribute('href');if(!/^free\//.test(h))return;e.preventDefault();
+ const row=a.closest('.li,.dlrow');const t=row&&(row.querySelector('b,span')||{}).textContent;open(h,t&&t.trim())});
+window.kbOpenPdf=open;
 })();
 </script>
 </body>

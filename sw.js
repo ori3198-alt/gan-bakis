@@ -1,5 +1,5 @@
 // קשת בגן – service worker: עובד גם בלי אינטרנט לדפים שכבר נטענו
-const V='kb-v9';
+const V='kb-v10';
 const CORE=['./','./index.html','./privacy.html','./terms.html','./manifest.webmanifest','./img/icons/icon-192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
