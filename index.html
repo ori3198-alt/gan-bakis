@@ -1106,6 +1106,29 @@ html.a-na .mqr{animation:none!important}
 #vmod .vmeta span{color:var(--soft);font-size:14px}
 #vmod .vx{position:absolute;top:10px;left:10px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:#fffe;cursor:pointer;font-size:18px}
 @media (max-width:900px){.cperks{grid-template-columns:repeat(2,1fr);gap:10px}.cperks div{padding:12px}.cperks span{width:40px;height:40px;font-size:20px}.club .plan.top{transform:none}.cfh{flex-direction:column;text-align:center;gap:14px}.cup{width:86px;height:86px;font-size:44px}.cfg{grid-template-columns:1fr}}
+
+/* ===== kit page (what's inside) ===== */
+#pvw .in{max-width:860px;padding:22px 20px 0;border-radius:28px}
+#pvw .pvx{position:sticky;top:10px;display:block;margin:-10px auto -34px -8px;z-index:4;width:44px;height:44px;box-shadow:0 2px 10px #0003;color:#3b3127}
+.kph{display:flex;gap:18px;min-width:0;align-items:center;background:var(--kb);border-radius:22px;padding:16px;margin:0 0 18px}
+#pvw .kpcov{width:130px!important;height:130px;border-radius:16px;object-fit:cover;box-shadow:0 6px 16px #3a4a2a26;flex:none;-webkit-user-drag:none}
+.kph h3{margin:0 0 4px;font-size:1.7rem;font-weight:800;color:#23432a;padding-inline-end:40px}.kpsub{margin:0 0 8px;opacity:.8}
+.kpchips{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.kpchips li{background:#fff;border-radius:99px;padding:5px 11px;font-size:.88rem;font-weight:700;color:#3b3127}
+.kpt{font-size:1.25rem;margin:6px 0 6px;color:#23432a}.kpin{margin:0 0 12px!important;opacity:.85!important;font-size:.95rem!important}
+.kpg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:22px}
+.kpc{background:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 4px 14px #6b553a14}
+.kpc h4{display:flex;gap:8px;align-items:center;margin:0 0 8px;font-size:1.05rem}
+.kpc ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}.kpc li{display:flex;gap:8px;align-items:flex-start;line-height:1.45}
+.kpc .ck{flex:none;width:22px;height:22px;border-radius:50%;background:#e3f1d3;color:#23772f;display:grid;place-items:center;font-size:13px;font-weight:900;margin-top:1px}
+.kpc b{font-weight:700}.kpc ol{margin:4px 0 0;padding-inline-start:20px;font-size:.92rem;color:#5b4d40}.kpc ol li{display:list-item}
+.kp-ses{border-top:5px solid #f39a5b}.kp-game{border-top:5px solid #5bb5e6}.kp-sheet{border-top:5px solid #f6c445}.kp-ext{border-top:5px solid #b48ae0}.kp-oth{border-top:5px solid #6cbf6a}
+#pvw figure{margin:0;position:relative}#pvw figure img{display:block;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;pointer-events:none}
+#pvw figcaption{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);background:#fff;border-radius:99px;padding:7px 14px;font-weight:800;font-size:.85rem;box-shadow:0 4px 12px #0002;white-space:nowrap;color:#3b3127}
+.kpbuy{position:sticky;bottom:0;margin:20px -20px 0;border-radius:0 0 28px 28px;background:#fffdf8;border-top:1.5px solid #efe2cf;padding:12px 20px calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:2}
+.kpbuy .kpp{font-size:1.6rem;font-weight:800;color:#23432a}.kpbuy s{margin-inline-start:6px;opacity:.55}.kpbuy small{display:block;font-size:.8rem;opacity:.7}
+.kpadd{min-height:48px;border:0;border-radius:99px;padding:0 26px;background:linear-gradient(#3aa043,#23772f);color:#fff;font:inherit;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 4px 0 #1b5e24}
+.kpadd:focus-visible,#pvw .pvx:focus-visible{outline:3px solid #1a2f6e;outline-offset:3px}
+@media(max-width:600px){#pvw{padding:0}#pvw .in{border-radius:0;min-height:100%;padding:16px 14px 0}.kph{flex-direction:column;text-align:center}.kph h3{padding:0}.kpchips{justify-content:center}#pvw .kpcov{width:150px!important;height:150px}.kpbuy{margin:20px -14px 0;padding-inline:14px}}
 </style>
 <style>
 /* coffee strip list */
@@ -1588,7 +1611,7 @@ header nav a.navtip,header nav a.navsong{background:none}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="paper" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.2" result="b"/><feSpecularLighting in="b" surfaceScale="1.6" specularConstant=".45" specularExponent="10" lighting-color="#fff" result="sp"><fePointLight x="-30" y="-50" z="70"/></feSpecularLighting><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feComposite in="SourceGraphic" in2="sp2" operator="arithmetic" k1="0" k2="1" k3=".35" k4="0" result="lit"/><feDropShadow in="lit" dx="0" dy=".6" stdDeviation=".7" flood-color="#3a2a10" flood-opacity=".16"/></filter><filter id="clay" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="b"/><feSpecularLighting in="b" surfaceScale="3.5" specularConstant=".75" specularExponent="16" lighting-color="#fff" result="sp"><fePointLight x="-40" y="-60" z="90"/></feSpecularLighting><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feOffset in="SourceAlpha" dx="0" dy="-2.5" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="edge"/><feFlood flood-color="#000" flood-opacity=".18"/><feComposite in2="edge" operator="in" result="sh"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sh"/></feMerge><feComposite in2="sp2" operator="arithmetic" k1="0" k2="1" k3=".5" k4="0"/><feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#3a2a10" flood-opacity=".22"/></filter></defs></svg>
-<div id="pvw" hidden role="dialog" aria-modal="true" aria-label="הצצה לדוגמה"><div class="in"><button type="button" class="pvx" aria-label="סגירה">✕</button><h3></h3><p>עמודים לדוגמה מתוך הערכה. בערכה המלאה יש עוד מפגשים, משחקים, תעודה ודפי עבודה.</p><div class="pvs"></div></div></div>
+<div id="pvw" hidden role="dialog" aria-modal="true" aria-labelledby="kpT"><div class="in"><button type="button" class="pvx" aria-label="סגירה">✕</button><div class="kp"></div></div></div>
 
 
 <div class="ann">חדש באתר: ערכת ט״ו בשבט מוכנה להורדה</div>
@@ -2126,7 +2149,7 @@ const soon={'יצירה':'בקרוב! ערכות יצירה עם כל החומר
 let srt='';
 const drawG=()=>{const list=kits.map((k,i)=>({k,i})).sort((a,b)=>srt==='lo'?a.k.p-b.k.p||(a.k.o??a.i)-(b.k.o??b.i):srt==='hi'?b.k.p-a.k.p||(a.k.o??a.i)-(b.k.o??b.i):(a.k.o??a.i)-(b.k.o??b.i)).filter(({k})=>cur==='הכול'||k.tags.includes(cur));
  G.innerHTML=list.length?list.map(({k,i})=>`<article class="kit"><div class="pic" style="background:${k.bg};aspect-ratio:${ar(k)}"><span class="tag${k.hot?'':' ctag'}" style="${k.hot?'':'background:'+C.sage}">${k.hot||k.tags[0]}</span>${pic(k)}<button type="button" class="fav${favs.has(i)?' on':''}" data-fav="${i}" aria-label="שמירה למועדפים: ${k.t}">♥</button></div>
- <div class="body"><h3>${k.t}</h3><div class="meta">${k.pages} עמודים · <span style="white-space:nowrap">${k.age=='לצוות'?'לצוות הגן':'גילאי '+k.age}</span></div>${k.pv?`<button type="button" class="peek" data-pv="${i}">👀 הצצה לדוגמה</button>`:''}
+ <div class="body"><h3>${k.t}</h3><div class="meta">${k.pages} עמודים · <span style="white-space:nowrap">${k.age=='לצוות'?'לצוות הגן':'גילאי '+k.age}</span></div><button type="button" class="peek" data-pv="${i}">📋 מה בערכה?${k.pv?' · הצצה':''}</button>
  <div class="row"><span class="price">₪${k.p}${k.old?`<s>₪${k.old}</s>`:''}</span>
  <button type="button" class="addb${cart.has(i)?' in':''}" data-i="${i}" aria-label="${cart.has(i)?'הסרה מהסל':'הוספה לסל'}: ${k.t}">${cart.has(i)?check:plus}</button></div></div></article>`).join(''):`<p class="empty">${soon[cur]||'אין עדיין ערכות בקטגוריה הזו.'}</p>`;
  G.scrollTo({left:0})};
@@ -2352,10 +2375,35 @@ F.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.da
 CT.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick(b.dataset.c);goHash('#kits')});
 G.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)toggle(+b.dataset.i)});
 const PV=$('pvw');
-G.addEventListener('click',e=>{const b=e.target.closest('button[data-pv]');if(!b)return;const k=kits[+b.dataset.pv];
- PV.querySelector('h3').textContent='הצצה לערכה: '+k.t;
- PV.querySelector('.pvs').innerHTML=Array.from({length:k.pv},(_,n)=>`<img src="img/previews/${k.img||k.ga}-${n+1}.jpg?v=1" alt="עמוד לדוגמה ${n+1} מתוך ${k.t}" loading="lazy">`).join('');
- PV.hidden=false;document.body.style.overflow='hidden'});
+const kpTop=(t,ch)=>{const o=[],L=/[א-ת]/;let d=0,q=0,c='';for(let n=0;n<t.length;n++){const x=t[n];if(x==='(')d++;if(x===')')d--;if((x==='״'||x==='"')&&!(L.test(t[n-1]||'')&&L.test(t[n+1]||'')&&!L.test(t[n+2]||'')))q^=1;if(x===ch&&!d&&!q){o.push(c);c=''}else c+=x}o.push(c);return o.map(v=>v.trim()).filter(Boolean)};
+const kpParse=d=>{const G={ses:[],game:[],ext:[],sheet:[],oth:[]},intro=[];let fmt=false;
+ const cls=(t,h)=>/מפגש/.test(t)?'ses':/^(\d+\s)?(משחק|בינגו)|למשחק זיכרון/.test(t)?'game':h==='ext'||/תעוד|נספח/.test(t)?'ext':/^דפ(י|ף) /.test(t)?'sheet':'oth';
+ for(const sen of kpTop(d,'.')){if(/^בצבע|^בשחור/.test(sen)){fmt=true;continue}
+  let head=null,body=sen;const ci=sen.indexOf(':');if(ci>0&&!/[(״"]/.test(sen.slice(0,ci))){head=sen.slice(0,ci).trim();body=sen.slice(ci+1)}
+  let mode=null;if(head&&/נספחים/.test(head)){mode='ext';head=null}
+  const parts=[];for(let p of kpTop(body,',')){const m=p.match(/^(.*\S)\s+ונספחים$/);if(m){parts.push([m[1],mode]);mode='ext';continue}
+   const mm=p.match(/^(.*\S)\s+ונספחים:\s*(.*)$/);if(mm){parts.push([mm[1],mode]);mode='ext';parts.push([mm[2],mode]);continue}parts.push([p,mode])}
+  if(parts.length){const [l,md]=parts.pop();const m=l.match(/^([^()]*?\S|.*\))\s+ו(?=[מדתפשכה])(\S[^()]*)$/);if(m)parts.push([m[1],md],[m[2],md]);else parts.push([l,md])}
+  if(head)intro.push(head);
+  for(let [p,md] of parts){p=p.replace(/^ו(?=[דתפלמכשנה])/,'').replace(/\s+:/,':');const pm=p.match(/^(.*?)\s*\((.*)\)\s*(.*)$/);const it=pm?{t:(pm[1]+' '+pm[3]).trim().replace(/\s+:/,':'),sub:kpTop(pm[2],',')}:{t:p};
+   if(it.sub&&it.sub.length){const l=it.sub.pop(),m=l.match(/^(.+?)\s+ו(\S.*)$/);if(m&&/מפגש/.test(it.t))it.sub.push(m[1],m[2]);else it.sub.push(l)}
+   G[cls(it.t,md)].push(it)}}
+ return {G,intro,fmt}};
+const kpIc={ses:['🗓️','המפגשים'],game:['🎲','משחקים'],ext:['✂️','נספחים ויצירה'],sheet:['✏️','דפי עבודה'],oth:['📦','בערכה']};
+const kpOpen=i=>{const k=kits[i],{G:g,intro,fmt}=kpParse(k.d||''),age=k.age=='לצוות'?'לצוות הגן':'גילאי '+k.age;
+ const li=it=>`<li><span class="ck" aria-hidden="true">✓</span><div><b>${it.t}</b>${it.sub?`<ol>${it.sub.map(x=>`<li>${x}</li>`).join('')}</ol>`:''}</div></li>`;
+ const cards=['ses','game','sheet','ext','oth'].filter(c=>g[c].length).map(c=>`<section class="kpc kp-${c}"><h4><span aria-hidden="true">${kpIc[c][0]}</span>${c==='oth'&&!g.ses.length&&!g.game.length?'מה תקבלו':kpIc[c][1]}</h4><ul>${g[c].map(li).join('')}</ul></section>`).join('');
+ const pv=k.pv?Array.from({length:k.pv},(_,n)=>`<figure><img src="img/previews/p/${k.img||k.ga}-${n+1}.jpg?v=1" alt="עמוד לדוגמה ${n+1} מתוך ${k.t}, חלקו מוסתר" loading="lazy" draggable="false"><figcaption>🔒 שאר העמוד נפתח בערכה המלאה</figcaption></figure>`).join(''):'';
+ PV.querySelector('.kp').innerHTML=`<div class="kph" style="--kb:${k.bg}">${k.img?`<img class="kpcov" src="img/kits/${k.img}.jpg?v=19" alt="" draggable="false">`:''}<div><h3 id="kpT">${k.t}</h3>${k.sub?`<p class="kpsub">${k.sub}</p>`:''}
+  <ul class="kpchips"><li>📄 ${k.pages} עמודים</li><li>👧 ${age}</li><li>🖨️ PDF להדפסה מיידית</li>${fmt?'<li>🎨 בצבע ובשחור-לבן</li>':''}</ul></div></div>
+  <h4 class="kpt">מה יש בערכה?</h4>${intro.length?`<p class="kpin">${intro.join(' · ')}</p>`:''}<div class="kpg">${cards}</div>
+  ${pv?`<h4 class="kpt">הצצה לעמודים מתוך הערכה</h4><p class="kpin">כך נראים העמודים. כדי לשמור על התוכן, חלק מכל עמוד מוסתר בתצוגה.</p><div class="pvs">${pv}</div>`:''}
+  <div class="kpbuy"><div><span class="kpp">₪${k.p}</span>${k.old?`<s>₪${k.old}</s>`:''}<small>קובץ PDF להורדה מיד אחרי התשלום</small></div><button type="button" class="kpadd" data-kpadd="${i}">${cart.has(i)?'✓ בסל – מעבר לסל':'הוספה לסל'}</button></div>`;
+ PV.hidden=false;document.body.style.overflow='hidden';PV.scrollTop=0;PV.querySelector('.pvx').focus()};
+G.addEventListener('click',e=>{const b=e.target.closest('button[data-pv]');if(!b)return;kpOpen(+b.dataset.pv)});
+PV.addEventListener('click',e=>{const a=e.target.closest('[data-kpadd]');if(!a)return;const i=+a.dataset.kpadd;if(cart.has(i)){closePV();openCart();return}toggle(i);a.textContent='✓ בסל – מעבר לסל'});
+PV.addEventListener('contextmenu',e=>{if(e.target.tagName==='IMG')e.preventDefault()});
+window.kbKitPage=kpOpen;
 const closePV=()=>{PV.hidden=true;document.body.style.overflow=''};
 PV.addEventListener('click',e=>{if(e.target===PV||e.target.closest('.pvx'))closePV()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!PV.hidden)closePV()});
