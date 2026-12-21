@@ -1500,6 +1500,7 @@ header nav a.navtip,header nav a.navsong{background:none}
 @media(max-width:900px){.carg{grid-template-columns:repeat(6,1fr)}.carg img:nth-child(n+6){display:none}}
 </style>
 <style>
+.mmg2 .madm{background:linear-gradient(135deg,#24408f,#3a5fc4)!important;color:#fff!important;grid-column:1/-1}.mmg2 .madm[hidden]{display:none!important}
 /* ===== personal area v4 (owner's design) ===== */
 .acct{--ag:#23772f;--acr:#fff9f1}
 .acct .dh{background:transparent;border-bottom:0!important;position:relative;z-index:3;padding-top:22px!important}
@@ -1509,9 +1510,9 @@ header nav a.navtip,header nav a.navsong{background:none}
 .acct .dh h2::after{content:"";position:absolute;left:-30px;top:-10px;width:28px;height:28px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cg stroke='%23f9c22e' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M6 16 2 6M14 13l2-11M20 18l8-6'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
 .acct .dh .x{background:#fff!important;border:0!important;box-shadow:0 4px 14px #6b553a26;width:52px;height:52px}
 .acct .db{background:#fdf5ec!important;padding-top:0!important}
-.ahero{position:relative;height:250px;margin:-78px -20px 8px;z-index:0}
-.ahero .aart{position:absolute;left:0;bottom:0;height:250px;width:auto;pointer-events:none}
-.abub{position:absolute;right:14px;top:96px;width:58%;padding:16px 16px 14px;border-radius:60px;background:#fff;box-shadow:0 14px 28px #f9c84640,0 2px 0 #f6e7cf;text-align:center;z-index:1}
+.ahero{position:relative;height:250px;margin:-6px -20px 8px;z-index:0}
+.ahero .aart{position:absolute;left:0;bottom:0;height:245px;width:auto;pointer-events:none}
+.abub{position:absolute;right:14px;top:26px;width:58%;padding:16px 16px 14px;border-radius:60px;background:#fff;box-shadow:0 14px 28px #f9c84640,0 2px 0 #f6e7cf;text-align:center;z-index:1}
 .abub b{display:block;font-size:23px;font-weight:800;color:#1a2f6e;line-height:1.2}
 .abub small{display:block;font-size:16px;color:#2b241c;margin-top:4px}
 .abub .rchip{display:inline-block;margin-top:6px;background:#e8f4dd;color:var(--ag);border-radius:999px;padding:3px 14px;font-size:14px;font-weight:700}
@@ -1973,7 +1974,7 @@ header nav a.navtip,header nav a.navsong{background:none}
 <div id="mmenu" role="dialog" aria-modal="true" aria-labelledby="mmH" hidden>
   <div class="mmh"><h2 id="mmH">לאן הולכים?</h2><button type="button" class="mmx" aria-label="סגירת התפריט">✕</button></div>
   <button type="button" class="mms" data-mmsrch><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>חיפוש באתר: ערכות, דפים ונושאים</button>
-  <nav class="mmg mmg2" aria-label="כל האזורים"><a href="#kits"><span aria-hidden="true">🎨</span>ערכות נושא</a><a href="#freebies"><span aria-hidden="true">🎁</span>דפים חינמיים</a><a href="#tip"><span aria-hidden="true">💡</span>רעיון שבועי</a><a href="#songs"><span aria-hidden="true">🎵</span>שרים ולומדים</a><a href="#coffee"><span aria-hidden="true">☕</span>הפסקת קפה</a><a href="#year"><span aria-hidden="true">🗓️</span>לוח השנה</a><a href="#story"><span aria-hidden="true">🎒</span>טיול בערכות</a><a href="#club"><span aria-hidden="true">⭐</span>המועדון</a><a href="#about"><span aria-hidden="true">👩‍🏫</span>עליי</a><a href="#faq"><span aria-hidden="true">❓</span>שאלות נפוצות</a></nav>
+  <nav class="mmg mmg2" aria-label="כל האזורים"><a href="admin.html" class="madm" hidden><span aria-hidden="true">🛠️</span>ממשק מנהל</a><a href="#kits"><span aria-hidden="true">🎨</span>ערכות נושא</a><a href="#freebies"><span aria-hidden="true">🎁</span>דפים חינמיים</a><a href="#tip"><span aria-hidden="true">💡</span>רעיון שבועי</a><a href="#songs"><span aria-hidden="true">🎵</span>שרים ולומדים</a><a href="#coffee"><span aria-hidden="true">☕</span>הפסקת קפה</a><a href="#year"><span aria-hidden="true">🗓️</span>לוח השנה</a><a href="#story"><span aria-hidden="true">🎒</span>טיול בערכות</a><a href="#club"><span aria-hidden="true">⭐</span>המועדון</a><a href="#about"><span aria-hidden="true">👩‍🏫</span>עליי</a><a href="#faq"><span aria-hidden="true">❓</span>שאלות נפוצות</a></nav>
   <p class="mmf"><a href="terms.html">תקנון</a> · <a href="privacy.html">פרטיות</a> · <a href="accessibility.html">נגישות</a></p>
 </div>
 <nav class="mnav" aria-label="ניווט מהיר">
@@ -2236,7 +2237,7 @@ const drawAcct=(ra)=>{if(!ra&&window.kbAuth&&kbAuth.enabled)return drawRemote();
  tab(ld('kb-atab','home'));
  drawPts(ra);
  $('amkt2').onchange=async e=>{const on=e.target.checked;if(ra){try{await kbAuth.setMarketing(on)}catch(x){e.target.checked=!on;say('לא הצלחנו לשמור, נסו שוב');return}}else{const x=ld(AK,{});x.mkt=on?new Date().toISOString():null;sv(AK,x)}say(on?'נרשמת לעדכונים 💛':'הוסרת מרשימת העדכונים')};
- if(ra){$('aout').textContent='התנתקות';$('aout').onclick=async()=>{await kbAuth.signOut();drawAcct()};if(ra.admin){try{localStorage.setItem('kb-owner','1')}catch(e){}{const st=B.querySelector('[data-s="set"]');if(st)st.insertAdjacentHTML('afterbegin','<a class="admq" href="admin.html"><span aria-hidden="true">🛠️</span><div><b>ממשק מנהל</b><small>לקוחות, דיוור, קופונים ואסמכתאות</small></div><i aria-hidden="true">←</i></a>')}const f=B.querySelector('.asec');if(f)f.insertAdjacentHTML('afterbegin','<a class="admq" href="admin.html"><span aria-hidden="true">🛠️</span><div><b>ממשק מנהל</b><small>לקוחות, דיוור, קופונים ואסמכתאות</small></div><i aria-hidden="true">←</i></a>')}}
+ if(ra){$('aout').textContent='התנתקות';$('aout').onclick=async()=>{try{localStorage.removeItem('kb-admin')}catch(e){}window.kbAdm&&kbAdm();await kbAuth.signOut();drawAcct()};if(ra.admin){try{localStorage.setItem('kb-owner','1');localStorage.setItem('kb-admin','1')}catch(e){}window.kbAdm&&kbAdm();{const st=B.querySelector('[data-s="set"]');if(st)st.insertAdjacentHTML('afterbegin','<a class="admq" href="admin.html"><span aria-hidden="true">🛠️</span><div><b>ממשק מנהל</b><small>לקוחות, דיוור, קופונים ואסמכתאות</small></div><i aria-hidden="true">←</i></a>')}const f=B.querySelector('.asec');if(f)f.insertAdjacentHTML('afterbegin','<a class="admq" href="admin.html"><span aria-hidden="true">🛠️</span><div><b>ממשק מנהל</b><small>לקוחות, דיוור, קופונים ואסמכתאות</small></div><i aria-hidden="true">←</i></a>')}}
  if(!ra)$('aout').onclick=()=>{try{localStorage.removeItem(AK)}catch(e){}drawAcct()};
  const delB=$('adel');if(delB){if(!ra)delB.remove();else delB.onclick=async()=>{if(!confirm('למחוק את החשבון? המועדפים, הנקודות וההיסטוריה יימחקו ולא יהיה אפשר לשחזר אותם.'))return;if(!confirm('בטוח? זו פעולה סופית.'))return;const {error}=await kbAuth.sb.rpc('delete_my_account');if(error){alert('המחיקה לא הצליחה, נסו שוב או כתבו לנו');return}await kbAuth.signOut();say('החשבון נמחק. תודה שהיית איתנו 💛');drawAcct()}}};
 
@@ -2299,6 +2300,7 @@ const drawRemote=async()=>{const B=$('abody');B.innerHTML='<p class="empty">רג
    try{await kbAuth.saveProfile({name:n,role:$('ar').value,terms:true,marketing:$('amkt').checked});window.kbNeedTerms=false;say(`היי ${n}, ברוכים הבאים 💛`);drawRemote()}catch(x){$('aerr').textContent='לא הצלחנו לשמור, נסו שוב'}};
   return}
  if(pr.is_admin||pr.quiet)try{localStorage.setItem('kb-owner','1')}catch(e){}
+ try{if(pr.is_admin)localStorage.setItem('kb-admin','1');else localStorage.removeItem('kb-admin')}catch(e){}window.kbAdm&&kbAdm();
  drawAcct({n:pr.name||'',r:pr.role,mkt:pr.marketing_at,admin:pr.is_admin});
  if(ld('kb-free-pending',0)){localStorage.removeItem('kb-free-pending');if([...cart].some(isF)){closeAcct();openCart();$('cmsg').textContent='מחוברת ✓ עכשיו לוחצים "קבלת הקבצים בחינם" 🎁'}}};
 if(window.kbAuth)kbAuth.onChange(()=>{if(document.body.classList.contains('acct-open'))drawAcct()});
@@ -2946,5 +2948,6 @@ const sync=()=>{const on=m.querySelector('.nmd a.on');b.classList.toggle('on',!!
  const ac=document.body.classList.contains('acct-open'),mb=document.querySelector('[data-macct]');if(mo)document.querySelectorAll('.mnav a').forEach(a=>a.removeAttribute('aria-current'));if(ac)document.querySelectorAll('.mnav a').forEach(a=>a.removeAttribute('aria-current'));if(mb){ac?mb.setAttribute('aria-current','page'):mb.removeAttribute('aria-current')}};
  new MutationObserver(upd).observe(document.body,{attributes:true,attributeFilter:['data-view','class']});new MutationObserver(upd).observe(document.getElementById('mmenu'),{attributes:true,attributeFilter:['hidden']});addEventListener('hashchange',upd);upd()})();
 </script>
+<script>window.kbAdm=()=>{let on=false;try{on=localStorage.getItem('kb-admin')==='1'}catch(e){}document.querySelectorAll('.madm').forEach(x=>x.hidden=!on)};kbAdm();</script>
 </body>
 </html>
