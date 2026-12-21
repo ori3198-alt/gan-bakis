@@ -2147,14 +2147,14 @@ const drawF=()=>{F.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${
  CT.innerHTML=cats.map((c,i)=>`<button type="button" class="cat" style="animation-delay:${.4+i*.07}s" aria-pressed="${c===cur}" data-c="${c}"><svg viewBox="0 0 24 24">${catIc[c]}</svg>${c}</button>`).join('')};
 const soon={'יצירה':'בקרוב! ערכות יצירה עם כל החומרים בפנים – למשל ערכה להכנת חנוכייה וסביבון.','משחקים':'בקרוב! משחקים מעוצבים לגן יעלו לכאן.'};
 let srt='';
-const drawG=()=>{const list=kits.map((k,i)=>({k,i})).sort((a,b)=>srt==='lo'?a.k.p-b.k.p||(a.k.o??a.i)-(b.k.o??b.i):srt==='hi'?b.k.p-a.k.p||(a.k.o??a.i)-(b.k.o??b.i):(a.k.o??a.i)-(b.k.o??b.i)).filter(({k})=>cur==='הכול'||k.tags.includes(cur));
+const drawG=(keep)=>{const sl=G.scrollLeft;const list=kits.map((k,i)=>({k,i})).sort((a,b)=>srt==='lo'?a.k.p-b.k.p||(a.k.o??a.i)-(b.k.o??b.i):srt==='hi'?b.k.p-a.k.p||(a.k.o??a.i)-(b.k.o??b.i):(a.k.o??a.i)-(b.k.o??b.i)).filter(({k})=>cur==='הכול'||k.tags.includes(cur));
  G.innerHTML=list.length?list.map(({k,i})=>`<article class="kit"><div class="pic" style="background:${k.bg};aspect-ratio:${ar(k)}"><span class="tag${k.hot?'':' ctag'}" style="${k.hot?'':'background:'+C.sage}">${k.hot||k.tags[0]}</span>${pic(k)}<button type="button" class="fav${favs.has(i)?' on':''}" data-fav="${i}" aria-label="שמירה למועדפים: ${k.t}">♥</button></div>
  <div class="body"><h3>${k.t}</h3><div class="meta">${k.pages} עמודים · <span style="white-space:nowrap">${k.age=='לצוות'?'לצוות הגן':'גילאי '+k.age}</span></div><button type="button" class="peek" data-pv="${i}">📋 מה בערכה?${k.pv?' · הצצה':''}</button>
  <div class="row"><span class="price">₪${k.p}${k.old?`<s>₪${k.old}</s>`:''}</span>
  <button type="button" class="addb${cart.has(i)?' in':''}" data-i="${i}" aria-label="${cart.has(i)?'הסרה מהסל':'הוספה לסל'}: ${k.t}">${cart.has(i)?check:plus}</button></div></div></article>`).join(''):`<p class="empty">${soon[cur]||'אין עדיין ערכות בקטגוריה הזו.'}</p>`;
- G.scrollTo({left:0})};
+ keep?G.scrollLeft=sl:G.scrollTo({left:0})};
 const save=()=>{try{localStorage.setItem('ganbakis-cart',JSON.stringify([...cart]))}catch(e){}};
-const toggle=i=>{cpn=null;cart.has(i)?cart.delete(i):cart.add(i);save();const c=$('cnt');c.textContent=cart.size;c.classList.remove('b');void c.offsetWidth;c.classList.add('b');drawG();drawCards();drawCart();say(cart.has(i)?`"${nameOf(i)}" ${typeof i==='string'?'נוסף':'נוספה'} לסל · לצפייה בסל`:(typeof i==='string'?'הפריט הוסר מהסל':'הערכה הוסרה מהסל'));if(isV(i))drawVids();if(isF(i))drawFree()};
+const toggle=i=>{cpn=null;cart.has(i)?cart.delete(i):cart.add(i);save();const c=$('cnt');c.textContent=cart.size;c.classList.remove('b');void c.offsetWidth;c.classList.add('b');drawG(1);drawCards();drawCart();say(cart.has(i)?`"${nameOf(i)}" ${typeof i==='string'?'נוסף':'נוספה'} לסל · לצפייה בסל`:(typeof i==='string'?'הפריט הוסר מהסל':'הערכה הוסרה מהסל'));if(isV(i))drawVids();if(isF(i))drawFree()};
 const FREE=[
  {id:'color-animals',t:'דפי צביעה – חיות',cat:'דפי צביעה',age:'3–5',em:'🦁',bg:'#fdebd5',ready:1},
  {id:'color-vehicles',t:'דפי צביעה – כלי תחבורה',cat:'דפי צביעה',age:'3–5',em:'🚒',bg:'#e2f0f7',ready:1},
@@ -2271,7 +2271,7 @@ const GSVG='<svg viewBox="0 0 48 48" width="20" height="20"><path fill="#FFC107"
 const okMail=m=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m);
 const drawRemote=async()=>{const B=$('abody');B.innerHTML='<p class="empty">רגע…</p>';
  const u=await kbAuth.user();
- if(!u){B.innerHTML=`<div class="hello"><span class="av" aria-hidden="true"></span><div><b>${ld('kb-free-pending',0)?'עוד רגע והקבצים אצלך 🎁':'ברוכים הבאים! 👋'}</b><small>${ld('kb-free-pending',0)?'כדי לקבל את התכנים החינמיים, נכנסים או נרשמים (בחינם, לוקח חצי דקה). הסל שלך שמור.':'התחברו כדי לשמור מועדפים, לראות רכישות ולקבל הטבות.'}</small></div></div>
+ if(!u){B.innerHTML=`<div class="hello"><span class="av" aria-hidden="true"></span><div><b>${ld('kb-buy-pending',0)?'עוד רגע והערכות אצלך 🛍️':ld('kb-free-pending',0)?'עוד רגע והקבצים אצלך 🎁':'ברוכים הבאים! 👋'}</b><small>${ld('kb-buy-pending',0)?'כדי להמשיך לתשלום, נכנסים או נרשמים (בחינם, לוקח חצי דקה). הסל שלך שמור, וככה הערכות יישמרו אצלך באזור האישי.':ld('kb-free-pending',0)?'כדי לקבל את התכנים החינמיים, נכנסים או נרשמים (בחינם, לוקח חצי דקה). הסל שלך שמור.':'התחברו כדי לשמור מועדפים, לראות רכישות ולקבל הטבות.'}</small></div></div>
   <div class="first"><b>✨ נרשמים בפעם הראשונה?</b>
   <div class="rr"><span>אני…</span>${ROLES.map((r,i)=>`<label><input type="radio" name="arole" value="${r}"${i===0?' checked':''}> ${r}</label>`).join('')}</div>
   <label class="chk"><input type="checkbox" id="aterms"><span>קראתי ואני מסכים/ה ל<a href="terms.html" target="_blank">תקנון</a> ול<a href="privacy.html" target="_blank">מדיניות הפרטיות</a></span></label>
@@ -2328,6 +2328,7 @@ const drawRemote=async()=>{const B=$('abody');B.innerHTML='<p class="empty">רג
  if(pr.is_admin||pr.quiet)try{localStorage.setItem('kb-owner','1')}catch(e){}
  try{if(pr.is_admin)localStorage.setItem('kb-admin','1');else localStorage.removeItem('kb-admin')}catch(e){}window.kbAdm&&kbAdm();
  drawAcct({n:pr.name||'',r:pr.role,mkt:pr.marketing_at,admin:pr.is_admin});
+ if(ld('kb-buy-pending',0)){localStorage.removeItem('kb-buy-pending');if(cart.size){closeAcct();openCart();$('cmsg').textContent='מחוברת ✓ אפשר להמשיך לתשלום 🛍️'}}
  if(ld('kb-free-pending',0)){localStorage.removeItem('kb-free-pending');if([...cart].some(isF)){closeAcct();openCart();$('cmsg').textContent='מחוברת ✓ עכשיו לוחצים "קבלת הקבצים בחינם" 🎁'}}};
 if(window.kbAuth)kbAuth.onChange(()=>{if(document.body.classList.contains('acct-open'))drawAcct()});
 // חזרה מהתחברות (גוגל או קישור במייל): פותחים את האזור האישי כדי לסיים את ההרשמה ולברך
@@ -2356,6 +2357,7 @@ $('capply').addEventListener('click',async()=>{const v=$('coupon').value.trim();
  $('capply').disabled=true;const r=await (window.kbAuth?kbAuth.coupon(v,sub-dis):Promise.resolve({ok:false,message:''}));$('capply').disabled=false;
  if(r.ok){cpn={code:v.toUpperCase(),d:+r.discount};drawCart();$('cmsg').textContent='✓ '+r.message}else{cpn=null;drawCart();$('cmsg').textContent=r.message}});
 $('checkout').addEventListener('click',async()=>{const {ids,paid,tot}=totals();
+ if(tot&&window.kbAuth&&kbAuth.enabled){$('checkout').disabled=true;const u=await kbAuth.user();$('checkout').disabled=false;if(!u){sv('kb-buy-pending',1);closeCart();openAcct();return}}
  if(tot){$('cmsg').textContent='כאן יחובר דף התשלום המאובטח (למשל Grow). אחרי התשלום הקבצים יישלחו אוטומטית למייל. כרגע זו תצוגה בלבד.';return}
  if(paid.length){$('cmsg').textContent='ערכות שהקופון הפך לחינמיות יישלחו למייל אחרי שנחבר את מערכת ההזמנות. בינתיים אפשר לקבל כאן את התכנים החינמיים.';return}
  // תכנים חינמיים רק למחוברות: מי שלא מחוברת עוברת להתחברות והסל נשמר
