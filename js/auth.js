@@ -12,7 +12,7 @@
   const api = {
     enabled, sb, TERMS_V: 'v2',
     async user() { if (!sb) return null; const { data } = await sb.auth.getUser(); return data.user || null; },
-    google() { return sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: home } }); },
+    google() { return sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: home, queryParams: { prompt: 'select_account' } } }); },
     magic(email, c) { return sb.auth.signInWithOtp({ email, options: { emailRedirectTo: home, shouldCreateUser: true, data: meta(c) } }); },
     signUp(email, password, c) { return sb.auth.signUp({ email, password, options: { emailRedirectTo: home, data: meta(c) } }); },
     signIn(email, password) { return sb.auth.signInWithPassword({ email, password }); },

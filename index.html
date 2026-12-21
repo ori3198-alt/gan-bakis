@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>try{(JSON.parse(localStorage.getItem("kb-a11y"))||[]).forEach(c=>document.documentElement.classList.add(c))}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
-<script src="js/supabase.js" defer></script><script src="js/config.js" defer></script><script src="js/auth.js?v=2" defer></script>
+<script src="js/supabase.js" defer></script><script src="js/config.js" defer></script><script src="js/auth.js?v=3" defer></script>
 <link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="קשת בגן"><meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -2297,10 +2297,10 @@ const drawRemote=async()=>{const B=$('abody');B.innerHTML='<p class="empty">רג
   $('asup').onclick=()=>{const em=$('aem').value.trim(),pw=$('apass').value;if(!okMail(em)){err('כתובת המייל לא תקינה');return}if(pw.length<10||!/[A-Za-z]/.test(pw)||!/\d/.test(pw)){err('סיסמה של 10 תווים לפחות, עם אותיות ומספרים');return}
    const c=keep();if(!c.terms){err('כדי לפתוח חשבון צריך לאשר את התקנון ומדיניות הפרטיות (למעלה)');return}
    lock(async()=>{const {error}=await kbAuth.signUp(em,pw,c);if(error){err(/registered/i.test(error.message)?'כבר קיים חשבון עם המייל הזה':'לא הצלחנו לפתוח חשבון, נסו שוב');return}B.innerHTML='<div class="hello"><span class="av"></span><div><b>כמעט סיימנו 📬</b><small>שלחנו מייל לאימות הכתובת. לוחצים על הקישור במייל, וזהו.</small></div></div>'})};
-  const codeStep=(em,type)=>{B.innerHTML=`<div class="hello"><span class="av" aria-hidden="true"></span><div><b>בדקו את המייל 📬</b><small>שלחנו קוד בן 6 ספרות אל <span dir="ltr">${esc(em)}</span></small></div></div>
+  const codeStep=(em,type)=>{B.innerHTML=`<div class="hello"><span class="av" aria-hidden="true"></span><div><b>בדקו את המייל 📬</b><small>שלחנו קוד בן 6 ספרות אל <span dir="ltr" style="font-weight:800;font-size:1.05em">${esc(em)}</span></small></div></div>
    <form id="acode" novalidate><label for="acv">הקוד מהמייל</label><input id="acv" class="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="8" dir="ltr" placeholder="••••••" required>
    <p class="aerr" id="aerr" role="alert"></p><button class="btn warm" type="submit" id="acgo">כניסה</button>
-   <p class="note">לא הגיע? בודקים גם בתיקיית הספאם/קידומי מכירות. <button class="lnk" type="button" id="acre">שליחה מחדש</button> · <button class="lnk" type="button" id="acback">מייל אחר</button></p></form>`;
+   <p class="note">לא הגיע? בודקים גם בתיקיית הספאם/קידומי מכירות. <button class="lnk" type="button" id="acre">שליחה מחדש</button> · <button class="lnk" type="button" id="acback">טעיתי במייל? לתיקון</button></p></form>`;
    const e2=t=>$('aerr').textContent=t||'';setTimeout(()=>$('acv').focus(),50);
    $('acv').addEventListener('input',()=>{const v=$('acv').value.replace(/\D/g,'');$('acv').value=v;if(v.length===6)$('acode').requestSubmit()});
    $('acode').onsubmit=async ev=>{ev.preventDefault();const v=$('acv').value.replace(/\D/g,'');if(v.length<6){e2('הקוד הוא 6 ספרות');return}$('acgo').disabled=true;const {error}=await kbAuth.verifyCode(em,v,type);$('acgo').disabled=false;if(error){e2('הקוד לא נכון או שפג תוקפו. נסו שוב או בקשו קוד חדש');return}drawRemote()};
@@ -2949,6 +2949,13 @@ async function open(u,title){url=u;window.kbPdfOpen=true;V.classList.add('on');d
    await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise}
  }catch(e){if(my===job)S.innerHTML='<div class="pvload">לא הצלחנו להציג את הדף כאן. אפשר ללחוץ על ״הורדה״ למעלה.</div>'}}
 V.querySelector('.pvback').addEventListener('click',()=>history.back());
+DL.addEventListener('click',async e=>{e.preventDefault();if(DL.dataset.busy)return;DL.dataset.busy='1';const name=url.split('/').pop(),old=DL.textContent;DL.textContent='⏳ מכינים…';
+ try{const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw 0;const b=await r.blob(),f=new File([b],name,{type:'application/pdf'});
+  const mob=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.userAgent));
+  if(mob&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:T.textContent})}catch(x){}}
+  else{const o=URL.createObjectURL(b),a=document.createElement('a');a.href=o;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(o),30000)}
+ }catch(x){window.open(url,'_blank')}
+ DL.textContent=old;delete DL.dataset.busy});
 addEventListener('popstate',()=>{if(window.kbPdfOpen)close()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&window.kbPdfOpen)history.back()});
 V.querySelector('.pvpr').addEventListener('click',()=>{const f=document.createElement('iframe');f.style.cssText='position:fixed;width:0;height:0;border:0';f.src=url;f.onload=()=>{try{f.contentWindow.print()}catch(e){window.open(url,'_blank')}setTimeout(()=>f.remove(),60000)};document.body.appendChild(f)});
