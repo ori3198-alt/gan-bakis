@@ -1171,6 +1171,7 @@ header nav a.navsong{background:#efe4fb;border-radius:999px;padding-inline:12px}
 .tpconf.go i{animation:cfb 1.2s cubic-bezier(.15,.75,.35,1) var(--d) forwards!important}
 @keyframes cfb{0%{opacity:1;transform:translate(0,0) rotate(0) scale(.6)}35%{opacity:1;transform:translate(calc(var(--tx)*.85),var(--ty)) rotate(220deg) scale(1)}100%{opacity:0;transform:translate(var(--tx),calc(var(--ty) + 230px)) rotate(560deg) scale(.9)}}
 @media(max-width:900px){#chatb{width:54px}}
+.tpundo{background:none;border:0;color:#8a7a68;font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;padding:10px 6px;min-height:44px}.tpundo[hidden]{display:none}
 </style>
 <style>.chk.need{outline:2px solid #e0703f;outline-offset:4px;border-radius:10px;animation:needp .5s 2}@keyframes needp{50%{transform:translateX(-4px)}}.lnk.del{color:#b4533a;font-size:13px;opacity:.85;display:block;margin:10px auto 0}</style>
 <style>
@@ -2606,14 +2607,15 @@ const kitByName=n=>KB().kits.findIndex(k=>k.t===n);
  <p class="tpx">${E(TIP[2])}</p>
  <div class="tpcols">${mats.length?`<div class="tpbox"><h3>🧺 מה צריך?</h3><ul class="tpmat">${mats.map(m=>`<li><button type="button" aria-pressed="false">${E(m)}</button></li>`).join('')}</ul><small>לחצו על מה שכבר הכנתם ✓</small></div>`:''}
  ${steps.length?`<div class="tpbox"><h3>👣 איך עושים?</h3><ol class="tpsteps">${steps.map(x=>`<li>${E(x)}</li>`).join('')}</ol></div>`:''}</div>
- <div class="tpa"><button type="button" class="btn tpdone${done?' on':''}" aria-pressed="${!!done}">${done?'🎉 כל הכבוד! עשינו השבוע':'✋ עשינו את זה!'}</button>${k?`<button type="button" class="btn alt" data-tk="${ki}">הערכה שמתאימה: ${E(k.t)} ←</button>`:''}
+ <div class="tpa"><button type="button" class="btn tpdone${done?' on':''}" aria-pressed="${!!done}">${done?'🎉 כל הכבוד! עשינו השבוע':'✋ עשינו את זה!'}</button><button type="button" class="tpundo"${done?'':' hidden'}>ביטול הסימון</button>${k?`<button type="button" class="btn alt" data-tk="${ki}">הערכה שמתאימה: ${E(k.t)} ←</button>`:''}
  <button type="button" class="kshare" data-share="${E(TIP[1])}" aria-label="שיתוף הרעיון עם גננת חברה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 21 3l-6.5 18-3.2-7.3z"/><path d="M11.3 13.7 21 3"/></svg><span>שתפו גננת חברה</span></button><button type="button" class="tplink" data-chat-ask="רעיון לפעילות">עוד רעיונות מהגננת ←</button></div></div>
  <div class="tpconf" aria-hidden="true"></div></div>`;
  const conf=btn=>{const c=W.querySelector('.tpconf'),box=c.getBoundingClientRect(),r=(btn||c).getBoundingClientRect(),x0=r.left-box.left+r.width/2,y0=r.top-box.top+r.height/2;
  c.innerHTML=Array.from({length:40},(_,i)=>{const a=Math.random()*Math.PI*2,v=90+Math.random()*170;return `<i style="--x0:${x0}px;--y0:${y0}px;--tx:${(Math.cos(a)*v).toFixed(0)}px;--ty:${(-Math.abs(Math.sin(a))*v-40).toFixed(0)}px;--d:${(Math.random()*.08).toFixed(2)}s;--c:${['#e8673c','#f9c846','#8dbb5a','#a8d8ea','#f2a68a','#9a87d8'][i%6]}"></i>`}).join('');c.classList.remove('go');void c.offsetWidth;c.classList.add('go');clearTimeout(c._t);c._t=setTimeout(()=>{c.classList.remove('go');c.innerHTML=''},1600)};
  W.addEventListener('click',e=>{const t=e.target.closest('[data-tk]');if(t){KB().goK(+t.dataset.tk);return}const a=e.target.closest('[data-chat-ask]');if(a){open();ask(a.dataset.chatAsk);return}
   const m=e.target.closest('.tpmat button');if(m){m.setAttribute('aria-pressed',m.getAttribute('aria-pressed')!=='true');return}
-  const d=e.target.closest('.tpdone');if(d){const on=!d.classList.contains('on');d.classList.toggle('on',on);d.setAttribute('aria-pressed',on);d.textContent=on?'🎉 כל הכבוד! עשינו השבוע':'✋ עשינו את זה!';try{on?localStorage.setItem(DK,1):localStorage.removeItem(DK)}catch(e){}if(on)conf(d)}})}}
+  const u=e.target.closest('.tpundo');if(u){const d=W.querySelector('.tpdone');d.classList.remove('on');d.setAttribute('aria-pressed',false);d.textContent='✋ עשינו את זה!';u.hidden=true;try{localStorage.removeItem(DK)}catch(e){}return}
+  const d=e.target.closest('.tpdone');if(d){if(!d.classList.contains('on')){d.classList.add('on');d.setAttribute('aria-pressed',true);d.textContent='🎉 כל הכבוד! עשינו השבוע';try{localStorage.setItem(DK,1)}catch(e){}const uu=W.querySelector('.tpundo');if(uu)uu.hidden=false}conf(d)}})}}
 
 
 /* songs: learning songs to listen to (add a file in audio/ and set src) */
