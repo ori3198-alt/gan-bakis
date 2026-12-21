@@ -1129,6 +1129,16 @@ html.a-na .mqr{animation:none!important}
 .kpadd{min-height:48px;border:0;border-radius:99px;padding:0 26px;background:linear-gradient(#3aa043,#23772f);color:#fff;font:inherit;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 4px 0 #1b5e24}
 .kpadd:focus-visible,#pvw .pvx:focus-visible{outline:3px solid #1a2f6e;outline-offset:3px}
 @media(max-width:600px){#pvw{padding:0}#pvw .in{border-radius:0;min-height:100%;padding:16px 14px 0}.kph{flex-direction:column;text-align:center}.kph h3{padding:0}.kpchips{justify-content:center}#pvw .kpcov{width:150px!important;height:150px}.kpbuy{margin:20px -14px 0;padding-inline:14px}}
+
+/* role choice: all four in one row */
+#abody .first .rr{display:flex!important;flex-wrap:wrap!important;gap:6px!important;align-items:stretch}
+#abody .first .rr>span{flex-basis:100%;font-weight:800;margin-bottom:2px}
+#abody .first .rr label{flex:1 1 0!important;min-width:0!important;display:flex!important;align-items:center;justify-content:center;gap:5px;margin:0!important;border:2px solid #e7dccb;border-radius:14px;padding:9px 2px!important;background:#fff;font-weight:700;font-size:15px;white-space:nowrap;cursor:pointer;min-height:46px}
+#abody .first .rr label:has(input:checked){border-color:#23772f;background:#e3f1d3;color:#1d5e27}
+#abody .first .rr label{position:relative;height:auto!important;min-height:46px!important;max-height:none;line-height:1.2!important}
+#abody .first .rr input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#abody .first .rr label:has(input:focus-visible){outline:3px solid #1a2f6e;outline-offset:2px}
+#abody .first .rr label:has(input:checked)::before{content:'✓';font-weight:900}
 </style>
 <style>
 /* coffee strip list */
