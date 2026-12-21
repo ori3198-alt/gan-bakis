@@ -2212,7 +2212,7 @@ const MONTHS=[['ט״ו בשבט','חנוכה'],['פורים','ט״ו בשבט'],
 const kimg=k=>k.img?`<img src="img/kits/${k.img}.jpg?v=19" alt="" loading="lazy">`:'<span class="ph"></span>';
 const ROLES=['גננת','סייעת','הורה','אחר'];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const drawAcct=(ra)=>{if(!ra&&window.kbAuth&&kbAuth.enabled)return drawRemote();const a=ra||ld(AK,null),B=$('abody');
+const drawAcct=(ra)=>{if(!ra&&window.kbAuth&&kbAuth.enabled)return drawRemote();if(!ra){const B0=$('abody');B0.innerHTML='<div class="hello"><span class="av" aria-hidden="true"></span><div><b>ההתחברות לא נטענה 🙈</b><small>כנראה שהחיבור לאינטרנט נקטע לרגע. בודקים שיש אינטרנט ומנסים שוב.</small></div></div><button class="btn warm" type="button" onclick="location.reload()">לנסות שוב</button>';return}const a=ra,B=$('abody');
  if(!a){B.innerHTML=`<div class="hello"><span class="av" aria-hidden="true"></span><div><b>ברוכים הבאים! 👋</b><small>כמה פרטים קטנים, ויהיה לכם אזור אישי עם מועדפים, הורדות והמלצות לכל חודש.</small></div></div>
  <form id="aform"><div><label for="an">שם פרטי</label><input id="an" required autocomplete="given-name"></div>
  <div><label for="ar">אני…</label><select id="ar">${ROLES.map(r=>`<option${pr&&pr.role===r?' selected':''}>${r}</option>`).join('')}</select></div>
