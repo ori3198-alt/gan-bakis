@@ -1139,6 +1139,14 @@ html.a-na .mqr{animation:none!important}
 #abody .first .rr input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
 #abody .first .rr label:has(input:focus-visible){outline:3px solid #1a2f6e;outline-offset:2px}
 #abody .first .rr label:has(input:checked)::before{content:'✓';font-weight:900}
+
+/* cart: more room for items */
+#drawer{width:min(480px,100%)!important}
+#drawer .coupd{margin:0 0 6px;background:none!important;box-shadow:none!important;padding:0!important}#drawer .coupd summary{cursor:pointer;font-weight:700;font-size:15px;color:#5a4632;padding:6px 0;list-style:none}#drawer .coupd summary::-webkit-details-marker{display:none}#drawer .coupd[open] summary{margin-bottom:6px}
+#drawer .pay{display:none!important}
+#drawer #cfoot{padding-top:10px!important;padding-bottom:12px!important}
+#drawer #csum{line-height:1.35}
+@media(max-height:760px){#drawer{overflow-y:auto}#drawer .db{flex:none!important;overflow:visible!important;max-height:none!important}#drawer #cfoot{position:sticky;bottom:0;z-index:2;padding:8px 20px 10px!important;box-shadow:0 -8px 18px #6b553a18}#drawer #csum>div:not(.tot):not(.dis),#drawer #csum>div:not(.tot)~div:not(.tot):not(.dis){display:none}#drawer #csum>*:not(.tot):not(.dis):not(.pu){display:none}#drawer .tot{margin:2px 0 6px!important;font-size:20px!important}#drawer #checkout{min-height:46px}}
 </style>
 <style>
 /* coffee strip list */
@@ -1992,7 +2000,7 @@ header nav a.navtip,header nav a.navsong{background:none}
   <div class="dh"><h2>הסל שלי</h2><button class="x" type="button" id="cclose" aria-label="סגירת הסל"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="db" id="cbody"></div>
   <div class="df" id="cfoot">
-    <div class="coup"><input id="coupon" placeholder="קוד קופון" aria-label="קוד קופון" dir="ltr"><button type="button" id="capply">הפעלה</button></div>
+    <details class="coupd"><summary>🎟️ יש לי קוד קופון</summary><div class="coup"><input id="coupon" placeholder="קוד קופון" aria-label="קוד קופון" dir="ltr"><button type="button" id="capply">הפעלה</button></div></details>
     <div class="sum" id="csum"></div>
     <button class="btn warm" type="button" id="checkout">מעבר לתשלום מאובטח</button>
     <p id="cmsg" role="status"></p>
