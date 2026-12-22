@@ -1,3 +1,4 @@
+if (window.top !== window.self) { try { window.top.location = window.self.location; } catch (e) { document.documentElement.innerHTML = ""; } }
 // ממשק מנהל. ההרשאות נאכפות בשרת (Row Level Security); הדף רק מציג.
 (() => {
   try { localStorage.setItem('kb-owner', '1'); } catch (e) {} // לא לשלוח לבעלת האתר התראה על הכניסות של עצמה
