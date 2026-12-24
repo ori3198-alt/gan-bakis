@@ -1938,14 +1938,14 @@ header nav a.navtip,header nav a.navsong{background:none}
   <div class="notecard">
     <div>
       <h2 id="giftH">דף פעילות במתנה</h2>
-      <p style="font-size:18px;color:var(--soft)" id="giftP">השאירו מייל ונשלח לכם דף פעילות לדוגמה. הדף מתחלף כל חודש לפי החג או הנושא של החודש. ופעם בחודש רעיון חדש לגן, בלי ספאם.</p>
+      <p style="font-size:18px;color:var(--soft)" id="giftP">השאירו מייל ונשלח לכם דף פעילות לדוגמה. הדף מתחלף כל חודש לפי החג או הנושא של החודש. ומי שמאשרת דיוור מקבלת גם רעיון חדש לגן בכל שבוע, בלי ספאם.</p>
     </div>
     <form id="form" novalidate>
       <div><label for="fname">שם פרטי</label><input id="fname" name="fname" autocomplete="given-name" required></div>
       <div><label for="email">אימייל</label><input id="email" name="email" type="email" autocomplete="email" required dir="ltr"></div>
       <div><label for="role">אני…</label><select id="role" name="role"><option>גננת</option><option>סייעת</option><option>הורה</option><option>אחר</option></select></div>
       <label class="chk"><input type="checkbox" id="gterms"><span>קראתי ואני מסכים/ה ל<a href="terms.html" target="_blank">תקנון</a> ול<a href="privacy.html" target="_blank">מדיניות הפרטיות</a></span></label>
-      <label class="chk"><input type="checkbox" id="gmkt" checked><span>אשמח לקבל במייל ערכות חדשות, קופונים והטבות (אפשר לבטל בכל רגע)</span></label>
+      <label class="chk"><input type="checkbox" id="gmkt"><span>אשמח לקבל במייל ערכות חדשות, קופונים והטבות (אפשר לבטל בכל רגע)</span></label>
       <button class="btn warm" type="submit">שלחו לי את הדף</button>
       <p id="ok" role="status"></p>
     </form>
@@ -2688,7 +2688,7 @@ reveal('.ttl,.filters,.carw,.about .wrap>*,.step,.plan,.notecard,details,footer 
 setTimeout(()=>document.querySelectorAll('.rv').forEach(el=>{if(el.getBoundingClientRect().top<innerHeight)el.classList.add('in')}),1500);
 
 {const th=['ט״ו בשבט','פורים','פורים','פסח','יום העצמאות','שבועות','סוף השנה','פתיחת השנה','ראש השנה','סוכות','הסתיו','חנוכה'][new Date().getMonth()];
- $('giftH').textContent=`דף פעילות ל${th} במתנה`;$('giftP').textContent=`השאירו מייל ונשלח לכם דף פעילות לדוגמה ל${th}. הדף מתחלף כל חודש לפי החג או הנושא של החודש. ופעם בחודש רעיון חדש לגן, בלי ספאם.`;}
+ $('giftH').textContent=`דף פעילות ל${th} במתנה`;$('giftP').textContent=`השאירו מייל ונשלח לכם דף פעילות לדוגמה ל${th}. הדף מתחלף כל חודש לפי החג או הנושא של החודש. ומי שמאשרת דיוור מקבלת גם רעיון חדש לגן בכל שבוע, בלי ספאם.`;}
 const form=$('form'),ok=$('ok');
 form.addEventListener('submit',async e=>{e.preventDefault();const n=form.fname.value.trim(),m=form.email.value.trim();
  if(!n||!okMail(m)){ok.textContent='נא למלא שם ומייל תקין.';return}
@@ -2816,7 +2816,7 @@ const brain=q=>{const K=KB(),t=norm(q);
  const age=ageOf(q);if(age){const L=K.kits.map((k,i)=>({k,i})).filter(x=>x.k.img&&inAge(x.k.age,age)).sort((a,b)=>(b.k.hot?1:0)-(a.k.hot?1:0)).slice(0,3).map(x=>x.i);
   return L.length?{a:`לגיל ${age} הייתי ממליצה על אלה 👇`,cards:L,free:K.FREE.filter(f=>f.ready&&inAge(f.age,age)).slice(0,1),s:['ערכה לחודש הזה','איך מדפיסים?']}:{a:`הערכות שלנו מתאימות לגילאי 3–6. לגיל ${age} שווה להציץ בדפים החינמיים 💛`,go:['לדפים החינמיים','#freebies']}}
  if(has(q,/מחיר|עולה|הנחה|קופון|מבצע|זול|יקר/))return {a:`מחירי הערכות מתחילים מ-₪${Math.min(...K.kits.map(k=>k.p))}. קונים ${K.BUNDLE||3} ערכות או יותר? מקבלים ${Math.round((K.OFF||.15)*100)}% הנחת חבילה אוטומטית בסל. ובמועדון כל הערכות פתוחות לך במנוי אחד משתלם 🎁`,go:['למועדון ⭐','#club'],s:['מה זה המועדון?','איך צוברים נקודות?']};
- if(has(q,/נקוד|קרדיט|צביר|לצבור/))return {a:'על כל ₪1 שמשלמים מקבלים נקודה 🌟 כל 100 נקודות שוות ₪5 הנחה בקנייה הבאה. רואים את היתרה באזור האישי, ובסל אפשר לסמן שימוש בנקודות.',s:['איך מדפיסים?','ערכה לחודש הזה']};
+ if(has(q,/נקוד|קרדיט|צביר|לצבור/))return {a:'על כל ₪1 שמשלמים מקבלים נקודה 🌟 כל 100 נקודות שוות ₪5 הנחה בקנייה הבאה (עד חצי מסכום הקנייה). רואים את היתרה באזור האישי, ובסל אפשר לסמן שימוש בנקודות.',s:['איך מדפיסים?','ערכה לחודש הזה']};
  if(has(q,/מקבל|הורד|מייל|קובץ|pdf|שליחה|מתי מגיע/))return {a:'מיד אחרי הרכישה נשלח למייל קובץ PDF. אפשר להוריד אותו שוב בכל זמן מהאזור האישי 📬',s:['איך מדפיסים?','אפשר לשתף?']};
  if(has(q,/הדפס|מדפיס|שחור|לבן|דיו|צבעוני|a4|נייר/))return {a:'כל ערכה מגיעה בשתי גרסאות: צבעונית, וחסכונית בדיו בשחור-לבן. מדפיסים על A4 רגיל, בבית או בגן 🖨️',s:['איך מקבלים את הקובץ?','ערכה לגיל 5']};
  if(has(q,/לשתף|רישיון|רשיון|גננת אחרת|להעביר|חברה/))return {a:'הרישיון אישי לגן אחד. אם עוד גננת רוצה את הערכה, היא מוזמנת לרכוש אותה כאן. אפשר לשתף איתה את הדפים החינמיים בוואטסאפ 💛'};
